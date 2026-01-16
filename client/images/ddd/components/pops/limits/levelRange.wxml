@@ -1,0 +1,47 @@
+<view catchtap="{{isCreating?'':'onClosePop'}}" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view class="row title">
+            <text>设置</text>
+            <text wx:if="{{gender===1}}">男</text>
+            <text wx:elif="{{gender===2}}">女</text>
+            <text>等级范围</text>
+        </view>
+        <view class="left-col content">
+            <view class="row one-line">
+                <view bind:tap="onLevelMin" class="row one-range" style="margin: 0 10rpx 0 0;">
+                    <text>最低要求：</text>
+                    <text class="level-text">{{comm.strLevel(crtLevel.min)}}</text>
+                    <image class="revise" src="/images/revise.png"></image>
+                </view>
+                <view bind:tap="onLevelMax" class="row one-range" style="margin: 0 0 0 10rpx;">
+                    <text>最高要求：</text>
+                    <text class="level-text">{{comm.strLevel(crtLevel.max)}}</text>
+                    <image class="revise" src="/images/revise.png"></image>
+                </view>
+            </view>
+            <view class="row one-line" wx:if="{{clubid&&clubid!='alone'}}">
+                <view class="row one-range">
+                    <text>是否认证：</text>
+                    <view bindtap="onNeedLevelCertify" class="row check-box">
+                        <checkbox checked="{{crtLevel.justCertified}}" style="transform: scale(0.7);"></checkbox>
+                        <text>仅限认证等级</text>
+                    </view>
+                    <view bind:tap="onLevelUseful" class="ques-range">
+                        <view class="center ques">?</view>
+                    </view>
+                </view>
+            </view>
+            <view style="padding: 10rpx 50rpx;" wx:else></view>
+        </view>
+        <view class="row btns">
+            <view class="link"></view>
+            <view bindtap="onConfirm" class="center btn-comm btn-confirm" hoverClass="btn-hover">确定</view>
+            <view class="link"></view>
+        </view>
+        <view style="padding-bottom: env(safe-area-inset-bottom);"></view>
+        <view catchtap="onClosePop" class="popup-close" wx:if="{{!isCreating}}">×</view>
+    </view>
+</view>
+<level-assess bind:assessed="onSetLevelMin" id="levelMin" isSetRange="{{true}}" memLevel="{{levelViceMin.level}}" memVice="{{levelViceMin.vice}}" rangeKind="min"></level-assess>
+<level-assess bind:assessed="onSetLevelMax" id="levelMax" isSetRange="{{true}}" memLevel="{{levelViceMax.level}}" memVice="{{levelViceMax.vice}}" rangeKind="max"></level-assess>
+<wxs module="comm" src="../../../utils/comm.wxs"/>

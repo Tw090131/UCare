@@ -1,0 +1,70 @@
+@import "/pages/activity/main/players/players.wxss";
+@import "/style/comm_2.wxss";
+.bars {
+  justify-content: none;
+}
+.delete-link {
+  color: var(--main-color-blue);
+  font-size: 36rpx;
+  padding: 30rpx;
+}
+.rank-pic {
+  height: 22rpx;
+  width: 14rpx;
+}
+.rank-confirm,
+.rank-random-btn {
+  font-size: 30rpx;
+  height: 75rpx;
+  margin: 20rpx 0;
+  width: 30vw;
+}
+.rank-confirm {
+  width: 36vw;
+}
+.cancel-link {
+  color: var(--main-color-blue);
+  font-size: 30rpx;
+  height: 75rpx;
+  width: 25vw;
+}
+.group-all {
+  padding: 25rpx 45rpx 25rpx 80rpx;
+  position: absolute;
+  right: 0;
+}
+.revise-pic {
+  height: 20rpx;
+  width: 20rpx;
+}
+.group-byhand {
+  padding: 25rpx 30rpx 25rpx 80rpx;
+  position: absolute;
+  right: 0;
+}
+.byhand-text {
+  color: #999;
+  font-size: 26rpx;
+}
+.opt-bar {
+  bottom: calc(75rpx + env(safe-area-inset-bottom));
+  position: fixed;
+  right: 0;
+  transform: translate3d(0, 0, 0);
+}
+.opt-group {
+  background-color: var(--main-color-blue);
+  border-radius: 100rpx 0 0 100rpx;
+  color: #fff;
+  font-size: 26rpx;
+  padding: 15rpx 18rpx 15rpx 28rpx;
+}
+.group-hover {
+  background-color: var(--main-color-blue-hover);
+}
+.right-opt {
+  height: 100rpx;
+  padding: 0 30rpx 0 90rpx;
+  position: absolute;
+  right: 0;
+}

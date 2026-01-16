@@ -1,0 +1,203 @@
+<template name="playerslist">
+    <view class="column players" style="position: relative;">
+        <view class="left-col players-block">
+            <block wx:for="{{players}}" wx:for-item="role" wx:key="key">
+                <view catch:tap="{{type==='alternate'&&(isRanking||isBatchRetreating)?'':'onPlayer'}}" class="row one-pker-range" data-player="{{role}}" hoverClass="{{type==='alternate'&&(isRanking||isBatchRetreating)?'':'pker-hover'}}" id="player{{1+index}}" style="padding: 20rpx 30rpx;">
+                    <template is="playerInfos" data="{{...{role:role,selfid:selfid,players:players,index:index,page:'manager',isRealname:activity._infos.isRealname,showPublic:showPublic}}}"></template>
+                    <view class="right-content" wx:if="{{type==='alternate'&&isRanking}}">
+                        <view class="row">
+                            <view style="margin: 0 10rpx;"></view>
+                            <view catchtap="onUp" class="delete-link" data-index="{{index}}" wx:if="{{index>0}}">
+                                <image class="rank-pic" src="/images/up.jpg"></image>
+                            </view>
+                            <view class="delete-link" wx:else>
+                                <image class="rank-pic" src="/images/up2.jpg"></image>
+                            </view>
+                            <view catchtap="onDown" class="delete-link" data-index="{{index}}" wx:if="{{index<players.length-1}}">
+                                <image class="rank-pic" src="/images/down.jpg"></image>
+                            </view>
+                            <view class="delete-link" wx:else>
+                                <image class="rank-pic" src="/images/down2.jpg"></image>
+                            </view>
+                        </view>
+                    </view>
+                    <view catch:tap="onChooseRetreat" class="center right-opt" data-index="{{index}}" wx:elif="{{type==='alternate'&&isBatchRetreating}}">
+                        <view class="center choosed" wx:if="{{role.retreatChoosed}}">
+                            <view class="right-ss"></view>
+                        </view>
+                        <view class="center un-choosed" wx:else></view>
+                    </view>
+                    <view class="right-content" wx:else>
+                        <view class="row" wx:if="{{role._status==='normal'}}">
+                            <view class="arrived" wx:if="{{role._isArrived}}">已到</view>
+                            <view class="center btn-retreat">操作</view>
+                        </view>
+                        <view class="row" hoverClass="stopss" hoverStopPropagation="true" wx:else>
+                            <block wx:if="{{role._signType==='self'&&activity._infos.clubid&&activity._infos.clubid!='alone'&&selfid===activity.club._presidentid[0]&&role._playerid!=selfid}}">
+                                <view catchtap="onSealed" class="center btn-retreat" data-role="{{role}}" style="padding: 40rpx 5rpx 40rpx 36rpx;" wx:if="{{role._memRole[0]!='sealed'}}">拉黑</view>
+                                <view catch:tap="onNotSealed" class="center role-sealed" wx:else>已拉黑</view>
+                            </block>
+                            <view catchtap="onRemove" class="center btn-retreat" data-role="{{role}}" style="padding: 40rpx 10rpx 40rpx 30rpx;">移除</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="divide-line" wx:if="{{index<players.length-1}}"></view>
+            </block>
+        </view>
+    </view>
+</template>
+<template name="groupslist">
+    <view class="groups-range">
+        <block wx:if="{{item.players.length>0}}" wx:for="{{groupList}}" wx:key="key">
+            <view bind:tap="onGroupsFold" class="one-group opened" data-index="{{index}}" wx:if="{{item.showPlayers}}">
+                <view class="row group-title">
+                    <view class="group-name">
+                        <block wx:if="{{index<groupList.length-1}}">
+                            <text>{{comm.numToAZ(activity._infos.groups[index].no)}}组</text>
+                            <text class="name-2" wx:if="{{activity._infos.groups[index].name}}">（{{comm.cutString(activity._infos.groups[index].name,32,true)}}）</text>
+                        </block>
+                        <text wx:else>待分组</text>
+                    </view>
+                    <view catch:tap="onGroupManage" class="center group-all" data-index="{{index}}" wx:if="{{index<groupList.length-1}}">
+                        <image class="revise-pic" src="/images/revise.png"></image>
+                    </view>
+                    <view catch:tap="onGroupByhand" class="center group-byhand" wx:else>
+                        <view class="byhand-text">去分组</view>
+                    </view>
+                </view>
+                <template is="playerslist" data="{{...{activity:activity,players:item.players,selfid:selfid,type:'oneGroup',crtTimeMil:crtTimeMil,showPublic:showPublic}}}"></template>
+            </view>
+            <view bind:tap="onGroupsOpen" class="one-group fold" data-index="{{index}}" wx:else>
+                <view class="row group-title">
+                    <view class="group-name">
+                        <block wx:if="{{index<groupList.length-1}}">
+                            <text>{{comm.numToAZ(activity._infos.groups[index].no)}}组</text>
+                            <text class="name-2" wx:if="{{activity._infos.groups[index].name}}">（{{comm.cutString(activity._infos.groups[index].name,32,true)}}）</text>
+                        </block>
+                        <text wx:else>待分组</text>
+                    </view>
+                    <view class="center fold-opened-2">
+                        <text class="person-cnt">{{item.players.length}}人</text>
+                        <view class="right-dir"></view>
+                    </view>
+                </view>
+            </view>
+        </block>
+    </view>
+</template>
+<import src="../players/players.wxml"></import>
+<navigation id="navigation" loading="{{(!signed||signed.length<=0)&&!isAlready}}" title="管理报名" url="/pages/activit/players/players"></navigation>
+<nav bindnavchange="onSwitchType" crtType="{{crtType}}" switchList="{{switchList}}" wx:if="{{isAlready||signed.length>0}}"></nav>
+<swiper bindchange="onSwiperChanged" current="{{crtTypeIdx}}" style="height: calc(100vh - {{navInfo.height}}px - 72rpx); background-color: #f6f6f6;">
+    <swiper-item>
+        <scroll-view scrollY bindrefresherrefresh="onRefresh" refresherEnabled="true" refresherTriggered="{{triggered}}" scrollIntoView="{{toView}}" style="height: calc(100vh - {{navInfo.height}}px - 72rpx);">
+            <view class="center" style="height: calc(100vh - {{navInfo.height}}px - 72rpx - env(safe-area-inset-bottom));" wx:if="{{signed.length<=0&&isAlready}}">
+                <view class="center-col" style="margin: 0 0 150rpx 0;">
+                    <image class="no-content-pic" src="/images/icon-club.png"></image>
+                    <view class="no-content-text">还没人报名哦</view>
+                </view>
+            </view>
+            <block wx:elif="{{signed.length>0}}">
+                <view style="padding: 15rpx 0 0 15rpx;"></view>
+                <view bindtap="onManageGroup" class="row tips-info" hoverClass="pker-hover" style="position: relative;" wx:if="{{activity._infos.groupOnlyManager&&hasGrouped&&(hasAnonymous||hasOtherHead)}}">
+                    <view class="center tips-icon">!</view>
+                    <view>分组暂不公开，去设置<text style="color: var(--main-color-blue);">公开可见</text>
+                    </view>
+                    <view catch:tap="onChangeListType" class="row" hoverClass="stopss" hoverStopPropagation="{{true}}" style="position: absolute; right: 20rpx; padding: 20rpx 0;">
+                        <view style="margin: 0 10rpx 0 0; color: #999;">
+                            <text wx:if="{{showPublic}}">切换原头像</text>
+                            <text wx:else>切换公开头像</text>
+                        </view>
+                        <view class="right-dir"></view>
+                    </view>
+                </view>
+                <view bindtap="onChangeListType" class="row tips-info" hoverClass="pker-hover" style="position: relative;" wx:elif="{{hasAnonymous||hasOtherHead}}">
+                    <view class="center tips-icon">!</view>
+                    <view wx:if="{{showPublic}}">现在显示的是<text style="color: var(--main-color-blue);">公开头像&名称</text>
+                    </view>
+                    <view wx:else>现在显示的是<text style="color: var(--main-color-blue);">原头像&名称</text>
+                    </view>
+                    <view class="row" style="position: absolute; right: 20rpx;">
+                        <text style="margin: 0 10rpx 0 0; color: #999;">切换</text>
+                        <view class="right-dir"></view>
+                    </view>
+                </view>
+                <view bindtap="onManageGroup" class="row tips-info" hoverClass="pker-hover" style="position: relative;" wx:elif="{{activity._infos.groupOnlyManager&&hasGrouped}}">
+                    <view class="center tips-icon">!</view>
+                    <view>当前名单分组暂不公开，去设置<text style="color: var(--main-color-blue);">公开可见</text>
+                    </view>
+                    <view class="row" style="position: absolute; right: 20rpx;">
+                        <view class="right-dir"></view>
+                    </view>
+                </view>
+                <template is="groupslist" data="{{...{activity:activity,groupList:groupList,selfid:selfid,type:'groupList',crtTimeMil:crtTimeMil,showPublic:showPublic}}}" wx:if="{{crtOrder==='group'}}"></template>
+                <template is="playerslist" data="{{...{activity:activity,players:smart,selfid:selfid,type:'smart',crtTimeMil:crtTimeMil,showPublic:showPublic}}}" wx:else></template>
+                <view style="padding: 125rpx 0 env(safe-area-inset-bottom) 50rpx;"></view>
+            </block>
+        </scroll-view>
+        <view class="opt-bar" wx:if="{{isAlready&&signed.length>0}}">
+            <view bind:tap="onGroupControl" class="opt-group" hoverClass="group-hover">批量分组</view>
+        </view>
+    </swiper-item>
+    <swiper-item>
+        <scroll-view scrollY bindrefresherrefresh="onRefresh" refresherEnabled="true" refresherTriggered="{{triggered}}" scrollIntoView="{{toView}}" style="height: calc(100vh - {{navInfo.height}}px - 72rpx);">
+            <block wx:if="{{activity}}">
+                <block wx:if="{{alternates.length>0}}">
+                    <view style="padding: 15rpx 0 0 15rpx;"></view>
+                    <template is="playerslist" data="{{...{activity:activity,players:showAlternates,selfid:selfid,type:'alternate',crtTimeMil:crtTimeMil,isRanking:isRanking,showPublic:showPublic,isBatchRetreating:isBatchRetreating}}}"></template>
+                    <view style="padding: 150rpx 0 env(safe-area-inset-bottom) 50rpx;"></view>
+                </block>
+                <view class="center" style="height: calc(100vh - {{navInfo.height}}px - 72rpx - env(safe-area-inset-bottom));" wx:else>
+                    <view class="center-col" style="margin: 0 0 150rpx 0;">
+                        <image class="no-content-pic" src="/images/icon-club.png"></image>
+                        <view class="no-content-text">还没人候补哦</view>
+                    </view>
+                </view>
+            </block>
+        </scroll-view>
+        <block wx:if="{{activity}}">
+            <view class="center bars" wx:if="{{isRanking}}">
+                <view bindtap="onReduct" class="center cancel-link" wx:if="{{changed}}">还原</view>
+                <view class="center cancel-link" wx:else></view>
+                <view bindtap="onConfirm" class="center btn-blue rank-confirm" hoverClass="btn-blue-hover" wx:if="{{changed}}">确定修改</view>
+                <view class="center btn-grey rank-confirm" wx:else>确定修改</view>
+                <view bindtap="onCancelRanking" class="center cancel-link">取消</view>
+            </view>
+            <view class="center bars" wx:elif="{{isBatchRetreating}}">
+                <view bindtap="onCancelBatchRetreating" class="center cancel-link">取消</view>
+                <view bindtap="onBatchReatreatConfirm" class="center btn-blue rank-confirm" hoverClass="btn-blue-hover">确定退坑</view>
+                <view bindtap="onBatchRetreatAll" class="center cancel-link">{{chooseList.length===showAlternates.length?'全不选':'全选'}}</view>
+            </view>
+            <view class="center bars" wx:else>
+                <view bindtap="onRanking" class="center btn-blue rank-random-btn" hoverClass="btn-blue-hover">候补排序</view>
+                <view bindtap="onRetreatBatch" class="center btn-green rank-random-btn" hoverClass="btn-green-hover">批量退坑</view>
+            </view>
+        </block>
+    </swiper-item>
+    <swiper-item>
+        <scroll-view scrollY bindrefresherrefresh="onRefresh" refresherEnabled="true" refresherTriggered="{{triggered}}" scrollIntoView="{{toView}}" style="height: calc(100vh - {{navInfo.height}}px - 72rpx);">
+            <block wx:if="{{activity}}">
+                <block wx:if="{{retreats.length>0}}">
+                    <view style="padding: 15rpx 0 0 15rpx;"></view>
+                    <template is="playerslist" data="{{...{activity:activity,players:retreats,selfid:selfid,type:'retreat',crtTimeMil:crtTimeMil,showPublic:showPublic}}}"></template>
+                    <view style="padding: 30rpx 0 env(safe-area-inset-bottom) 50rpx;"></view>
+                </block>
+                <view class="center" style="height: calc(100vh - {{navInfo.height}}px - 72rpx - env(safe-area-inset-bottom));" wx:else>
+                    <view class="center-col" style="margin: 0 0 150rpx 0;">
+                        <image class="no-content-pic" src="/images/icon-club.png"></image>
+                        <view class="no-content-text">还没人退坑哦</view>
+                    </view>
+                </view>
+            </block>
+        </scroll-view>
+    </swiper-item>
+</swiper>
+<retreat activity="{{activity}}" bindrefresh="onRefreshByRetreat" id="retreat" isManage="{{true}}" playerInfo="{{retreatPlayer}}" showPublic="{{showPublic}}"></retreat>
+<sign-other bindrefresh="onRefreshByModify" id="signOther" mode="modify"></sign-other>
+<post-script activity="{{activity}}" bindrefresh="onRefresh" id="postscript" type="modify"></post-script>
+<anonymous-self activity="{{activity}}" bindrefresh="onRefresh" id="anonymousSelf"></anonymous-self>
+<signOther-head bindrefresh="onRefresh" id="signOtherHead"></signOther-head>
+<groups-control bind:closePop="onCloseGroupControl" id="groupsControl"></groups-control>
+<change-name activity="{{activity}}" bind:groupNameModified="onGroupModified" id="changeName"></change-name>
+<batch-retreat activity="{{activity}}" bind:batchEnd="onBatchRetreatEnd" id="batchRetreat" selfid="{{selfid}}"></batch-retreat>
+<wxs module="comm" src="../../../../utils/comm.wxs"/>

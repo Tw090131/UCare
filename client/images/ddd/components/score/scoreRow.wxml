@@ -1,0 +1,164 @@
+<template name="showScore">
+    <view class="row">
+        <text class="{{score[0]>score[1]&&highLight?'score-red':''}}">{{score[0]}}</text>
+        <text decode="true" style="margin: 0 0 4rpx 0;">&nbsp;&nbsp;:&nbsp;&nbsp;</text>
+        <text class="{{score[1]>score[0]&&highLight?'score-red':''}}">{{score[1]}}</text>
+    </view>
+</template>
+<template name="scoreRate">
+    <view class="column score-rate">
+        <view class="column" wx:if="{{item._mode==='preview'}}">
+            <text class="waiting-text">{{base.raceOrder(item)}}</text>
+        </view>
+        <block wx:elif="{{item._status}}">
+            <view class="column" wx:if="{{item._status==='againstBye'}}">
+                <text class="waiting-text score-round">{{base.raceOrder(item)}}</text>
+                <text class="bye-text">本场轮空</text>
+            </view>
+            <view class="column" wx:elif="{{item._status==='waiting'}}">
+                <text class="waiting-text">{{base.raceOrder(item)}}</text>
+                <text class="waiting-text" wx:if="{{item._multiRaceStatus==='end'||item._multiRaceStatus==='cancel'}}">未完成</text>
+                <text class="waiting-text" wx:else>待完成</text>
+                <text class="waiting-text" wx:if="{{item.p0}}">{{comm.cutString(item.p0._realName&&item._isRealname?item.p0._realName:item.p0._nickName,8,true)}}</text>
+            </view>
+            <view class="column" wx:elif="{{item._status==='being'}}">
+                <text class="waiting-text">{{base.raceOrder(item)}}</text>
+                <text class="being-text">比赛中</text>
+                <text class="being-text" wx:if="{{item._no0===selfid}}">
+                    <block wx:if="{{item._recorder==='self'}}">记分员</block>
+                    <block wx:else>裁判</block>
+                </text>
+            </view>
+            <view class="center-col score" wx:else>
+                <view class="score-round" wx:if="{{item._roundSeq||item._order}}">
+                    <text class="waiting-text">{{base.raceOrder(item)}}</text>
+                </view>
+                <view class="center-col" wx:if="{{item.isChase}}">
+                    <template is="showScore" data="{{...{score:item._scoreChase,highLight:true}}}"></template>
+                    <view class="row single-score" wx:if="{{showChaseRoundScore}}">
+                        <text>(</text>
+                        <template is="showScore" data="{{...{score:item._scoreAll,highLight:false}}}"></template>
+                        <text>)</text>
+                    </view>
+                </view>
+                <view class="row" wx:else>
+                    <template is="showScore" data="{{...{score:item._scoreAll,highLight:true}}}"></template>
+                </view>
+            </view>
+        </block>
+        <block wx:else>
+            <view class="row score">
+                <template is="showScore" data="{{...{score:[item.wins+item.even,item.loss+item.even],highLight:true}}}"></template>
+            </view>
+            <text class="rate" wx:if="{{item.showRate}}">胜率{{item.winRate}}</text>
+        </block>
+    </view>
+</template>
+<template name="byeOrPend">
+    <view class="column one-player" style="align-self: center;">
+        <view class="center against-bye" wx:if="{{item._status==='againstBye'}}">轮空</view>
+        <block wx:else>
+            <view class="row" wx:if="{{item.type==='singles'}}">
+                <image class="head-empty" src="/images/nogender.png"></image>
+            </view>
+            <view class="row" wx:else>
+                <image class="head-empty" src="/images/nogender.png"></image>
+                <image class="head-empty" src="/images/nogender.png"></image>
+            </view>
+            <text class="center nick-name">待定</text>
+        </block>
+    </view>
+</template>
+<template name="doublesNick">
+    <view class="center-col nick-name" style="font-size: 26rpx;">
+        <block wx:if="{{item._status&&playerL._no}}">
+            <view class="row no-wrap">
+                <text wx:if="{{scoreBase.isRankBySingle(mode)}}">{{playerL._no}}号</text>
+                <text wx:elif="{{mode==='arena'}}">{{playerL._no===1?'擂主':comm.matchGroup(playerL._no-1)+'组'}}</text>
+                <text wx:elif="{{scoreBase.isCommMatch(mode)}}">{{comm.noAtTeam(playerL._no,groups)}}号</text>
+                <text wx:elif="{{mode==='fixedMatch'}}">{{comm.noAtTeam(comm.matchGroup(playerL._no),groups)}}组</text>
+                <text wx:else>{{comm.matchGroup(playerL._no)}}组</text>
+                <text>{{comm.cutString(playerL._realName&&showReal?playerL._realName:playerL._nickName,10,true)}}</text>
+            </view>
+            <view class="row no-wrap">
+                <text decode="true" style="font-size: 20rpx; color: #999;">/&nbsp;</text>
+                <text wx:if="{{scoreBase.isRankBySingle(mode)}}">{{playerR._no}}号</text>
+                <text wx:elif="{{scoreBase.isCommMatch(mode)}}">{{comm.noAtTeam(playerR._no,groups)}}号</text>
+                <text>{{comm.cutString(playerR._realName&&showReal?playerR._realName:playerR._nickName,10,true)}}</text>
+            </view>
+        </block>
+        <block wx:else>
+            <text>{{comm.cutString(playerL._realName&&showReal?playerL._realName:playerL._nickName,12,true)}}</text>
+            <text>
+                <text style="font-size: 20rpx; color: #999;">/</text> {{comm.cutString(playerR._realName&&showReal?playerR._realName:playerR._nickName,10,true)}}</text>
+        </block>
+    </view>
+</template>
+<template name="partnerPlayer">
+    <view catchtap="onClickHead" class="player-head" data-role="{{player}}" hoverClass="stopss" hoverStopPropagation="{{canClickHead}}">
+        <image class="head-pic" src="{{player._avatarUrl}}" wx:if="{{player._avatarUrl}}"></image>
+        <image class="head-pic" src="/images/userDefault.png" wx:else></image>
+        <view class="center me" style="{{isLeft?'left: -15rpx;':''}}" wx:if="{{player._openid===selfid&&showMe}}">我</view>
+        <view class="center gender-range" wx:if="{{mode==='mixRound'&&player._gender}}">
+            <image class="gender-pic" src="/images/man.png" wx:if="{{player._gender===1}}"></image>
+            <image class="gender-pic" src="/images/woman.png" wx:elif="{{player._gender===2}}"></image>
+        </view>
+    </view>
+</template>
+<template name="doublesHeadNick">
+    <view class="column one-player" wx:if="{{playerL&&playerR}}">
+        <view class="row">
+            <template is="partnerPlayer" data="{{...{player:playerL,canClickHead:canClickHead,selfid:selfid,showMe:showMe,mode:mode,isLeft:true}}}"></template>
+            <template is="partnerPlayer" data="{{...{player:playerR,canClickHead:canClickHead,selfid:selfid,showMe:showMe,mode:mode,isLeft:false}}}"></template>
+        </view>
+        <template is="doublesNick" data="{{...{playerL:playerL,playerR:playerR,mode:mode,groups:groups,showReal:showReal,item:item}}}"></template>
+    </view>
+    <template is="byeOrPend" data="{{item:item}}" wx:else></template>
+</template>
+<template name="singlesNick">
+    <view class="center nick-name no-wrap">
+        <block wx:if="{{no}}">
+            <text wx:if="{{mode==='arena'}}">{{no===1?'擂主':no-1+'号'}}</text>
+            <text wx:elif="{{scoreBase.isMatchSingles(mode)}}">{{comm.noAtTeam(no,groups)}}号</text>
+            <text wx:elif="{{item._status}}">{{no}}号</text>
+            <text>{{comm.cutString(player._realName&&showReal?player._realName:player._nickName,8,true)}}</text>
+        </block>
+        <text wx:else>{{comm.cutString(player._realName&&showReal?player._realName:player._nickName,12,true)}}</text>
+    </view>
+</template>
+<template name="onePlayer">
+    <view catchtap="onClickHead" class="player-head" data-role="{{player}}" hoverClass="stopss" hoverStopPropagation="{{canClickHead}}">
+        <image class="head-pic" src="{{player._avatarUrl}}" wx:if="{{player._avatarUrl}}"></image>
+        <image class="head-pic" src="/images/userDefault.png" wx:else></image>
+        <view class="center me" wx:if="{{player._openid===selfid&&showMe}}">我</view>
+    </view>
+</template>
+<template name="singlesHeadNick">
+    <view class="column one-player" wx:if="{{player}}">
+        <template is="onePlayer" data="{{...{player:player,selfid:selfid,canClickHead:canClickHead,showMe:showMe}}}"></template>
+        <template is="singlesNick" data="{{...{player:player,no:player._no,groups:groups,mode:mode,showReal:showReal,item:item}}}"></template>
+    </view>
+    <template is="byeOrPend" data="{{item:item}}" wx:else></template>
+</template>
+<view bindtap="onTapRow" class="left-col row-block" hoverClass="block-hover">
+    <view class="end-time" wx:if="{{showTime}}">{{comm.getYYMMDD(item._endTimeMil)}} {{comm.getHHMM(item._endTimeMil)}}</view>
+    <view style="padding: 6rpx 10rpx 0 0;" wx:else></view>
+    <view class="row" style="width: 100%;">
+        <view class="top players" wx:if="{{item.type==='singles'}}">
+            <template is="singlesHeadNick" data="{{...{selfid:selfid,canClickHead:canClickHead,showMe:showMe,groups:groups,mode:item.subtype,showReal:item._isRealname,item:item,player:item.p1}}}"></template>
+            <view class="center compare">vs</view>
+            <template is="singlesHeadNick" data="{{...{selfid:selfid,canClickHead:canClickHead,showMe:showMe,groups:groups,mode:item.subtype,showReal:item._isRealname,item:item,player:item.p2}}}"></template>
+        </view>
+        <view class="top players" wx:else>
+            <template is="doublesHeadNick" data="{{...{selfid:selfid,canClickHead:canClickHead,showMe:showMe,groups:groups,mode:item.subtype,showReal:item._isRealname,item:item,playerL:item.p1,playerR:item.p2}}}"></template>
+            <view class="compare">vs</view>
+            <template is="doublesHeadNick" data="{{...{selfid:selfid,canClickHead:canClickHead,showMe:showMe,groups:groups,mode:item.subtype,showReal:item._isRealname,item:item,playerL:item.p3,playerR:item.p4}}}"></template>
+        </view>
+        <template is="scoreRate" data="{{...{item:item,selfid:selfid,showChaseRoundScore:showChaseRoundScore}}}"></template>
+    </view>
+    <view class="center status-being" wx:if="{{item._status==='waiting'&&selfid===item.p0._openid}}">判</view>
+    <view class="center modified" wx:if="{{item._creatorid&&item._kind==='modify'}}">改</view>
+</view>
+<wxs module="comm" src="../../utils/comm.wxs"/>
+<wxs module="scoreBase" src="scoreBase.wxs"/>
+<wxs module="base">var raceOrder = (function (race){if (race.againstName){return(race.againstName)};var str = '';if (race._roundSeq){str = '第' + race._roundSeq + '-' + race._roundOrder} else {str = '第' + race._order};if (race.subtype === 'wheelMatch'){str += '局'} else {str += '场'};return(str)});module.exports.raceOrder = raceOrder;</wxs>

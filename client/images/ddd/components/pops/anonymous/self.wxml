@@ -1,0 +1,100 @@
+<template name="showHeads">
+    <scroll-view class="heads-scroll" scrollIntoView="head{{crtItemIdx-2}}" scrollX="{{true}}">
+        <view class="row">
+            <view bindtap="onSelectHead" class="head-block" data-index="{{index}}" id="head{{index}}" wx:for="{{pics}}" wx:key="key">
+                <image class="head-pic" src="{{path+item.file}}"></image>
+                <view class="center selected" style="position: absolute; bottom: 2rpx; right: -16rpx;" wx:if="{{crtItemIdx===index}}">
+                    <view class="right-ss"></view>
+                </view>
+            </view>
+        </view>
+    </scroll-view>
+</template>
+<template name="main-content">
+    <view class="left-col content">
+        <view class="row">
+            <view bindtap="onGenderHead" class="row heads-type" style="padding-left: 0;">
+                <checkbox checked="{{headsType==='genderHead'}}" style="transform: scale(0.7); margin-left: 0;"></checkbox>
+                <text class="heads-text" wx:if="{{gender===1}}">男性头像</text>
+                <text class="heads-text" wx:else>女性头像</text>
+            </view>
+            <view bindtap="onRoleHead" class="row heads-type">
+                <checkbox checked="{{headsType==='roleHead'}}" style="transform: scale(0.7);"></checkbox>
+                <text class="heads-text">打球</text>
+            </view>
+            <view bindtap="onSecretHead" class="row heads-type">
+                <checkbox checked="{{headsType==='secretHead'}}" style="transform: scale(0.7);"></checkbox>
+                <text class="heads-text">神秘人</text>
+            </view>
+            <view bindtap="onCustomHead" class="row heads-type">
+                <checkbox checked="{{headsType==='customHead'}}" style="transform: scale(0.7);"></checkbox>
+                <text class="heads-text">自定义</text>
+            </view>
+        </view>
+        <view class="heads-ranges">
+            <block wx:if="{{headsType==='genderHead'}}">
+                <template is="showHeads" data="{{...{crtItemIdx:crtItemIdx,path:headsConfig.path,pics:headsConfig.genderHeads.man}}}" wx:if="{{gender===1}}"></template>
+                <template is="showHeads" data="{{...{crtItemIdx:crtItemIdx,path:headsConfig.path,pics:headsConfig.genderHeads.woman}}}" wx:else></template>
+            </block>
+            <block wx:elif="{{headsType==='roleHead'}}">
+                <template is="showHeads" data="{{...{crtItemIdx:crtItemIdx,path:headsConfig.path,pics:headsConfig.roleHeads.man}}}" wx:if="{{gender===1}}"></template>
+                <template is="showHeads" data="{{...{crtItemIdx:crtItemIdx,path:headsConfig.path,pics:headsConfig.roleHeads.woman}}}" wx:else></template>
+            </block>
+            <block wx:elif="{{headsType==='secretHead'}}">
+                <template is="showHeads" data="{{...{crtItemIdx:crtItemIdx,path:headsConfig.path,pics:headsConfig.secretHeads.man}}}" wx:if="{{gender===1}}"></template>
+                <template is="showHeads" data="{{...{crtItemIdx:crtItemIdx,path:headsConfig.path,pics:headsConfig.secretHeads.woman}}}" wx:else></template>
+            </block>
+            <view class="row custom-heads" wx:elif="{{headsType==='customHead'}}">
+                <text>头像：</text>
+                <view bindtap="onDelCustomHead" class="center head-block" style="margin-left: 25rpx;" wx:if="{{avatarUrl}}">
+                    <image class="head-pic" src="{{avatarUrl}}"></image>
+                    <view class="center del-custom">
+                        <text style="margin: 0 0 2rpx 0;">×</text>
+                    </view>
+                </view>
+                <view bindtap="onChooseImage" class="center add-custom" wx:else>
+                    <text style="margin: 0 0 5rpx 0;">+</text>
+                </view>
+            </view>
+        </view>
+        <view class="row nick-ranges" wx:if="{{kind==='self'}}">
+            <text>昵称：</text>
+            <input class="nick-input" disabled="{{true}}" placeholder="本次活动需真实姓名哦" placeholderClass="not-fill" wx:if="{{isRealname}}"></input>
+            <input bindinput="onNickInput" class="nick-input" cursorSpacing="135" holdKeyboard="true" maxlength="{{16}}" placeholder="未填将显示原昵称" placeholderClass="not-fill" value="{{nickName}}" wx:else></input>
+        </view>
+        <view class="row level-ranges" wx:if="{{kind==='self'}}">
+            <text class="level-title">等级：</text>
+            <view bindtap="onSecretLevel" class="row level-check">
+                <checkbox checked="{{secretLevel}}" style="transform: scale(0.7);"></checkbox>
+                <text class="heads-text">显示为保密</text>
+            </view>
+        </view>
+    </view>
+</template>
+<view catchtap="onDoNothing" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view class="title">在公开名单匿名为</view>
+        <template is="main-content" data="{{...{headsType:headsType,gender:gender,headsConfig:headsConfig,crtItemIdx:crtItemIdx,nickName:nickName,secretLevel:secretLevel,kind:kind,avatarUrl:avatarUrl,isRealname:activity._infos.isRealname}}}"></template>
+        <view class="row">
+            <view bindtap="onPayConfirm" class="center btn-green btn-comfirm" hoverClass="btn-green-hover">
+                <text wx:if="{{headsType==='genderHead'}}">支付0.5元</text>
+                <text wx:elif="{{headsType==='roleHead'}}">支付0.58元</text>
+                <text wx:elif="{{headsType==='secretHead'}}">支付0.68元</text>
+                <text wx:elif="{{headsType==='customHead'}}">支付0.88元</text>
+            </view>
+        </view>
+        <view class="row">
+            <view bindtap="onAgree" class="row agree-ss">
+                <view class="center selected" wx:if="{{isAgree}}">
+                    <view class="right-ss"></view>
+                </view>
+                <view class="center un-selected" wx:else></view>
+                <text>我同意</text>
+            </view>
+            <view bindtap="onAgreement" class="row agree-ss">
+                <text style="color: var(--main-color-blue-strong);">匿名说明&协议</text>
+            </view>
+        </view>
+        <view catchtap="onClosePop" class="popup-close">×</view>
+    </view>
+</view>

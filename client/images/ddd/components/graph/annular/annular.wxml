@@ -1,0 +1,16 @@
+<view class="annular" style="width: {{diam}}rpx; height: {{diam}}rpx;">
+    <view class="left-box" style="width: {{diam/2}}rpx; height: {{diam}}rpx;">
+        <view class="left-circle" style="width: {{diam/2}}rpx; height: {{diam}}rpx; {{percent>50?'transform: rotate('+percent*3.6+'deg);':''}}"></view>
+    </view>
+    <view class="right-box" style="width: {{diam/2}}rpx; height: {{diam}}rpx;">
+        <view class="right-circle" style="width: {{diam/2}}rpx; height: {{diam}}rpx; {{percent<=50?'transform: rotate('+percent*3.6-180+'deg);':'transform: rotate(0deg);'}}"></view>
+    </view>
+    <view class="center middle" style="width: {{diam*0.8}}rpx; height: {{diam*0.8}}rpx;" wx:if="{{showMid}}">
+        <view calss="bottom" wx:if="{{percent<100}}">
+            <text>{{percent}}</text>
+            <text style="font-size: 18rpx;">%</text>
+        </view>
+        <view style="font-size: 24rpx;" wx:else>完成</view>
+    </view>
+    <view class="center middle" style="width: {{diam*0.65}}rpx; height: {{diam*0.65}}rpx;" wx:else></view>
+</view>

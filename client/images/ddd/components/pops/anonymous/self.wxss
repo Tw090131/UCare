@@ -1,0 +1,102 @@
+@import "/components/pops/payfor/payfor.wxss";
+.title {
+  font-size: 30rpx;
+  margin: 40rpx 0 0;
+}
+.heads-type {
+  padding: 20rpx 10rpx;
+}
+.heads-text {
+  color: #333;
+  font-size: 28rpx;
+  margin: 0 0 0-8rpx;
+}
+.heads-ranges {
+  margin: 0 0 30rpx;
+}
+.heads-scroll {
+  height: 102rpx;
+  width: 76vw;
+}
+.head-block {
+  margin: 0 15rpx 0 0;
+  padding: 10rpx 0;
+  position: relative;
+}
+.head-block,
+.head-pic {
+  height: 82rpx;
+  width: 82rpx;
+}
+.head-pic {
+  border-radius: 100rpx;
+}
+.custom-heads,
+.level-ranges,
+.nick-ranges,
+.other-ranges {
+  color: #333;
+  font-size: 28rpx;
+  margin: 5rpx 0 0 10rpx;
+}
+.custom-heads {
+  margin: 0 0 0 10rpx;
+}
+.nick-ranges {
+  margin: 15rpx 0 10rpx 10rpx;
+}
+.other-ranges {
+  margin: 0;
+}
+.add-custom {
+  border: 2rpx dashed #888;
+  border-radius: 15rpx;
+  color: #888;
+  font-size: 50rpx;
+  height: 78rpx;
+  line-height: 1;
+  margin: 10rpx 0 10rpx 25rpx;
+  width: 78rpx;
+}
+.del-custom {
+  background-color: var(--main-color-blue);
+  border-radius: 100rpx;
+  color: #fff;
+  font-size: 24rpx;
+  height: 28rpx;
+  line-height: 1;
+  position: absolute;
+  right: -8rpx;
+  top: -5rpx;
+  width: 28rpx;
+}
+.nick-input {
+  border: 2rpx solid #ccc;
+  border-radius: 15rpx;
+  color: #000;
+  font-size: 28rpx;
+  height: 60rpx;
+  margin: 0 25rpx;
+  padding: 0rpx 20rpx;
+  text-align: start;
+  width: 300rpx;
+}
+.not-fill {
+  color: #888;
+  font-size: 28rpx;
+}
+.level-title {
+  margin: 30rpx 0 0;
+}
+.level-check {
+  padding: 30rpx 0 0 20rpx;
+}
+.other-nick {
+  padding: 30rpx 0 0;
+}
+.btn-comfirm {
+  width: 420rpx;
+}
+.agree-ss {
+  padding: 18rpx 0 50rpx;
+}

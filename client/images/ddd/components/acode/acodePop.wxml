@@ -1,0 +1,10 @@
+<view catchtap="onClosePop" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <text class="title">{{title}}</text>
+        <view class="center loading" wx:if="{{!acodeUrl}}">
+            <image class="loading-pic" src="/images/loading.gif"></image>
+        </view>
+        <image class="acode-pic" showMenuByLongpress="true" src="{{acodeUrl}}" wx:else></image>
+        <view catchtap="onClosePop" class="popup-close">×</view>
+    </view>
+</view>

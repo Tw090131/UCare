@@ -1,0 +1,101 @@
+<template name="playerslist">
+    <view class="column players" style="position: relative;">
+        <view class="left-col players-block">
+            <block wx:for="{{players}}" wx:for-item="role" wx:key="key">
+                <view catch:tap="onChoose" class="row one-pker-range" data-player="{{role}}" hoverClass="player-hover" id="player{{1+index}}" style="padding: 20rpx 30rpx;">
+                    <template is="playerInfos" data="{{...{role:role,selfid:selfid,players:players,index:index,type:type,page:'players',isRealname:activity._infos.isRealname}}}"></template>
+                    <view catch:tap="onGroupChange" class="center group-all" data-group-Index="{{groupIndex}}" data-index="{{index}}" data-player="{{role}}">
+                        <image class="revise-pic" src="/images/revise.png"></image>
+                    </view>
+                </view>
+                <view class="divide-line" wx:if="{{index<players.length-1}}"></view>
+            </block>
+        </view>
+    </view>
+</template>
+<template name="groupslist">
+    <view class="groups-range">
+        <block wx:if="{{item.players.length>0}}" wx:for="{{groupList}}" wx:key="key">
+            <view bind:tap="onGroupsFold" class="one-group opened" data-index="{{index}}" wx:if="{{item.showPlayers}}">
+                <view class="row group-title">
+                    <view class="group-name">
+                        <text wx:if="{{item.unGrouped}}">待分组</text>
+                        <block wx:else>
+                            <text>{{comm.numToAZ(activity._infos.groups[index].no)}}组</text>
+                            <text class="name-2" wx:if="{{activity._infos.groups[index].name}}">（{{comm.cutString(activity._infos.groups[index].name,32,true)}}）</text>
+                        </block>
+                    </view>
+                    <view class="center group-all" wx:if="{{item.unGrouped}}">
+                        <text class="change-count">{{item.players.length}}人</text>
+                    </view>
+                    <view catch:tap="onChangeGroupLimit" class="center group-all" data-index="{{index}}" wx:else>
+                        <text class="change-count">{{item.players.length}}人</text>
+                        <view style="margin: 12rpx 0 0 5rpx;">
+                            <view class="triangle" style="transform: scale(0.95);"></view>
+                        </view>
+                    </view>
+                </view>
+                <template is="playerslist" data="{{...{activity:activity,groupIndex:index,players:item.players,selfid:selfid,type:'oneGroup',navInfo:navInfo,isDebug:isDebug}}}"></template>
+            </view>
+            <view bind:tap="onGroupsOpen" class="one-group fold" data-index="{{index}}" wx:else>
+                <view class="row group-title">
+                    <view class="group-name">
+                        <text wx:if="{{item.unGrouped}}">待分组</text>
+                        <block wx:else>
+                            <text>{{comm.numToAZ(activity._infos.groups[index].no)}}组</text>
+                            <text class="name-2" wx:if="{{activity._infos.groups[index].name}}">（{{comm.cutString(activity._infos.groups[index].name,32,true)}}）</text>
+                        </block>
+                    </view>
+                    <view class="center fold-opened-2">
+                        <text class="person-cnt">{{item.players.length}}人</text>
+                        <view class="right-dir"></view>
+                    </view>
+                </view>
+            </view>
+        </block>
+    </view>
+</template>
+<import src="../groupComm.wxml"></import>
+<navigation id="navigation" title="{{status==='autoSelect'?'活动名单 · 抽签分组':'抽签分组预览'}}" url="pages/activity/groups/byAuto/byAuto"></navigation>
+<block wx:if="{{status==='autoSelect'}}">
+    <view style="padding: 15rpx 0 0 0;"></view>
+    <view class="center-col auto-select">
+        <view class="title">请选择抽签模式</view>
+        <view class="row auto-modes">
+            <view bind:tap="onAutoSelect" class="center one-auto" data-index="{{index}}" style="{{index%2!=0?'border-right: 0;':''}} {{index>=autoModes.length-2?'border-bottom: 0;':''}}" wx:for="{{autoModes}}" wx:key="key">
+                <view>{{item.name}}</view>
+                <view class="mode-seleted" wx:if="{{crtIndex===index}}">
+                    <view class="center circle-right">
+                        <view class="right-ss"></view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="row auto-opt">
+            <view class="center opt-link"></view>
+            <view bind:tap="onGroupPreview" class="center btn-blue btn-preview" hoverClass="btn-blue-hover">抽签预览</view>
+            <view bind:tap="onGroupManage" class="center opt-link">分组管理</view>
+        </view>
+    </view>
+</block>
+<scroll-view scrollY enableBackToTop="true" scrollIntoView="{{toView}}" style="height: calc(100vh - {{navInfo.height}}px); background-color: #F6F6F6; border-top: 2rpx solid #f2f2f2;" wx:elif="{{status==='autoPreview'}}">
+    <view style="padding: 15rpx 0 0 15rpx;"></view>
+    <view bind:tap="onRetry" class="row tips-info" style="position: relative;">
+        <view class="center tips-icon">!</view>
+        <view>当前为{{autoModes[crtIndex].name_2}}，可以<text style="color: var(--main-color-blue);">重新抽签</text>哦</view>
+        <view class="right-dir" style="position: absolute; right: 30rpx;"></view>
+    </view>
+    <template is="groupslist" data="{{...{activity:activity,groupList:previewGroups,selfid:selfid,type:'groupList',subtype:'byAuto',hideGrouped:false,genderType:-1,navInfo:navInfo,isDebug:isDebug}}}"></template>
+    <view style="padding: calc(112rpx + 30rpx) 0 env(safe-area-inset-bottom) 0;"></view>
+</scroll-view>
+<view class="row bars" wx:if="{{status==='autoPreview'}}">
+    <view class="row bar-auto">
+        <view bind:tap="onAutoModeSelect" class="center auto-link">抽签模式</view>
+        <view bind:tap="onPreviewConfirm" class="center btn-blue btn-byauto" hoverClass="btn-blue-hover">确定分组</view>
+        <view bind:tap="onGroupManage" class="center auto-link">分组管理</view>
+    </view>
+</view>
+<name-limit activity="{{activity}}" bind:groupChanged="onGroupChanged" groupCanPlayer="{{activity._infos.groupCanPlayer}}" id="nameLimit"></name-limit>
+<change-group activity="{{activity}}" bind:playerGroupChanged="onPlayerGroupChanged" id="changeGroup" previewGroups="{{previewGroups}}"></change-group>
+<pay-visit crtMil="{{activity.crtMil}}" id="payVisit" mode="group" page="{{pageType}}"></pay-visit>
+<wxs module="comm" src="../../../../utils/comm.wxs"/>

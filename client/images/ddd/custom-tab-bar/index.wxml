@@ -1,0 +1,16 @@
+<view class="tab-bar" hidden="{{!isShowBar}}">
+    <view bindtap="{{item.event}}" class="center-col tab-bar-item" data-index="{{index}}" data-path="{{item.pagePath}}" wx:for="{{tabs}}" wx:key="key">
+        <block wx:if="{{item.type==='page'}}">
+            <image class="icon-pic" src="{{selected===index?item.selectedIconPath:item.iconPath}}"></image>
+            <view style="color: {{selected===index?selectedColor:color}}">{{item.text}}</view>
+        </block>
+        <view class="center-col create-range" wx:else>
+            <image class="icon-pic"></image>
+            <view style="color: {{color}}">{{item.text}}</view>
+            <view class="center create">
+                <text class="plus">+</text>
+            </view>
+        </view>
+    </view>
+</view>
+<selecter id="selecter"></selecter>

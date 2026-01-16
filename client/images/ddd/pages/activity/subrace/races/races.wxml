@@ -1,0 +1,31 @@
+<import src="./tempt/races.wxml"></import>
+<scroll-view scrollY bindrefresherrefresh="onRefresh" enableBackToTop="true" refresherEnabled="true" refresherTriggered="{{triggered}}" style="height: calc(100vh - {{navInfo.height}}px - 72rpx); background-color: #F6F6F6; border-top: 2rpx solid #f2f2f2;">
+    <block wx:if="{{!isAlready}}"></block>
+    <block wx:elif="{{subraces.length<=0}}">
+        <view class="center-col no-content" style="height: calc(100vh - {{navInfo.height}}px - 72rpx);" wx:if="{{(selfid===activity._creatorid||activity.me.role[0]==='president'||activity.me.role[0]==='manager')&&crtTimeMil<=activity._endTimeMil&&activity._status!='cancel'}}">
+            <view class="center-col" style="margin: 0 0 230rpx 0;">
+                <image class="no-content-pic" src="/images/icon-club.png"></image>
+                <view bindtap="onAddSubRace" class="center btn-blue add-race" hoverClass="btn-blue-hover">添加子比赛</view>
+                <view class="tip-text">建议报名确认后再添加</view>
+            </view>
+        </view>
+        <view class="center-col no-content" style="height: calc(100vh - {{navInfo.height}}px - 72rpx);" wx:else>
+            <view class="center-col" style="margin: 0 0 230rpx 0;">
+                <image class="no-content-pic" src="/images/icon-club.png"></image>
+                <view style="margin: 20rpx 0 0 0; font-size: 30rpx;">还没有添加子比赛哦</view>
+            </view>
+        </view>
+    </block>
+    <block wx:else>
+        <template is="race-item" data="{{...{raceInfo:item,config:raceConfig}}}" wx:for="{{subraces}}" wx:key="key"></template>
+        <view style="padding: 150rpx 0 env(safe-area-inset-bottom) 0;"></view>
+    </block>
+</scroll-view>
+<block wx:if="{{activity._status!='cancel'&&(selfid===activity._creatorid||activity.me.role[0]==='president'||activity.me.role[0]==='manager')&&crtTimeMil<=activity._endTimeMil}}">
+    <view class="row bars" wx:if="{{subraces.length>0}}">
+        <view></view>
+        <view bindtap="onAddSubRace" class="center btn-blue btn-addrace" hoverClass="btn-blue-hover">添加子比赛</view>
+        <view></view>
+    </view>
+</block>
+<wxs module="comm" src="../../../../utils/comm.wxs"/>

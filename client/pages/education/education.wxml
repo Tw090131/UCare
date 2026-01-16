@@ -1,0 +1,39 @@
+<!--pages/education/education.wxml-->
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索宣教内容" value="{{searchKeyword}}" 
+           bindinput="onSearchInput" bindconfirm="onSearchConfirm" />
+  </view>
+
+  <!-- 分类筛选 -->
+  <scroll-view class="category-scroll" scroll-x>
+    <view class="category-item {{selectedCategory === item.value ? 'active' : ''}}" 
+          wx:for="{{categories}}" wx:key="value" 
+          bindtap="selectCategory" data-category="{{item.value}}">
+      {{item.label}}
+    </view>
+  </scroll-view>
+
+  <!-- 内容列表 -->
+  <view class="education-list">
+    <view class="education-item" wx:for="{{educations}}" wx:key="_id" 
+          bindtap="viewDetail" data-id="{{item._id}}">
+      <image class="education-cover" src="{{item.coverImage || '/images/default-cover.png'}}" 
+             mode="aspectFill"></image>
+      <view class="education-content">
+        <text class="education-title">{{item.title}}</text>
+        <view class="education-meta">
+          <text class="education-category" wx:for="{{item.categories}}" wx:key="*this">
+            {{item}}
+          </text>
+          <text class="education-time" wx:if="{{item.readingTime}}">{{item.readingTime}}分钟</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{educations.length === 0}}">
+      <text>暂无内容</text>
+    </view>
+  </view>
+</view>

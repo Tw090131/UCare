@@ -1,0 +1,87 @@
+<template name="player-infos">
+    <view bindtap="onMember" class="row" data-user="{{player}}">
+        <view class="head-range">
+            <view class="avatar-range">
+                <image class="head-pic" lazyLoad="true" src="{{player._anonymous.headurl}}" wx:if="{{player._anonymous.isAnonymous}}"></image>
+                <image class="head-pic" data-gender="{{player._gender}}" data-playerid="{{player._openid}}" lazyLoad="true" src="{{player._avatarUrl}}" wx:elif="{{player._avatarUrl}}"></image>
+                <image class="head-pic" src="/images/userDefault.png" wx:else></image>
+            </view>
+            <image class="pic-no1" src="/images/no1.png" wx:if="{{index===0&&!hideCrown}}"></image>
+            <view class="center me" wx:elif="{{player._openid===selfid&&member!=2}}">我</view>
+        </view>
+        <view class="left-col">
+            <view class="row">
+                <view class="name-text">
+                    <text class="nick-name" wx:if="{{!isRealname&&player._anonymous.isAnonymous&&player._anonymous.nickName}}">{{comm.cutString(player._anonymous.nickName,16,true)}}</text>
+                    <text class="nick-name" wx:else>{{comm.cutString(isRealname&&player._realName?player._realName:player._nickName,16,true)}}</text>
+                </view>
+                <image class="gender-pic" src="/images/man.png" wx:if="{{player._gender===1}}"></image>
+                <image class="gender-pic" src="/images/woman.png" wx:elif="{{player._gender===2}}"></image>
+            </view>
+            <view class="row details" wx:if="{{!hideDetail}}">
+                <text class="not-member" wx:if="{{player._memInfo.level>=0}}">{{comm.showLevel(player._memInfo.level,player._memInfo.levelvice)}}</text>
+                <text class="not-member" wx:elif="{{player._infos.level>=0}}">{{comm.showLevel(player._infos.level,player._infos.levelvice)}}</text>
+                <text class="not-member" wx:if="{{!(player._memRole&&player._memStatus==='normal')}}">非会员</text>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="right-records">
+    <view class="right rank-infos">
+        <text class="right content-num" wx:if="{{selections.point}}">{{user._point}}</text>
+        <text class="right content-num" wx:if="{{selections.alls}}">{{user._alls}}</text>
+        <text class="right content-num" wx:if="{{selections.wins}}">{{user._wins}}</text>
+        <text class="right content-num" wx:if="{{selections.gold}}">{{user._gold}}</text>
+        <text class="right content-num" wx:if="{{selections.silver}}">{{user._silver}}</text>
+        <text class="right content-num" wx:if="{{selections.last}}">{{user._last}}</text>
+        <text class="right content-num" wx:if="{{selections.roundAll}}">{{user._allRound}}</text>
+        <text class="right content-num" wx:if="{{selections.roundWin}}">{{user._winRound}}</text>
+        <text class="right content-num" wx:if="{{selections.ballsAll}}">{{user._allBalls}}</text>
+        <text class="right content-num" wx:if="{{selections.ballsWin}}">{{user._winball}}</text>
+        <text class="right content-num" wx:if="{{selections.ballsNet}}">{{user._netball}}</text>
+        <text class="right content-num" wx:if="{{selections.winRate}}">{{comm.toFixed(user._rate.alls*100,0)}}%</text>
+        <text class="right content-num" wx:if="{{selections.roundRate}}">{{comm.toFixed(user._rate.net*100,0)}}%</text>
+        <text class="right content-num" wx:if="{{selections.ballsRate}}">{{comm.toFixed(user._rate.netball*100,0)}}%</text>
+    </view>
+</template>
+<template name="right-records-title">
+    <view class="right rank-infos" style="font-size: 22rpx; color: #999;">
+        <text class="right content-num" wx:if="{{selections.point}}">积分</text>
+        <text class="right content-num" wx:if="{{selections.alls}}">总场</text>
+        <text class="right content-num" wx:if="{{selections.wins}}">胜场</text>
+        <text class="right content-num" wx:if="{{selections.gold}}">冠军</text>
+        <text class="right content-num" wx:if="{{selections.silver}}">亚军</text>
+        <text class="right content-num" wx:if="{{selections.last}}">垫底</text>
+        <text class="right content-num" wx:if="{{selections.roundAll}}">总局</text>
+        <text class="right content-num" wx:if="{{selections.roundWin}}">胜局</text>
+        <text class="right content-num" wx:if="{{selections.ballsAll}}">总球</text>
+        <text class="right content-num" wx:if="{{selections.ballsWin}}">胜球</text>
+        <text class="right content-num" wx:if="{{selections.ballsNet}}">小分</text>
+        <text class="right content-num" wx:if="{{selections.winRate}}">胜率</text>
+        <text class="right content-num" wx:if="{{selections.roundRate}}">局率</text>
+        <text class="right content-num" wx:if="{{selections.ballsRate}}">球率</text>
+    </view>
+</template>
+<template name="filter-bar">
+    <view class="center live-bar">
+        <view class="center bar-range">
+            <view bindtap="onBattleSelection" class="row" data-type="member">
+                <image class="bar-icon" src="/images/visitor_2.jpg" style="margin: 25rpx 5rpx 25rpx 0;"></image>
+                <text>{{barContent.member}}</text>
+            </view>
+            <view bindtap="onBattleSelection" class="row" data-type="time">
+                <image class="bar-icon" src="/images/time5.jpg"></image>
+                <text>{{barContent.time}}</text>
+            </view>
+            <view bindtap="onBattleSelection" class="row" data-type="mode">
+                <image class="bar-icon" src="/images/type_2.jpg"></image>
+                <text>{{barContent.modetypes}}</text>
+            </view>
+            <view bindtap="onBattleSelection" class="row" data-type="selection">
+                <image class="bar-icon" src="/images/rank_2.jpg"></image>
+                <text>{{barContent.records}}</text>
+            </view>
+        </view>
+    </view>
+</template>
+<wxs module="comm" src="../../../../utils/comm.wxs"/>

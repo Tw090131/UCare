@@ -1,0 +1,60 @@
+<template name="new-act">
+    <view class="chief-group" style="padding: 0; position: relative;">
+        <view bindtap="onNewAct" class="row option race-title" hoverClass="option-hover" style="margin: 0; padding: 20rpx 0 26rpx 0;">
+            <view class="row nick-text">
+                <view class="avatar-range">
+                    <image class="head-pic" src="/images/logo-72.png" style="width: 36rpx; height: 36rpx;"></image>
+                </view>
+                <view class="row">
+                    <text class="nick-name" style="margin: 0 0 0 6rpx;">对账单已升级：若没收到，不能报名新活动</text>
+                    <text style="color: var(--main-color-orange); font-size: 24rpx; margin: 0 0 0 10rpx;">new</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>
+<import src="./actlist.wxml"></import>
+<import src="../race/races.wxml"></import>
+<scroll-view scrollY bindrefresherrefresh="onRefresh" refresherEnabled="true" refresherTriggered="{{triggered}}" style="height: calc(100vh - {{navInfo.height}}px - 72rpx - 92rpx - env(safe-area-inset-bottom)); background-color: #f6f6f6;" wx:if="{{activityLoaded}}">
+    <block wx:if="{{!activityList||activityList.length<=0}}">
+        <view style="padding: 15rpx 50rpx 0 0;"></view>
+        <view class="center-col init-block" style="height: calc(100vh - {{navInfo.height}}px - 72rpx - 92rpx - env(safe-area-inset-bottom) - 40rpx);">
+            <view class="column init-create">
+                <text class="create-text">您还没有活动</text>
+                <view class="row">
+                    <view bindtap="onCreateActivity" class="center btn-green create-btn" hoverClass="btn-green-hover">
+                        <text>发起活动</text>
+                    </view>
+                </view>
+            </view>
+            <view class="row init-or">
+                <view class="or-line"></view>
+                <text class="or-text">特性</text>
+                <view class="or-line"></view>
+            </view>
+            <view class="left-col init-join">
+                <text class="join-text">① 系统自动维护名单，省心省时省力</text>
+                <text class="join-text">② 支持带人、候补、退坑、补报名和导出</text>
+                <text class="join-text">③ 支持AA收款、报名时收款、多退少补</text>
+                <text class="join-text">④ 支持跨群报名、智能排序、名单分组</text>
+            </view>
+            <view class="row guider">
+                <view bindtap="onSampleActivity" class="center link" hoverClass="link-hover">活动示例</view>
+                <view bindtap="onSampleClubActivity" class="center link" hoverClass="link-hover">俱乐部活动</view>
+                <view bindtap="onGuider" class="center link" data-type="activity" hoverClass="link-hover">新手指南</view>
+            </view>
+        </view>
+    </block>
+    <view class="column recent-item" wx:else>
+        <view class="row title">
+            <text class="more"></text>
+            <text>最近活动</text>
+            <text bindtap="onMoreActivity" class="right more">历史{{allnum}}次活动</text>
+        </view>
+        <template is="new-act" data></template>
+        <template is="activity-item" data="{{...{activity:item,nowMil:nowMil,selfid:selfid}}}" wx:for="{{activityList}}" wx:key="key"></template>
+        <view style="padding: 15rpx;"></view>
+    </view>
+    <shop-sift page="indexActivity" wx:if="{{false}}"></shop-sift>
+</scroll-view>
+<wxs module="comm" src="../../../utils/comm.wxs"/>

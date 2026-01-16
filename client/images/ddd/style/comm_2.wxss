@@ -1,0 +1,15 @@
+.choosed {
+  background-color: var(--main-color-green);
+  height: 28rpx;
+  width: 28rpx;
+}
+.choosed,
+.un-choosed {
+  border-radius: 50%;
+  margin: 0 15rpx 0 0;
+}
+.un-choosed {
+  border: 2rpx solid #ccc;
+  height: 24rpx;
+  width: 24rpx;
+}

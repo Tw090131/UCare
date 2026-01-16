@@ -1,0 +1,58 @@
+<navigation id="navigation" title="微信登录" url="/pages/login/login"></navigation>
+<view class="center-col container" style="height: calc(100vh - {{navInfo.height}}px);">
+    <view class="center">
+        <button bind:chooseavatar="onChooseAvatar" bindtap="onShowLoading" openType="chooseAvatar" plain="true" size="mini" style="font-size: 30rpx; color: #333; background-color: white; border: 0; width: 50vw; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; margin: 0 0 110rpx 0; line-height: 1.33;">
+            <image class="avatar" src="{{avatarUrl}}"></image>
+            <view class="head">
+                <text wx:if="{{avatarUrl===defaultUrl}}">设置头像</text>
+                <text style="color: #999;" wx:else>修改头像</text>
+            </view>
+        </button>
+    </view>
+    <view class="row nick-line">
+        <view class="title">昵称：</view>
+        <view class="center input-range">
+            <input bindinput="onNickInput" class="input" cursorSpacing="90" placeholder="请输入昵称" placeholderClass="not-fill" type="nickname" value="{{nickname}}"></input>
+        </view>
+        <view class="title"></view>
+    </view>
+    <view class="top sex-line">
+        <view class="title" style="padding: 30rpx 0;">性别：</view>
+        <view class="left-col">
+            <view class="center gender">
+                <view bindtap="onGenderMan" class="center gender-man">
+                    <checkbox checked="{{gender===1}}" style="transform: scale(0.75);"></checkbox>
+                    <text>男</text>
+                    <image class="gender-pic" src="/images/man.png"></image>
+                </view>
+                <view style="padding: 0 2vw 0 0;"></view>
+                <view bindtap="onGenderWoman" class="center gender-woman">
+                    <checkbox checked="{{gender===2}}" style="transform: scale(0.75);"></checkbox>
+                    <text>女</text>
+                    <image class="gender-pic" src="/images/woman.png"></image>
+                </view>
+            </view>
+            <view bind:tap="onGenderQues" class="row gender-tips" wx:if="{{gender}}">
+                <text>※ 登录后性别不可改哦</text>
+                <view class="center ques">?</view>
+            </view>
+        </view>
+        <view class="title"></view>
+    </view>
+    <view class="center-col">
+        <view bindtap="onConfirm" class="center btn-green btn-login" hoverClass="btn-green-hover">立即登录</view>
+        <view class="row">
+            <view bindtap="onAgree" class="row agree-ss">
+                <view class="center selected" wx:if="{{isAgree}}">
+                    <view class="right-ss"></view>
+                </view>
+                <view class="center un-selected" wx:else></view>
+                <text>我同意</text>
+            </view>
+            <view bindtap="onAgreement" class="row agree-ss">
+                <text style="color: var(--main-color-blue-strong);">羽毛球助手服务协议</text>
+            </view>
+        </view>
+    </view>
+</view>
+<privacy bindprivacyAgree="onPrivacyAgree" bindprivacyReject="onPrivacyReject" id="privacy"></privacy>

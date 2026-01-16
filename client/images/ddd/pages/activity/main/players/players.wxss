@@ -1,0 +1,121 @@
+@import "/pages/activity/main/players/selector.wxss";
+.join-time {
+  color: #aaa;
+  font-size: 24rpx;
+  margin: 6rpx 0 0;
+}
+.avatar-range {
+  margin: 0 22rpx 6rpx 0;
+}
+.me {
+  font-size: 22rpx;
+  height: 38rpx;
+  line-height: 1;
+  right: 10rpx;
+  top: -12rpx;
+  width: 38rpx;
+}
+.btn-retreat {
+  color: var(--main-color-blue);
+  font-size: 26rpx;
+  padding: 40rpx 0 40rpx 30rpx;
+}
+.bars {
+  background-color: #fff;
+  border-top: 2rpx solid #f2f2f2;
+  bottom: 0;
+  color: #333;
+  font-size: 28rpx;
+  justify-content: space-evenly;
+  left: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  position: fixed;
+  right: 0;
+  transform: translate3d(0, 0, 0);
+}
+.male-pic {
+  height: 26rpx;
+  margin: 0 8rpx 0 0;
+  width: 20rpx;
+}
+.order-change {
+  padding: 30rpx 0;
+}
+.revise {
+  height: 22rpx;
+  margin: 0 0 0 5rpx;
+  width: 22rpx;
+}
+.arrived {
+  background-color: var(--main-color-green);
+  border-radius: 8rpx;
+  color: #fff;
+  font-size: 20rpx;
+  margin: 0 0 0 10rpx;
+  padding: 2rpx 8rpx;
+}
+.return-all {
+  font-size: 28rpx;
+  height: 72rpx;
+  margin: 25rpx 0 0;
+  width: 280rpx;
+}
+.gender-count {
+  padding: 32rpx 10rpx;
+}
+.gender-restore {
+  border: 2rpx solid var(--main-color-orange);
+  border-radius: 100rpx;
+  color: var(--main-color-orange);
+  font-size: 22rpx;
+  font-weight: 700;
+  height: 24rpx;
+  line-height: 0;
+  margin: 0 0 0 5rpx;
+  width: 24rpx;
+}
+.check-text {
+  margin: 0 0 0-10rpx;
+}
+.add-numss {
+  background-color: #f2f2f2;
+  border-radius: 100rpx;
+  color: #555;
+  font-size: 26rpx;
+  line-height: 1;
+  margin: 2rpx 0rpx 0 10rpx;
+  padding: 6rpx 12rpx;
+}
+.one-group {
+  background-color: #fff;
+  margin: 0 0 15rpx;
+  padding: 6rpx 0 15rpx;
+  width: 100vw;
+}
+.fold {
+  padding: 6rpx 0 36rpx;
+}
+.group-title {
+  padding: 30rpx 0 0;
+  position: relative;
+}
+.group-name {
+  color: #333;
+  margin: 0 0 0 35rpx;
+}
+.name-2 {
+  font-size: 30rpx;
+}
+.fold-opened,
+.fold-opened-2 {
+  color: #999;
+  position: absolute;
+  right: 18rpx;
+}
+.fold-opened-2 {
+  right: 20rpx;
+}
+.person-cnt {
+  font-size: 26rpx;
+  margin: 0 6rpx 0 0;
+}

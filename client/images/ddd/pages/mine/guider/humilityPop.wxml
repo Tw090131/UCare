@@ -1,0 +1,37 @@
+<view catchtap="onClosePop" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <text class="title">让分指南</text>
+        <view class="left-col content">
+            <text class="content-text">15分制单打：男 vs 女，让3分</text>
+            <text class="content-text">
+                <text style="color: white;">15分制</text>双打：男双 vs 混双，让3分</text>
+            <text class="content-text">
+                <text style="color: white;">15分制双打：</text>男双 vs 女双，让5分</text>
+            <text class="content-text">
+                <text style="color: white;">15分制双打：</text>混双 vs 女双，让4分</text>
+        </view>
+        <view class="left-col content">
+            <text class="content-text">21分制单打：男 vs 女，让5分</text>
+            <text class="content-text">
+                <text style="color: white;">21分制</text>双打：男双 vs 混双，让5分</text>
+            <text class="content-text">
+                <text style="color: white;">21分制双打：</text>男双 vs 女双，让8分</text>
+            <text class="content-text">
+                <text style="color: white;">21分制双打：</text>混双 vs 女双，让6分</text>
+        </view>
+        <view class="left-col content">
+            <text class="content-text">31分制单打：男 vs 女，让8分</text>
+            <text class="content-text">
+                <text style="color: white;">31分制</text>双打：男双 vs 混双，让6分</text>
+            <text class="content-text">
+                <text style="color: white;">31分制双打：</text>男双 vs 女双，让10分</text>
+            <text class="content-text">
+                <text style="color: white;">31分制双打：</text>混双 vs 女双，让8分</text>
+        </view>
+        <view class="left-col content">
+            <view>※ 实际让分可根据选手水平灵活调整</view>
+        </view>
+        <view bindtap="onClosePop" class="btn-comm ok-btn" hoverClass="btn-hover">好的</view>
+        <view catchtap="onClosePop" class="popup-close">×</view>
+    </view>
+</view>

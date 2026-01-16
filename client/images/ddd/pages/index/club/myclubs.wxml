@@ -1,0 +1,85 @@
+<scroll-view scrollY bindrefresherrefresh="onRefresh" bindscrolltolower="onLower" refresherEnabled="true" refresherTriggered="{{triggered}}" style="height: calc(100vh - {{navInfo.height}}px - 72rpx - 92rpx - env(safe-area-inset-bottom)); background-color: #f6f6f6;" wx:if="{{myclubLoaded}}">
+    <block wx:if="{{!myclubs.list||myclubs.list.length<=0}}">
+        <view style="padding: 15rpx 50rpx 0 0;"></view>
+        <view class="center-col init-block" style="height: calc(100vh - {{navInfo.height}}px - 72rpx - 92rpx - env(safe-area-inset-bottom) - 40rpx);">
+            <view class="column init-create">
+                <text class="create-text">您还没有俱乐部</text>
+                <view class="row">
+                    <view bindtap="onCreateClub" class="center btn-blue create-btn" hoverClass="btn-blue-hover">
+                        <text>创建俱乐部</text>
+                    </view>
+                </view>
+            </view>
+            <view class="row init-or">
+                <view class="or-line"></view>
+                <text class="or-text">特性</text>
+                <view class="or-line"></view>
+            </view>
+            <view class="left-col init-join">
+                <text class="join-text">① 支持活跃榜、个人榜、搭档榜等榜单</text>
+                <text class="join-text">② 支持会费管理、认证会员实力等级</text>
+                <text class="join-text">③ 活动、比赛支持仅限会员报名</text>
+                <text class="join-text">④ 活动、比赛支持普通价、VIP会员价</text>
+            </view>
+            <view class="row guider">
+                <view bindtap="onSampleClub" class="center link" hoverClass="link-hover">俱乐部示例</view>
+                <view bindtap="onSampleClubJustMember" class="center link" hoverClass="link-hover">非公开俱乐部</view>
+                <view bindtap="onGuider" class="center link" data-type="club" hoverClass="link-hover">新手指南</view>
+            </view>
+        </view>
+    </block>
+    <block wx:else>
+        <view bindtap="onClub" class="top one-club" data-club="{{item}}" hoverClass="club-hover" wx:for="{{myclubs.list}}" wx:key="key">
+            <view class="column club-president" wx:if="{{item._logoUrl[0]}}">
+                <image class="head-pic" src="{{item._logoUrl[0]}}"></image>
+                <view>会长</view>
+                <view class="center" style="width: 120rpx;">{{comm.cutString(item._president._nickName[0],6,true)}}</view>
+            </view>
+            <view class="column club-president" wx:else>
+                <image class="head-pic" data-playerid="{{item._president._openid[0]}}" src="{{item._president._avatarUrl[0]}}" wx:if="{{item._president._avatarUrl[0]}}"></image>
+                <image class="head-pic" src="/images/userDefault.png" wx:else></image>
+                <view>会长</view>
+                <view class="center" style="width: 120rpx;">{{comm.cutString(item._president._nickName[0],6,true)}}</view>
+            </view>
+            <view class="left-col club-news">
+                <view class="row club-name">
+                    <text wx:if="{{item._nameSimple[0]}}">{{comm.cutString(item._nameSimple[0],20,true)}}</text>
+                    <text wx:else>{{comm.cutString(item._name[0],28,true)}}</text>
+                    <view class="role-president" wx:if="{{item._meRole==='president'}}">会长</view>
+                    <view class="role-manager" wx:if="{{item._meRole==='manager'}}">副会长</view>
+                    <view class="role-vip" wx:if="{{item._meRole==='vip'}}">VIP</view>
+                    <view class="role-member" wx:if="{{item._meRole==='member'}}">会员</view>
+                </view>
+                <view class="left-col club-info">
+                    <view class="row info-row">
+                        <image class="icon-location" src="/images/location.png"></image>
+                        <text>{{comm.cutString(item._location.name[0],30)}}</text>
+                    </view>
+                    <view class="row info-row" wx:if="{{item._contact.phone!=''}}">
+                        <view class="center circle-right">
+                            <view class="right-ss"></view>
+                        </view>
+                        <view>认证手机：{{item._contact.phone}}</view>
+                    </view>
+                    <view class="row info-row">
+                        <block wx:if="{{item._infos.man>=0}}">
+                            <image class="gender-pic" src="/images/male.png"></image>
+                            <text class="person">{{item._infos.man}}</text>
+                        </block>
+                        <block wx:if="{{item._infos.woman>=0}}">
+                            <image class="gender-pic" src="/images/female.png"></image>
+                            <text class="person">{{item._infos.woman}}</text>
+                        </block>
+                        <block wx:if="{{item._infos.person-item._infos.man-item._infos.woman>0}}">
+                            <image class="gender-pic" src="/images/nogender.png"></image>
+                            <text class="person">{{item._infos.person-item._infos.man-item._infos.woman}}</text>
+                        </block>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="center list-end" wx:if="{{myclubs.isNoMore&&myclubs.list.length>=5}}">到底了哦</view>
+        <view style="padding: 15rpx;"></view>
+    </block>
+</scroll-view>
+<wxs module="comm" src="../../../utils/comm.wxs"/>

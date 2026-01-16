@@ -1,0 +1,39 @@
+.contest-block {
+  background-color: #fff;
+  border-radius: 20rpx;
+  color: #333;
+  font-size: 28rpx;
+  margin: 0 20rpx 20rpx;
+  padding: 35rpx 35rpx 5rpx;
+  width: calc(100vw - 40rpx - 70rpx);
+}
+.intro-range {
+  width: 81%;
+}
+.contest-title {
+  color: #000;
+  font-size: 32rpx;
+  font-weight: 700;
+  margin: 0 0 20rpx;
+}
+.contest-intro {
+  margin: 0 0 12rpx;
+}
+.contest-link {
+  color: var(--main-color-blue);
+  padding: 10rpx 40rpx 30rpx 0;
+}
+.btn-range {
+  border-left: 2rpx solid #fff;
+  height: 100%;
+  width: 19%;
+}
+.begin-btn {
+  font-size: 30rpx;
+  height: 62rpx;
+  width: 115rpx;
+}
+.guider-link {
+  color: var(--main-color-blue);
+  padding: 35rpx 20rpx;
+}

@@ -1,0 +1,109 @@
+@import "/style/base.wxss";
+@import "/style/comm.wxss";
+.list {
+  padding: 15rpx 0 0;
+}
+.item-block {
+  background-color: #fff;
+  border-bottom: 2rpx solid #f9f9f9;
+  color: #333;
+  font-size: 28rpx;
+  margin: 0;
+  padding: 16rpx 20rpx;
+  position: relative;
+  width: calc(100vw - 80rpx);
+}
+.avatar-range {
+  border-radius: 100rpx;
+  line-height: 0;
+  margin: 3rpx 0;
+}
+.head-pic {
+  border-radius: 50%;
+  height: 60rpx;
+  width: 60rpx;
+}
+.head-range {
+  margin: 5rpx 0;
+  position: relative;
+}
+.gender-pic {
+  height: 20rpx;
+  margin: 0 0 0 8rpx;
+  width: 20rpx;
+}
+.name-text {
+  flex-wrap: nowrap;
+  max-width: 170rpx;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.nick-name {
+  line-height: 1;
+  margin: 0 0 0 15rpx;
+}
+.rank-infos {
+  font-size: 26rpx;
+  position: absolute;
+  right: 35rpx;
+}
+.details {
+  color: #aaa;
+  font-size: 24rpx;
+  margin: -2rpx 0 0 15rpx;
+}
+.order-range {
+  margin: 0 15rpx 0 0;
+  width: 40rpx;
+}
+.pic-order {
+  height: 40rpx;
+  width: 40rpx;
+}
+.index-order {
+  background-color: #ccc;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 20rpx;
+  height: 32rpx;
+  width: 32rpx;
+}
+.pic-no1 {
+  height: 40rpx;
+  position: absolute;
+  right: -20rpx;
+  top: -20rpx;
+  transform: rotate(45deg);
+  width: 40rpx;
+}
+.not-member {
+  color: #b8b8b8;
+  font-size: 24rpx;
+  line-height: 1;
+  margin: 5rpx 15rpx 0 0;
+}
+.no-content {
+  background-color: #fff;
+  color: #555;
+  font-size: 28rpx;
+  margin: 15rpx 0 0;
+}
+.list-content {
+  background-color: #fff;
+  border-radius: 15rpx;
+  overflow: hidden;
+}
+.rank-no {
+  width: 13vw;
+}
+.player-info {
+  padding: 0 0 0 1vw;
+  width: 39vw;
+}
+.already-all {
+  width: 16vw;
+}
+.netballs,
+.points {
+  width: calc(17vw - 15rpx);
+}

@@ -1,0 +1,47 @@
+@import "/style/base.wxss";
+@import "/style/btns.wxss";
+@import "/style/comm.wxss";
+@import "/style/comm_2.wxss";
+@import "/style/half.wxss";
+.content {
+  padding: 10rpx 0 0;
+  width: 100vw;
+}
+.one-mode {
+  border-bottom: 2rpx solid #f6f6f6;
+  height: 106rpx;
+  padding: 0 45rpx;
+  position: relative;
+  width: calc(100vw - 90rpx);
+}
+.mode-name {
+  color: #333;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+.mode-intro {
+  color: #999;
+  font-size: 26rpx;
+}
+.mode-selecter {
+  position: absolute;
+  right: 25rpx;
+}
+.btns {
+  margin: 20rpx 0;
+}
+.btn-confirm {
+  font-size: 30rpx;
+  height: 72rpx;
+  width: 320rpx;
+}
+.opt-link {
+  color: var(--main-color-blue);
+  font-size: 28rpx;
+  height: 72rpx;
+  width: 180rpx;
+}
+.popup-close {
+  font-size: 40rpx;
+  padding: 10rpx 20rpx 0 0;
+}

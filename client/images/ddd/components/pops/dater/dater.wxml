@@ -1,0 +1,40 @@
+<view catchtap="{{isCreating?'':'onClosePop'}}" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view class="row title">请选择日期</view>
+        <view class="date-selecter">
+            <view class="row week-names">
+                <view class="center one-name" wx:for="{{weeks.abbr}}" wx:for-index="wkindex" wx:key="key">
+                    <text class="crt-weekday" wx:if="{{selDay.weekDay===wkindex}}">{{weeks.full[wkindex]}}</text>
+                    <text wx:else>{{item}}</text>
+                </view>
+            </view>
+            <scroll-view scrollY scrollIntoView="day{{initSelDay.year}}{{initSelDay.month}}{{initSelDay.day}}" style="height: 490rpx; border-top: 2rpx solid #f6f6f6; border-bottom: 2rpx solid #f6f6f6;">
+                <view class="row days" wx:for="{{showDays}}" wx:for-index="rowdx" wx:for-item="oneWeek" wx:key="key">
+                    <view bindtap="onChangeDate" class="center one-day" data-date="{{oneDay}}" id="day{{oneDay.year}}{{oneDay.month}}{{oneDay.day}}" style="{{rowdx===showDays.length-1?'border-bottom: 2rpx solid #e6e6e6;':''}}{{oneDay.year===selDay.year&&oneDay.month===selDay.month&&oneDay.day===selDay.day?'color: var(--main-color-orange);':''}}" wx:for="{{oneWeek}}" wx:for-index="coldx" wx:for-item="oneDay" wx:key="key">
+                        <view class="one-day-null" wx:if="{{oneDay===null}}"></view>
+                        <text wx:elif="{{oneDay.year===today.year&&oneDay.month===today.month&&oneDay.day===today.day}}">今天</text>
+                        <block wx:elif="{{oneDay.year===selDay.year&&oneDay.month===selDay.month&&oneDay.day===selDay.day}}">
+                            <view class="center-col" wx:if="{{selDay.month>=10&&selDay.day>=10}}">
+                                <text>{{selDay.month}}月</text>
+                                <text>{{selDay.day}}日</text>
+                            </view>
+                            <text wx:else>{{selDay.month}}月{{selDay.day}}日</text>
+                        </block>
+                        <text style="color: var(--main-color-orange);" wx:elif="{{oneDay.day===1}}">{{oneDay.month}}月</text>
+                        <text wx:else>{{oneDay.day}}</text>
+                        <view class="selected" wx:if="{{oneDay.year===selDay.year&&oneDay.month===selDay.month&&oneDay.day===selDay.day}}">
+                            <view class="center circle-right">
+                                <view class="right-ss"></view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </scroll-view>
+        </view>
+        <view class="row btns">
+            <view bindtap="onConfirm" class="center btn-comm btn-confirm" hoverClass="btn-hover">确定</view>
+        </view>
+        <view style="padding-bottom: env(safe-area-inset-bottom);"></view>
+        <view catchtap="onClosePop" class="popup-close" wx:if="{{!isCreating}}">×</view>
+    </view>
+</view>

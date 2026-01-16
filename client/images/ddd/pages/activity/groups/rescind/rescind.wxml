@@ -1,0 +1,45 @@
+<import src="../byHand/byHand.wxml"></import>
+<navigation id="navigation" title="活动名单 · 取消分组" url="pages/activity/groups/rescind/rescind"></navigation>
+<scroll-view scrollY bindrefresherrefresh="onRefresh" enableBackToTop="true" refresherEnabled="true" refresherTriggered="{{triggered}}" scrollIntoView="{{toView}}" style="height: calc(100vh - {{navInfo.height}}px); background-color: #F6F6F6; border-top: 2rpx solid #f2f2f2;">
+    <view class="center" style="height: calc(100vh - {{navInfo.height}}px); background-color: white; margin: 15rpx 0 0 0;" wx:if="{{signed.length<=0&&isAlready}}">
+        <view class="center-col" style="margin: 0 0 150rpx 0;">
+            <image class="no-content-pic" src="/images/icon-club.png"></image>
+            <view class="no-content-text">还没人报名哦</view>
+        </view>
+    </view>
+    <view class="center" style="height: calc(100vh - {{navInfo.height}}px); background-color: white; margin: 15rpx 0 0 0;" wx:elif="{{!hasGrouped&&isAlready}}">
+        <view class="center-col" style="margin: 0 0 150rpx 0;">
+            <image class="no-content-pic" src="/images/icon-club.png"></image>
+            <view class="no-content-text">您还没有将报名分组哦</view>
+        </view>
+    </view>
+    <block wx:elif="{{groupList.length>0}}">
+        <view style="padding: 15rpx 0 0 15rpx;"></view>
+        <view class="row tips-info">
+            <view class="center tips-icon">!</view>
+            <view>这里仅显示已分组的报名哦</view>
+            <view catch:tap="onAllChoosed" class="center group-all">
+                <view class="group-text">全选</view>
+                <view class="center">
+                    <view class="center choosed" wx:if="{{allChoosed}}">
+                        <view class="right-ss"></view>
+                    </view>
+                    <view class="center un-choosed" wx:else></view>
+                </view>
+            </view>
+        </view>
+        <template is="groupslist" data="{{...{activity:activity,groupList:groupList,selfid:selfid,type:'groupList',subtype:'rescind',hideGrouped:false,genderType:-1,navInfo:navInfo,isDebug:isDebug}}}" wx:if="{{crtOrder==='group'}}"></template>
+        <view style="padding: calc(112rpx + 30rpx) 0 env(safe-area-inset-bottom) 0;"></view>
+    </block>
+</scroll-view>
+<view class="center bars" wx:if="{{isAlready&&hasGrouped&&groupList.length>0}}">
+    <view class="center opt-link">
+        <text wx:if="{{choosedMan>0&&choosedWoman>0}}">当前已选：男×{{choosedMan}}，女×{{choosedWoman}}</text>
+        <text wx:elif="{{choosedMan>0}}">当前已选：男×{{choosedMan}}</text>
+        <text wx:elif="{{choosedWoman>0}}">当前已选：女×{{choosedWoman}}</text>
+        <text wx:else>请选择需取消分组的报名</text>
+    </view>
+    <view bindtap="onConfirm" class="center btn-blue opt-btn" hoverClass="btn-blue-hover">确定</view>
+</view>
+<pay-visit crtMil="{{activity.crtMil}}" id="payVisit" mode="group" page="{{pageType}}"></pay-visit>
+<wxs module="comm" src="../../../../utils/comm.wxs"/>

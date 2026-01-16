@@ -1,0 +1,27 @@
+<!--pages/adverse/adverse.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">不良反应记录</text>
+    <view class="add-btn" bindtap="addAdverseEvent">
+      <text>+ 添加记录</text>
+    </view>
+  </view>
+
+  <view class="event-list">
+    <view class="event-item" wx:for="{{adverseEvents}}" wx:key="_id">
+      <view class="event-header">
+        <text class="event-type">{{item.typeName}}</text>
+        <text class="event-severity {{item.severity}}">{{item.severityName}}</text>
+      </view>
+      <view class="event-info">
+        <text class="event-date">{{item.dateStr}}</text>
+        <text class="event-duration" wx:if="{{item.duration}}">持续 {{item.duration}} 天</text>
+      </view>
+      <text class="event-desc" wx:if="{{item.description}}">{{item.description}}</text>
+    </view>
+
+    <view class="empty-state" wx:if="{{adverseEvents.length === 0}}">
+      <text>暂无记录</text>
+    </view>
+  </view>
+</view>

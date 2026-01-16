@@ -1,0 +1,52 @@
+@import "/style/base.wxss";
+@import "/style/btns.wxss";
+@import "/style/comm.wxss";
+@import "/style/half.wxss";
+.title {
+  color: #333;
+  font-size: 30rpx;
+  height: 110rpx;
+}
+.date-selecter {
+  color: #000;
+  font-size: 24rpx;
+}
+.week-names {
+  justify-content: space-evenly;
+  margin: 10rpx 0 20rpx;
+  width: 100vw;
+}
+.one-name {
+  width: calc(100vw / 7);
+}
+.crt-weekday {
+  color: var(--main-color-orange);
+}
+.days {
+  justify-content: space-evenly;
+}
+.one-day {
+  border-right: 2rpx solid #f0f0f0;
+  border-top: 2rpx solid #f0f0f0;
+  height: 80rpx;
+  position: relative;
+  width: calc(100vw / 7 - 4rpx);
+}
+.one-day-null {
+  background-color: #fafafa;
+  height: 100%;
+  width: 100%;
+}
+.selected {
+  position: absolute;
+  right: 1rpx;
+  top: 1rpx;
+}
+.btns {
+  margin: 30rpx 0;
+}
+.btn-confirm {
+  font-size: 30rpx;
+  height: 66rpx;
+  width: 260rpx;
+}

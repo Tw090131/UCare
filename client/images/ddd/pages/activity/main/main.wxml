@@ -1,0 +1,180 @@
+<template name="leftLinks">
+    <view class="center links">
+        <view bindtap="onHome" class="column one-link" wx:if="{{pagesCnt===1}}">
+            <image class="icon-pic" src="/images/home.jpg"></image>
+            <text>首页</text>
+        </view>
+        <view bindtap="onLevels" class="column one-link" wx:else>
+            <image class="icon-pic" src="/images/level.jpg"></image>
+            <text>实力</text>
+        </view>
+        <view bindtap="onHelp" class="column one-link">
+            <image class="icon-pic" src="/images/help.jpg"></image>
+            <text>帮助</text>
+        </view>
+        <button bindtap="onBanShareTip" plain="true" size="mini" style="font-size: 26rpx; color: #666; background-color: white; border: 0; width: 13.5vw; height: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; margin: 0; line-height: 1.33;" wx:if="{{activity._infos.banShare}}">
+            <image class="icon-pic" src="/images/share.jpg"></image>
+            <text>分享</text>
+        </button>
+        <button id="leftBottom" openType="share" plain="true" size="mini" style="font-size: 26rpx; color: #666; background-color: white; border: 0; width: 13.5vw; height: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; margin: 0; line-height: 1.33;" wx:else>
+            <image class="icon-pic" src="/images/share.jpg"></image>
+            <text>分享</text>
+        </button>
+    </view>
+</template>
+<template name="end">
+    <view class="center bars">
+        <template is="leftLinks" data="{{...{pagesCnt:pagesCnt}}}"></template>
+        <view class="center join-range" wx:if="{{selfid===activity._creatorid}}">
+            <view bindtap="onReceiptActivity" class="center btn-green join-btn" hoverClass="btn-green-hover" wx:if="{{activity._receiptid}}">
+                <text wx:if="{{activity._receiptType==='new'}}">收款对账单</text>
+                <text wx:else>收款单</text>
+            </view>
+            <view bindtap="_dealReceiptBefore" class="center btn-green join-btn" hoverClass="btn-green-hover" wx:elif="{{activity._receiptBeforeid}}">活动前对账单</view>
+            <view bindtap="onCreditActivity" class="center btn-green join-btn" hoverClass="btn-green-hover" wx:elif="{{activity._creditid}}">退款单</view>
+            <view bindtap="onReceiptActivity" class="center btn-green join-btn" hoverClass="btn-green-hover" wx:elif="{{activity._infos.feeMode==='offline'||activity._infos.feeMode==='AAafter'}}">收款对账</view>
+            <view bindtap="_dealReceiptBefore" class="center btn-green join-btn" hoverClass="btn-green-hover" wx:elif="{{activity._infos.feeMode==='before'}}">收款对账</view>
+            <view bindtap="onMorelessActivity" class="center btn-green join-btn" hoverClass="btn-green-hover" wx:elif="{{activity._infos.feeMode==='moreless'}}">多退少补</view>
+            <view class="center btn-green btn-green-hover join-btn" wx:else>活动已结束</view>
+        </view>
+        <view class="center join-range" wx:elif="{{isPlayer}}">
+            <view bindtap="onReceiptActivity" class="center btn-green join-btn" hoverClass="btn-green-hover" wx:if="{{activity._receiptid}}">
+                <text wx:if="{{activity._receiptType==='new'}}">收款对账单</text>
+                <text wx:else>收款单</text>
+            </view>
+            <view bindtap="_dealReceiptBefore" class="center btn-green join-btn" hoverClass="btn-green-hover" wx:elif="{{activity._receiptBeforeid}}">活动前对账单</view>
+            <view bindtap="onCreditActivity" class="center btn-green join-btn" hoverClass="btn-green-hover" wx:elif="{{activity._creditid}}">退款单</view>
+            <view class="center btn-green btn-green-hover join-btn" wx:else>活动已结束</view>
+        </view>
+        <view class="center join-range" wx:else>
+            <view bindtap="onReceiptActivity" class="center btn-green join-btn" hoverClass="btn-green-hover" wx:if="{{activity._receiptid}}">
+                <text wx:if="{{activity._receiptType==='new'}}">收款对账单</text>
+                <text wx:else>收款单</text>
+            </view>
+            <view bindtap="_dealReceiptBefore" class="center btn-green join-btn" hoverClass="btn-green-hover" wx:elif="{{activity._receiptBeforeid}}">活动前对账单</view>
+            <view bindtap="onCreditActivity" class="center btn-green join-btn" hoverClass="btn-green-hover" wx:elif="{{activity._creditid}}">退款单</view>
+            <view class="center btn-green btn-green-hover join-btn" wx:else>活动已结束</view>
+        </view>
+    </view>
+</template>
+<template name="being">
+    <view class="center bars">
+        <template is="leftLinks" data="{{...{pagesCnt:pagesCnt}}}"></template>
+        <view class="center join-range" wx:if="{{selfid===activity._creatorid}}">
+            <view bindtap="onReceiptActivity" class="center btn-green join-btn" hoverClass="btn-green-hover" wx:if="{{activity._receiptid}}">
+                <text wx:if="{{activity._receiptType==='new'}}">收款对账单</text>
+                <text wx:else>收款单</text>
+            </view>
+            <view bindtap="_dealReceiptBefore" class="center btn-green join-btn" hoverClass="btn-green-hover" wx:elif="{{activity._receiptBeforeid}}">活动前对账单</view>
+            <view bindtap="onCreditActivity" class="center btn-green join-btn" hoverClass="btn-green-hover" wx:elif="{{activity._creditid}}">退款单</view>
+            <view bindtap="onReceiptActivity" class="center btn-green join-btn" hoverClass="btn-green-hover" wx:elif="{{activity._infos.feeMode==='offline'||activity._infos.feeMode==='AAafter'}}">收款对账</view>
+            <view bindtap="_dealReceiptBefore" class="center btn-green join-btn" hoverClass="btn-green-hover" wx:elif="{{activity._infos.feeMode==='before'}}">收款对账</view>
+            <view bindtap="onMorelessActivity" class="center btn-green join-btn" hoverClass="btn-green-hover" wx:elif="{{activity._infos.feeMode==='moreless'}}">多退少补</view>
+            <view class="center btn-green btn-green-hover join-btn" wx:else>活动进行中</view>
+        </view>
+        <view class="center join-range" wx:elif="{{isPlayer}}">
+            <view bindtap="onReceiptActivity" class="center btn-green join-btn" hoverClass="btn-green-hover" wx:if="{{activity._receiptid}}">
+                <text wx:if="{{activity._receiptType==='new'}}">收款对账单</text>
+                <text wx:else>收款单</text>
+            </view>
+            <view bindtap="_dealReceiptBefore" class="center btn-green join-btn" hoverClass="btn-green-hover" wx:elif="{{activity._receiptBeforeid}}">活动前对账单</view>
+            <view bindtap="onCreditActivity" class="center btn-green join-btn" hoverClass="btn-green-hover" wx:elif="{{activity._creditid}}">退款单</view>
+            <view class="center btn-green btn-green-hover join-btn" wx:else>活动进行中</view>
+        </view>
+        <view class="center join-range" wx:else>
+            <view bindtap="onEnlist" class="center btn-green join-btn" hoverClass="btn-green-hover" wx:if="{{activity._infos.canSignLater}}">补报名</view>
+            <view class="center btn-green btn-green-hover join-btn" wx:else>活动进行中</view>
+        </view>
+    </view>
+</template>
+<template name="enter">
+    <view class="center bars">
+        <template is="leftLinks" data="{{...{pagesCnt:pagesCnt,selfid:selfid,activity:activity}}}"></template>
+        <view class="center join-range" wx:if="{{isPlayer}}">
+            <view bindtap="onSignOther" class="center btn-comm-strong half-btn" hoverClass="btn-comm-strong-hover">+带人</view>
+            <view bindtap="onRetreat" class="center btn-green half-btn" hoverClass="btn-green-hover">退坑</view>
+        </view>
+        <view class="center join-range" wx:else>
+            <view class="center btn-green join-btn btn-green-hover" wx:if="{{isLogining}}">报名中</view>
+            <view bindtap="onEnlist" class="center btn-green join-btn" hoverClass="btn-green-hover" wx:elif="{{activity._nos.length-1>=activity._infos.figures}}">候补报名</view>
+            <view bindtap="onEnlist" class="center btn-green join-btn" hoverClass="btn-green-hover" wx:else>立即报名</view>
+        </view>
+    </view>
+</template>
+<template name="mainTab">
+    <scroll-view scrollY bindrefresherrefresh="onRefresh" refresherEnabled="true" refresherTriggered="{{triggered}}" scrollTop="{{isSharing?0:''}}" style="height: calc(100vh - {{navInfo.height}}px); background-color: #f6f6f6; {{showTopBorder?'border-top: 2rpx solid #f2f2f2;':''}}">
+        <view class="column">
+            <activity-enlist activity="{{activity}}" bind:shareDetails="onShareDetails" bind:visitDetails="onVisitDetails" bindacode="onAcode" bindeditFigures="onEditFigures" bindremarkEdit="onRemarkEdit" bindtitleEdit="onTitleEdit" configs="{{configs}}" id="activityEnlist" isSharing="{{isSharing}}" navInfo="{{navInfo}}" players="{{uniPlayers}}" retreats="{{retreats}}" selfInfo="{{selfInfo}}" selfid="{{selfid}}"></activity-enlist>
+        </view>
+        <view style="padding: 180rpx 0 0 0;" wx:if="{{selfid===activity._creatorid||activity.me.role[0]==='president'||activity.me.role[0]==='manager'}}"></view>
+        <view style="padding: 130rpx 0 0 0;" wx:else></view>
+        <view style="padding: {{activity._subRaceOpened?'72rpx':'0rpx'}} 30rpx env(safe-area-inset-bottom) 30rpx;"></view>
+    </scroll-view>
+    <block wx:if="{{activity._status==='normal'&&crtTimeMil>activity._startTimeMil&&(selfid===activity._creatorid||activity.me.role[0]==='president'||activity.me.role[0]==='manager')}}">
+        <view bindtap="onManageEnd" class="center-col btn-green manage-ball" hoverClass="btn-green-hover" wx:if="{{crtTimeMil>activity._endTimeMil}}">
+            <image class="manage-icon" src="/images/manage.png"></image>
+            <text>管理</text>
+        </view>
+        <view bindtap="onManageBeing" class="center-col btn-green manage-ball" hoverClass="btn-green-hover" wx:elif="{{crtTimeMil>activity._startTimeMil}}">
+            <image class="manage-icon" src="/images/manage.png"></image>
+            <text>管理</text>
+        </view>
+    </block>
+    <block wx:if="{{activity._status==='normal'}}">
+        <view class="column bars" wx:if="{{crtTimeMil<activity._startTimeMil}}">
+            <block wx:if="{{selfid===activity._creatorid||activity.me.role[0]==='president'||activity.me.role[0]==='manager'}}">
+                <view class="center btns">
+                    <block wx:if="{{!isPlayer}}">
+                        <view bindtap="onEnlist" class="center btn-green multy-join" hoverClass="btn-green-hover" wx:if="{{activity._nos.length-1>=activity._infos.figures}}">候补</view>
+                        <view bindtap="onEnlist" class="center btn-green multy-join" hoverClass="btn-green-hover" wx:else>报名</view>
+                    </block>
+                    <view bindtap="onRetreat" class="center btn-green multy-join" hoverClass="btn-green-hover" wx:else>退坑</view>
+                    <button bindtouchcancel="onManualEnd" bindtouchend="onManualEnd" bindtouchstart="onManualStart" id="middle" openType="share" plain="true" size="mini" style="font-size: 30rpx; color: white; background-color: {{loginBtnColor}}; border: 0;border-radius: 100rpx; width: 45vw; height: 75rpx; display: flex; flex-direction: row; align-items: center; justify-content: center; padding: 0; margin: 0;">转发球友</button>
+                    <view bindtap="onSignOther" class="center btn-blue multy-start" hoverClass="btn-blue-hover">+带人</view>
+                </view>
+                <view class="center tip-bar">
+                    <view bindtap="onCancel" class="multy-cancel" wx:if="{{selfid===activity._creatorid||activity.me.role[0]==='president'}}">取消</view>
+                    <view bindtap="onModify" class="multy-setting">修改</view>
+                    <view bindtap="onManage" class="multy-setting">管理报名</view>
+                    <view bindtap="onGroups" class="multy-setting">名单分组</view>
+                    <view bindtap="onMore" class="multy-setting">更多</view>
+                </view>
+            </block>
+            <template is="enter" data="{{...{isPlayer:isPlayer,activity:activity,pagesCnt:pagesCnt,isLogining:isLogining,selfid:selfid}}}" wx:else></template>
+        </view>
+        <template is="being" data="{{...{isPlayer:isPlayer,activity:activity,pagesCnt:pagesCnt,selfid:selfid}}}" wx:elif="{{crtTimeMil<activity._endTimeMil}}"></template>
+        <template is="end" data="{{...{isPlayer:isPlayer,activity:activity,pagesCnt:pagesCnt,selfid:selfid}}}" wx:else></template>
+    </block>
+    <block wx:else></block>
+</template>
+<template is="mainTab" data="{{...{navInfo:navInfo,activity:activity,triggered:triggered,configs:configs,uniPlayers:uniPlayers,selfid:selfid,selfInfo:selfInfo,retreats:retreats,crtTimeMil:crtTimeMil,isPlayer:isPlayer,pagesCnt:pagesCnt,isLogining:isLogining,loginBtnColor:loginBtnColor,showTopBorder:true,isSharing:isSharing,navInfo:navInfo}}}" wx:if="{{!activity._subRaceOpened}}"></template>
+<block wx:else>
+    <view style="padding: 20rpx 0 0 0;" wx:if="{{isSharing&&navInfo.sys.platform==='android'}}"></view>
+    <view style="margin: -10rpx 0 0 0;" wx:elif="{{isSharing&&navInfo.sys.platform==='ios'}}"></view>
+    <nav bindnavchange="onSwitchType" crtType="{{crtType}}" switchList="{{switchList}}"></nav>
+    <swiper bindchange="onSwiperChanged" current="{{crtTypeIdx}}" style="height: calc(100vh - {{navInfo.height}}px - 72rpx); background-color: #f6f6f6;">
+        <swiper-item>
+            <template is="mainTab" data="{{...{navInfo:navInfo,activity:activity,triggered:triggered,configs:configs,uniPlayers:uniPlayers,selfid:selfid,selfInfo:selfInfo,retreats:retreats,crtTimeMil:crtTimeMil,isPlayer:isPlayer,pagesCnt:pagesCnt,isLogining:isLogining,loginBtnColor:loginBtnColor,isSharing:isSharing,navInfo:navInfo}}}"></template>
+        </swiper-item>
+        <swiper-item>
+            <sub-race activity="{{activity}}" bindloading="onLoading" crtType="{{crtType}}" id="subRace" selfid="{{selfid}}"></sub-race>
+        </swiper-item>
+        <swiper-item>
+            <total-rank activity="{{activity}}" bindloading="onLoading" crtType="{{crtType}}" id="totalRank" selfid="{{selfid}}"></total-rank>
+        </swiper-item>
+    </swiper>
+</block>
+<sign-other activity="{{activity}}" bindrefresh="onRefreshBySignother" bindsignOtherSuccess="onSignOtherSuccess" groupList="{{groupList}}" id="signOther" type="{{activity._nos.length-1<activity._infos.figures?'sign':'alternate'}}"></sign-other>
+<retreat activity="{{activity}}" bindrefresh="onRefreshByRetreat" id="retreat" playerInfo="{{selfPlayer}}"></retreat>
+<acode id="acode" title="{{activity._status==='normal'&&crtTimeMil<activity._startTimeMil?'活动报名二维码，可长按':'活动二维码，可长按'}}"></acode>
+<figures-pop activity="{{activity}}" bindrefresh="onRefresh" configs="{{configs}}" id="figuresPop"></figures-pop>
+<post-script activity="{{activity}}" bindrefresh="onRefresh" id="postscript"></post-script>
+<title-pop activityid="{{activity._id}}" bindrefresh="onRefresh" id="titlePop" title="{{activity._infos.title}}"></title-pop>
+<remark-pop activityid="{{activity._id}}" bindrefresh="onRefresh" id="remarkPop" remarks="{{activity._infos.remarks}}"></remark-pop>
+<groups-control bind:closePop="onCloseGroupControl" id="groupsControl"></groups-control>
+<group-select activity="{{activity}}" bind:groupSelected="onGroupSelected" groupList="{{groupList}}" id="groupSelect"></group-select>
+<copy-mode activity="{{activity}}" alternates="{{alternates}}" groupList="{{groupList}}" id="copyMode" smart="{{smart}}"></copy-mode>
+<pay-pop bindpaySuccess="onPaySuccess" bindrefresh="onRefresh" id="payPop"></pay-pop>
+<clubfee-pay activity="{{activity}}" bindclubfeePayJoined="onClubfeePayJoined" bindrefresh="onRefresh" id="clubfeePay"></clubfee-pay>
+<pay-visit crtMil="{{crtTimeMil}}" id="payVisit"></pay-visit>
+<wxs module="comm" src="../../../utils/comm.wxs"/>

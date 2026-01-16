@@ -1,0 +1,42 @@
+<view catchtap="{{isCreating?'':'onClosePop'}}" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <block wx:if="{{from==='clubCreate'}}">
+            <block wx:if="{{clubSelf.memRole==='president'||clubSelf.memRole==='manager'||clubSelf.canCreate}}">
+                <view class="center content">
+                    <view bindtap="onActivity" class="column multi-race">
+                        <image class="icon-pic" src="/images/huodong.jpg"></image>
+                        <text class="title">活动</text>
+                    </view>
+                    <view bindtap="onMultiRace" class="column multi-race">
+                        <image class="icon-pic" src="/images/icon-multi.jpg"></image>
+                        <text class="title">比赛</text>
+                    </view>
+                </view>
+                <view bindtap="onClubManager" class="left-col tips-club" wx:if="{{clubSelf.memRole==='president'}}">
+                    <text>※ 会长、副会长可直接发布动态</text>
+                    <text>※ 会员发布动态需在<text style="color: var(--main-color-blue-hover);">会员管理</text>授权</text>
+                </view>
+            </block>
+            <view class="center content" wx:else>
+                <text wx:if="{{clubSelf.isMember}}">请联系会长授权发布俱乐部动态</text>
+                <text wx:else>请先加入俱乐部</text>
+            </view>
+        </block>
+        <view class="center content" wx:else>
+            <view bindtap="onActivity" class="column multi-race">
+                <image class="icon-pic" src="/images/huodong.jpg"></image>
+                <text class="title">活动</text>
+            </view>
+            <view bindtap="onMultiRace" class="column multi-race">
+                <image class="icon-pic" src="/images/icon-multi.jpg"></image>
+                <text class="title">比赛</text>
+            </view>
+            <view bindtap="onClubMain" class="column multi-race">
+                <image class="icon-pic" src="/images/icon-club.png"></image>
+                <text class="title">俱乐部</text>
+            </view>
+        </view>
+        <view style="padding-bottom: env(safe-area-inset-bottom);"></view>
+        <view catchtap="onClosePop" class="popup-close" wx:if="{{!isCreating}}">×</view>
+    </view>
+</view>

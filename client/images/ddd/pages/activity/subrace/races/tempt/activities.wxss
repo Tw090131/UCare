@@ -1,0 +1,74 @@
+@import "/pages/activity/main/module/enlist.wxss";
+.one-item {
+  padding: 15rpx 0 0;
+  width: 100vw;
+}
+.organizer {
+  color: #666;
+  font-size: 28rpx;
+  padding: 28rpx 0 0;
+  width: 120rpx;
+}
+.organizer-head {
+  border-radius: 100rpx;
+  height: 46rpx;
+  width: 46rpx;
+}
+.chief-group {
+  margin: 0;
+  width: calc(100vw - 140rpx);
+}
+.option {
+  height: 52rpx;
+  min-height: 52rpx;
+}
+.race-title {
+  margin: 5rpx 0;
+}
+.nick-text,
+.title-text {
+  margin: 0 0 0 35rpx;
+}
+.pic-block {
+  padding: 0 0 0 22rpx;
+}
+.time-pic {
+  height: 24rpx;
+  margin: 2rpx 0 0;
+  width: 24rpx;
+}
+.location-pic {
+  height: 26rpx;
+  margin: 2rpx 2rpx 0 0;
+  width: 24rpx;
+}
+.head-pic {
+  height: 48rpx;
+  width: 48rpx;
+}
+.status-being,
+.status-end,
+.status-enrolling {
+  font-size: 20rpx;
+  height: 22rpx;
+  padding: 12rpx 12rpx 0rpx 6rpx;
+  width: 100rpx;
+}
+.more-links {
+  margin: 0 0 0 100rpx;
+  width: calc(100vw - 160rpx);
+}
+.more {
+  color: #666;
+  font-size: 24rpx;
+  padding: 20rpx 0 20rpx 30rpx;
+}
+.btn-create {
+  font-size: 30rpx;
+  height: 75rpx;
+  margin: 30rpx 0 0;
+  width: 320rpx;
+}
+.add-nums {
+  font-size: 22rpx;
+}

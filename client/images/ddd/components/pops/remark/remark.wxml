@@ -1,0 +1,10 @@
+<view catchtap="onClosePop" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view class="row title">内容将自动保存</view>
+        <view class="remark-range">
+            <textarea adjustPosition="{{false}}" autoFocus="{{true}}" bindinput="onRemarksInput" bindkeyboardheightchange="onKeyboardHeight" class="remark" disableDefaultPadding="true" maxlength="{{6000}}" placeholder="" showConfirmBar="{{false}}" style="height: calc(100vh - {{navInfo.height}}px - 80rpx - 20rpx - env(safe-area-inset-bottom) - {{keyHeight}}px);" value="{{remarks}}"></textarea>
+        </view>
+        <view style="padding: {{keyHeight}}px 0 env(safe-area-inset-bottom) 0;"></view>
+        <view catchtap="onClosePop" class="popup-close">完成</view>
+    </view>
+</view>

@@ -1,0 +1,89 @@
+@import "/pages/index/init.wxss";
+@import "/style/base.wxss";
+@import "/style/btns.wxss";
+@import "/style/comm.wxss";
+.one-club {
+  background-color: #fff;
+  border-radius: 15rpx;
+  margin: 15rpx 20rpx 5rpx;
+  padding: 30rpx 0;
+  width: calc(100vw - 40rpx);
+}
+.club-hover {
+  background-color: #f1f1f1;
+}
+.club-president {
+  color: #666;
+  font-size: 26rpx;
+  width: 200rpx;
+}
+.head-pic {
+  border-radius: 50%;
+  height: 62rpx;
+  margin: 0 0 10rpx;
+  width: 62rpx;
+}
+.club-news {
+  font-size: 30rpx;
+  width: calc(100% - 40rpx);
+}
+.club-name {
+  border-bottom: 2rpx solid #f8f8f8;
+  padding: 0 0 20rpx;
+  position: relative;
+  width: 100%;
+}
+.right-dir {
+  position: absolute;
+  right: -20rpx;
+}
+.news-content {
+  padding: 30rpx 0 0;
+}
+.icon-news {
+  height: 36rpx;
+  margin: 0 10rpx 0 0;
+  width: 36rpx;
+}
+.club-info,
+.content-text {
+  color: #666;
+}
+.info-row {
+  margin: 15rpx 0 0;
+}
+.icon-location {
+  height: 36rpx;
+  margin: 0 10rpx 0 0;
+  width: 24rpx;
+}
+.circle-right {
+  height: 26rpx;
+  margin: 0 10rpx 0 0;
+  width: 26rpx;
+}
+.gender-pic {
+  height: 26rpx;
+  margin: 0 15rpx 0 0;
+  width: 22rpx;
+}
+.person {
+  margin: 0 25rpx 0 0;
+}
+.role-manager,
+.role-member,
+.role-president,
+.role-vip {
+  background-color: var(--main-color-blue);
+  border: 2rpx solid var(--main-color-blue);
+  border-radius: 10rpx;
+  color: #fff;
+  font-size: 24rpx;
+  line-height: 1;
+  margin: 0 0 0 10rpx;
+  padding: 4rpx;
+}
+.role-vip {
+  background-color: var(--main-color-golden-strong);
+  border: 2rpx solid var(--main-color-golden-strong);
+}

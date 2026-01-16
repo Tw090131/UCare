@@ -1,0 +1,32 @@
+@import "/pages/activity/groups/byHand/forGroups/forGroups.wxss";
+.title {
+  margin: 50rpx 0 0;
+}
+.add-numss {
+  background-color: #f2f2f2;
+  border-radius: 100rpx;
+  color: #555;
+  font-size: 26rpx;
+  line-height: 1;
+  margin: 2rpx 0rpx 0 10rpx;
+  padding: 6rpx 12rpx;
+}
+.gender-pic {
+  height: 22rpx;
+  margin: 0 0 0 12rpx;
+  width: 22rpx;
+}
+.infos {
+  margin: 30rpx 0 40rpx;
+}
+.one-group {
+  padding: 15rpx 0;
+}
+.ok-btn {
+  width: 540rpx;
+}
+.tips {
+  color: #888;
+  font-size: 28rpx;
+  margin: 16rpx 0 0;
+}

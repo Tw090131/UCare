@@ -1,0 +1,28 @@
+<import src="./self.wxml"></import>
+<view catchtap="onDoNothing" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view class="title">带人头像设置为</view>
+        <template is="main-content" data="{{...{headsType:headsType,gender:gender,headsConfig:headsConfig,crtItemIdx:crtItemIdx,nickName:nickName,secretLevel:secretLevel,kind:kind,onlyOtherNick:onlyOtherNick,avatarUrl:avatarUrl}}}"></template>
+        <view class="row">
+            <view bindtap="onPayConfirm" class="center btn-green btn-comfirm" hoverClass="btn-green-hover">
+                <text wx:if="{{headsType==='genderHead'}}">支付0.3元</text>
+                <text wx:elif="{{headsType==='roleHead'}}">支付0.36元</text>
+                <text wx:elif="{{headsType==='secretHead'}}">支付0.5元</text>
+                <text wx:elif="{{headsType==='customHead'}}">支付0.68元</text>
+            </view>
+        </view>
+        <view class="row">
+            <view bindtap="onAgree" class="row agree-ss">
+                <view class="center selected" wx:if="{{isAgree}}">
+                    <view class="right-ss"></view>
+                </view>
+                <view class="center un-selected" wx:else></view>
+                <text>我同意</text>
+            </view>
+            <view bindtap="onAgreement" class="row agree-ss">
+                <text style="color: var(--main-color-blue-strong);">带人设置协议</text>
+            </view>
+        </view>
+        <view catchtap="onClosePop" class="popup-close">×</view>
+    </view>
+</view>

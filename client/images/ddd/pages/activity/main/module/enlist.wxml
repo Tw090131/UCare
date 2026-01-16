@@ -1,0 +1,294 @@
+<view style="padding: 20rpx 0 0 0;" wx:if="{{isSharing&&navInfo.sys.platform==='android'&&!activity._subRaceOpened}}"></view>
+<view style="padding: 15rpx 0 0 0;"></view>
+<view class="chief-group">
+    <view bindtap="{{selfid===activity._creatorid||activity.me.role[0]==='president'||activity.me.role[0]==='manager'?'onTitleEdit':''}}" class="row option race-title">
+        <view class="row title-text" style="width: 86%;">
+            <text wx:if="{{isSharing&&activity._infos.title}}">{{comm.cutString(activity._infos.title,36)}}</text>
+            <text wx:elif="{{activity._infos.title}}">{{activity._infos.title}}</text>
+            <text wx:elif="{{activity._startTimeMil}}">{{comm.getMMDD(activity._startTimeMil)}}（{{comm.getWeekCN(activity._startTimeMil)}}）羽毛球活动</text>
+            <text wx:else>{{activity._infos.date.month<10?'0':''}}{{activity._infos.date.month}}.{{activity._infos.date.day<10?'0':''}}{{activity._infos.date.day}}（{{comm.getWeek(activity._infos.date.weekDay)}}）羽毛球活动</text>
+        </view>
+    </view>
+    <view class="row option">
+        <view bindtap="onAcode" class="row option-content">
+            <view class="center pic-block">
+                <image class="time-pic" src="/images/time4.jpg"></image>
+            </view>
+            <text>{{comm.showDateTime(activity._infos.date,activity._infos.time,activity._startTimeMil,activity._endTimeMil)}}</text>
+            <view class="center dir-icon" style="right: 30rpx;">
+                <image class="revise-icon" src="/images/acode.jpg"></image>
+            </view>
+        </view>
+    </view>
+    <view bindtap="onLocation" class="row option" hoverClass="option-hover" wx:if="{{activity._infos.location}}">
+        <view class="row option-content" style="width: 92%;">
+            <view class="center pic-block">
+                <image class="location-pic" src="/images/location3.png"></image>
+            </view>
+            <text wx:if="{{comm.strLen(activity._infos.location.name)<=40}}">{{comm.cutString(activity._infos.location.name,40)}}</text>
+            <text wx:else>{{comm.cutString(activity._infos.location.name,38)}}</text>
+        </view>
+        <view class="center dir-icon">
+            <view class="right-dir"></view>
+        </view>
+    </view>
+    <view bindtap="{{comm.strLen(activity._infos.venue)>30?'onVenueModal':''}}" class="row option" wx:if="{{activity._infos.venue}}">
+        <view class="row option-content" style="width: 92%;">
+            <view class="center pic-block">
+                <image class="time-pic" src="/images/venue.jpg"></image>
+            </view>
+            <text>场地号：</text>
+            <text wx:if="{{comm.strLen(activity._infos.venue)>30}}">{{comm.cutString(activity._infos.venue,28)}}</text>
+            <text wx:else>{{comm.cutString(activity._infos.venue,30,true)}}</text>
+        </view>
+        <view class="center dir-icon" wx:if="{{comm.strLen(activity._infos.venue)>30}}">
+            <view class="right-dir"></view>
+        </view>
+    </view>
+    <view bindtap="onReceiptIntro" class="row option" hoverClass="option-hover" style="border: 0;">
+        <view class="row option-content" style="width: 100%;">
+            <view class="center pic-block">
+                <image class="time-pic" src="/images/renminbi.jpg"></image>
+            </view>
+            <text>报名费：</text>
+            <block wx:if="{{activity._infos.feeMode==='offline'||activity._infos.feeMode==='before'||activity._infos.feeMode==='charge'||activity._infos.feeMode==='moreless'||activity._infos.feeMode==='byself'}}">
+                <text wx:if="{{activity._infos.feeMan===0&&activity._infos.feeWoman===0}}">免费参与</text>
+                <block wx:else>
+                    <text wx:if="{{!activity._infos.feeMan&&!activity._infos.feeWoman}}">{{comm.matchWith(configs.feeModes.values,activity._infos.feeMode,configs.feeModes.names)}}</text>
+                    <text wx:else>{{comm.matchWith(configs.feeModes.values,activity._infos.feeMode,configs.feeModes.names_2)}}</text>
+                    <text wx:if="{{!activity._infos.feeMan&&!activity._infos.feeWoman}}"></text>
+                    <block wx:elif="{{activity._infos.feeMan===activity._infos.feeWoman}}">
+                        <text>，</text>
+                        <text>{{activity._infos.feeMan}}元/人</text>
+                    </block>
+                    <block wx:else>
+                        <block wx:if="{{activity._infos.feeMan!=null&&activity._infos.feeMan!=undefined}}">
+                            <text>，</text>
+                            <text>{{activity._infos.feeMan}}元/男</text>
+                        </block>
+                        <text wx:if="{{activity._infos.feeWoman!=null&&activity._infos.feeWoman!=undefined}}">，{{activity._infos.feeWoman}}元/女</text>
+                    </block>
+                </block>
+            </block>
+            <text wx:else>{{comm.matchWith(configs.feeModes.values,activity._infos.feeMode,configs.feeModes.names)}}</text>
+        </view>
+        <view class="center dir-icon" wx:if="{{activity._infos.feeMode==='offline'||activity._infos.feeMode==='AAafter'||activity._infos.feeMode==='before'&&activity._receiptBeforeid}}">
+            <view class="right-dir"></view>
+        </view>
+    </view>
+    <view bindtap="onClubVipIntro" class="row option" hoverClass="option-hover" style="border: 0;" wx:if="{{activity.club._vipfee[0].opened&&activity.club._vipfee[0].vipPriceUsing&&(activity._infos.feeManVip||activity._infos.feeWomanVip)&&(activity._infos.feeMode==='charge'||activity._infos.feeMode==='before')&&!isSharing}}">
+        <view class="row option-content" style="width: 100%;">
+            <view class="center pic-block">
+                <image class="time-pic" src="/images/vip.jpg"></image>
+            </view>
+            <text>VIP会员：</text>
+            <text wx:if="{{activity._infos.feeManVip===0&&activity._infos.feeWomanVip===0}}">免费参与</text>
+            <block wx:else>
+                <text></text>
+                <text wx:if="{{activity._infos.feeManVip===activity._infos.feeWomanVip}}">{{activity._infos.feeManVip}}元/人</text>
+                <block wx:else>
+                    <text wx:if="{{activity._infos.feeManVip!=null&&activity._infos.feeManVip!=undefined}}">{{activity._infos.feeManVip}}元/男</text>
+                    <text wx:if="{{activity._infos.feeManVip&&activity._infos.feeWomanVip}}">，</text>
+                    <text wx:if="{{activity._infos.feeWomanVip!=null&&activity._infos.feeWomanVip!=undefined}}">{{activity._infos.feeWomanVip}}元/女</text>
+                </block>
+            </block>
+        </view>
+    </view>
+    <view class="divider-line" wx:if="{{!isSharing}}"></view>
+    <view class="row option" wx:if="{{!( isSharing&&(activity._infos.venue||activity._subRaceOpened) )}}">
+        <view class="row option-content">
+            <view class="center pic-block">
+                <image class="time-pic" src="/images/fenzhi.jpg"></image>
+            </view>
+            <block wx:if="{{activity._infos.retreatTime}}">
+                <text>退坑：提前{{activity._infos.retreatTime}}小时</text>
+                <text wx:if="{{activity._infos.feeMode==='AAafter'||activity._infos.feeMode==='offline'||activity._infos.feeMode==='charge'||activity._infos.feeMode==='before'||activity._infos.feeMode==='moreless'||activity._infos.feeMode==='byself'}}">，超时收取占坑费</text>
+                <text wx:else>，超时发鸽子包</text>
+            </block>
+            <text wx:else>退坑：活动开始前可退坑</text>
+        </view>
+    </view>
+    <view class="row option" wx:if="{{!(isSharing&&activity._subRaceOpened&&activity._infos.venue)}}">
+        <view bindtap="{{selfid===activity._creatorid||activity.me.role[0]==='president'||activity.me.role[0]==='manager'?'onFiguresEdit':''}}" class="row option-content">
+            <view class="center pic-block">
+                <image class="time-pic" src="/images/renshu.jpg"></image>
+            </view>
+            <text>人数：预计{{activity._infos.figures}}人</text>
+            <text wx:if="{{activity._infos.signOther==='onlySelf'}}">，仅限本人报名</text>
+            <text wx:else>，可带{{activity._infos.signOtherLimit?activity._infos.signOtherLimit:''}}人<text wx:if="{{activity._infos.feeMode!='free'&&!(activity._infos.feeMode==='offline'&&activity._infos.feeMan===0&&activity._infos.feeWoman===0)}}">(需付报名费)</text>
+            </text>
+            <view class="center dir-icon" style="right: 28rpx;" wx:if="{{selfid===activity._creatorid||activity.me.role[0]==='president'||activity.me.role[0]==='manager'}}">
+                <image class="revise-icon" src="/images/revise.png"></image>
+            </view>
+        </view>
+    </view>
+    <block wx:if="{{(activity.club._id[0]||activity._visitor.person)&&!isSharing}}">
+        <view class="divider-line"></view>
+        <view bindtap="onClub" class="row option" wx:if="{{activity.club._id[0]&&!activity.club._logoUrl[0]}}">
+            <view class="row option-content" hoverClass="option-hover">
+                <view class="center pic-block">
+                    <image class="time-pic" src="/images/club.png"></image>
+                </view>
+                <view class="row" wx:if="{{activity._infos.rangeType==='clubMember'}}">
+                    <text wx:if="{{activity.club._nameSimple[0]}}">所属：{{comm.cutString(activity.club._nameSimple[0],20,true)}}</text>
+                    <text wx:else>所属：{{comm.cutString(activity.club._name[0],20,true)}}</text>
+                    <text>，仅限会员报名</text>
+                </view>
+                <block wx:else>
+                    <text wx:if="{{activity.club._nameSimple[0]}}">所属：{{comm.cutString(activity.club._nameSimple[0],20,true)}}</text>
+                    <text wx:else>所属：{{comm.cutString(activity.club._name[0],30,true)}}</text>
+                </block>
+            </view>
+            <view class="center dir-icon">
+                <view class="right-dir"></view>
+            </view>
+        </view>
+        <view class="row option" wx:if="{{activity._infos.manLevel.islimit||activity._infos.womanLevel.islimit}}">
+            <view class="row option-content">
+                <view class="center pic-block">
+                    <image class="time-pic" src="/images/level_2.jpg"></image>
+                </view>
+                <text>等级：{{comm.showLimitLevel(configs,activity._infos)}}</text>
+            </view>
+        </view>
+        <view class="row option" wx:if="{{activity._infos.isRealname||activity._infos.needPhone}}">
+            <view class="row option-content">
+                <view class="center pic-block">
+                    <image class="time-pic" src="/images/demand.jpg"></image>
+                </view>
+                <text>要求：需</text>
+                <text wx:if="{{activity._infos.isRealname}}">真实姓名</text>
+                <text wx:if="{{activity._infos.isRealname&&activity._infos.needPhone}}">和</text>
+                <text wx:if="{{activity._infos.needPhone}}">手机号</text>
+            </view>
+        </view>
+        <view bindtap="onVisit" class="row option" hoverClass="option-hover" wx:if="{{activity._visitor.person}}">
+            <view class="row option-content">
+                <view class="center pic-block">
+                    <image class="time-pic" src="/images/visitor.jpg"></image>
+                </view>
+                <block wx:if="{{activity._isSample}}">
+                    <text>浏览人数：{{comm.showPerson(activity._visitor.person)}}，</text>
+                    <text>浏览量：{{comm.showView(activity._visitor.view)}}</text>
+                </block>
+                <block wx:else>
+                    <text>浏览人数：{{comm.showCount(activity._visitor.person)}}，</text>
+                    <text>浏览量：{{comm.showCount(activity._visitor.view)}}</text>
+                </block>
+                <view style="color: var(--main-color-orange); font-size: 24rpx; margin: 0 0 6rpx 20rpx;" wx:if="{{comm.canManage(selfid,activity)}}">new</view>
+            </view>
+            <view catch:tap="onCopyActivity" class="center dir-icon" hoverClass="stopss" hoverStopPropagation="true" style="right: 0; padding: 28rpx;" wx:if="{{comm.canManage(selfid,activity)}}">
+                <image class="revise-icon" src="/images/copy.jpg"></image>
+            </view>
+            <view class="center dir-icon" wx:else>
+                <view style="color: var(--main-color-orange); font-size: 24rpx; margin: 0 0 6rpx 0;">new</view>
+                <view class="right-dir"></view>
+            </view>
+        </view>
+        <view bindtap="onShareDetails" class="row option" hoverClass="option-hover" wx:if="{{activity._share.person>=1&&selfid===activity._creatorid}}">
+            <view class="row option-content">
+                <view class="center pic-block">
+                    <image class="time-pic" src="/images/share-2.jpg"></image>
+                </view>
+                <text>转发统计：{{comm.showCount(activity._share.person)}}人，{{activity._share.count}}次</text>
+                <view catch:tap="onShareTips" class="ques-range" hoverClass="stopss" hoverStopPropagation="{{true}}">
+                    <view class="center ques">?</view>
+                </view>
+            </view>
+            <view class="center dir-icon">
+                <view class="right-dir"></view>
+            </view>
+        </view>
+    </block>
+    <block wx:if="{{activity._status==='normal'}}">
+        <block wx:if="{{crtTimeMil<activity._startTimeMil}}">
+            <view class="bottom status-enrolling" wx:if="{{activity._isSuspend}}">已截止</view>
+            <view class="bottom status-enrolling" wx:else>报名中</view>
+        </block>
+        <view class="bottom status-being" wx:elif="{{crtTimeMil<activity._endTimeMil}}">进行中</view>
+        <view class="bottom status-end" wx:else>已结束</view>
+    </block>
+    <view class="bottom status-end" wx:elif="{{activity._status==='cancel'}}">已取消</view>
+</view>
+<view bindtap="onPlayers" class="chief-group" hoverClass="option-hover">
+    <view class="row option race-title">
+        <view class="title-text">
+            <text>已报名：</text>
+            <text class="high-text">{{activity._nos.length-1<=activity._infos.figures?activity._nos.length-1:activity._infos.figures}}</text>
+            <text class="high-text">/{{activity._infos.figures}}</text>
+            <block wx:if="{{activity._nos.length-1>activity._infos.figures}}">
+                <text style="font-weight: normal;">，候补：</text>
+                <text class="high-text">{{activity._nos.length-1-activity._infos.figures}}</text>
+            </block>
+        </view>
+        <view class="center dir-icon">
+            <view class="right-dir"></view>
+        </view>
+    </view>
+    <view class="row option race-title" style="margin: 18rpx 0 8rpx 0;" wx:if="{{players.length>0}}">
+        <view class="top title-text">
+            <view class="top-col" style="position: relative;" wx:if="{{index<9&&index<activity._infos.figures}}" wx:for="{{players}}" wx:key="key">
+                <view class="avatar-range" wx:if="{{item._anonymous.isAnonymous}}">
+                    <image class="head-pic" src="{{item._anonymous.headurl}}"></image>
+                </view>
+                <view class="avatar-range" wx:else>
+                    <image class="head-pic" data-playerid="{{item._playerid}}" src="{{item._avatarUrl[0]}}" wx:if="{{item._avatarUrl[0]}}"></image>
+                    <image class="head-pic" src="/images/userDefault.png" wx:else></image>
+                </view>
+                <view class="add-nums" wx:if="{{item._total>1}}">+{{item._total-1}}</view>
+            </view>
+            <image class="head-pic" src="/images/ellipsis.jpg" style="margin: 0 0 0 10rpx;" wx:if="{{players.length>9}}"></image>
+        </view>
+    </view>
+    <view class="row option race-title" style="margin: 18rpx 0;" wx:elif="{{isSharing}}">
+        <view class="sharing-fill">快来报名~</view>
+    </view>
+</view>
+<view class="chief-group" style="padding: 0;" wx:if="{{!isSharing}}">
+    <view bindtap="onCreator" class="row option race-title" hoverClass="option-hover" style="margin: 0; padding: 26rpx 0 {{activity.club._logoUrl[0]||activity.insureAd&&activity.insureAd.showAd?'20rpx':'26rpx'}} 0;">
+        <view class="row nick-text">
+            <view class="avatar-range">
+                <image class="head-pic" data-playerid="{{activity._creatorid}}" src="{{activity.creator._avatarUrl[0]}}" wx:if="{{activity.creator._avatarUrl[0]}}"></image>
+                <image class="head-pic" src="/images/userDefault.png" wx:else></image>
+            </view>
+            <text class="nick-name" wx:if="{{activity.creator._realName.length>0&&activity._infos.isRealname}}">{{comm.cutString(activity.creator._realName[0],12,true)}}(组织者)</text>
+            <text class="nick-name" wx:else>{{comm.cutString(activity.creator._nickName[0],16,true)}}(组织者)</text>
+        </view>
+        <view class="center dir-icon">
+            <view class="right-dir"></view>
+        </view>
+    </view>
+    <block wx:if="{{activity.club._logoUrl[0]}}">
+        <view style="width: 95%; border-bottom: 2rpx solid #f7f7f7; margin: 0 2.5%;"></view>
+        <view bindtap="onClub" class="row option race-title" hoverClass="option-hover" style="margin: 0; padding: 20rpx 0 {{activity.insureAd&&activity.insureAd.showAd?'20rpx':'26rpx'}} 0">
+            <view class="row nick-text">
+                <view class="avatar-range">
+                    <image class="head-pic" src="{{activity.club._logoUrl[0]}}"></image>
+                </view>
+                <view class="nick-name">
+                    <text wx:if="{{activity.club._nameSimple[0]}}">{{comm.cutString(activity.club._nameSimple[0],20,true)}}</text>
+                    <text wx:else>{{comm.cutString(activity.club._name[0],30,true)}}</text>
+                </view>
+            </view>
+            <view class="center dir-icon">
+                <view class="right-dir"></view>
+            </view>
+        </view>
+    </block>
+</view>
+<view bindlongpress="onCopyRemark" bindtap="{{selfid===activity._creatorid||activity.me.role[0]==='president'||activity.me.role[0]==='manager'?'onRemarkEdit':''}}" class="chief-group" wx:if="{{activity._infos.remarks&&!isSharing}}">
+    <view class="row option race-title">
+        <view class="title-text">
+            <text>温馨提示</text>
+        </view>
+        <view class="center dir-icon" style="right: 28rpx;" wx:if="{{selfid===activity._creatorid||activity.me.role[0]==='president'||activity.me.role[0]==='manager'}}">
+            <image class="revise-icon" src="/images/revise.png"></image>
+        </view>
+    </view>
+    <view class="row option" style="height: auto;">
+        <view class="row remark-content">
+            <text>{{activity._infos.remarks}}</text>
+        </view>
+    </view>
+</view>
+<wxs module="comm" src="../../../../utils/comm.wxs"/>

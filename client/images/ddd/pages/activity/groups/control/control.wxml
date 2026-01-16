@@ -1,0 +1,41 @@
+<view catchtap="{{isCreating?'':'onClosePop'}}" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view class="row title" wx:if="{{autoGrouped}}">
+            <view class="center circle-right">
+                <view class="right-ss"></view>
+            </view>
+            <text>抽签分组成功</text>
+        </view>
+        <view class="title" wx:else>活动名单分组</view>
+        <view class="left-col content">
+            <view class="row one-line">
+                <view bind:tap="onGroupsByHand" class="center-col one-opt" hoverClass="opt-hover">
+                    <image class="opt-pic" src="/images/byhand.jpg"></image>
+                    <text>手动分组</text>
+                </view>
+                <view bind:tap="onGroupsByAuto" class="center-col one-opt" hoverClass="opt-hover">
+                    <image class="opt-pic" src="/images/byauto.jpg" style="width: 61rpx;"></image>
+                    <text>抽签分组</text>
+                </view>
+                <view bind:tap="onGroupsModify" class="center-col one-opt" hoverClass="opt-hover">
+                    <image class="opt-pic" src="/images/modify.jpg"></image>
+                    <text>修改分组</text>
+                </view>
+            </view>
+            <view class="row one-line">
+                <view bind:tap="onGroupsManage" class="center-col one-opt" hoverClass="opt-hover">
+                    <image class="opt-pic" src="/images/setting.jpg"></image>
+                    <text>分组管理</text>
+                </view>
+                <view bind:tap="onGroupsRescind" class="center-col one-opt" hoverClass="opt-hover">
+                    <image class="opt-pic" src="/images/cancel.jpg"></image>
+                    <text>取消分组</text>
+                </view>
+                <view class="center-col one-opt"></view>
+            </view>
+        </view>
+        <view style="padding-bottom: env(safe-area-inset-bottom);"></view>
+        <view catchtap="onClosePop" class="popup-close" wx:if="{{!isCreating}}">×</view>
+    </view>
+</view>
+<wxs module="comm" src="../../../../utils/comm.wxs"/>

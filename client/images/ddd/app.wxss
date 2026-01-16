@@ -1,0 +1,31 @@
+@import "/style/base.wxss";
+@import "/style/btns.wxss";
+@import "/style/comm.wxss";
+page {
+  --main-color-red: #ff4322;
+  --main-color-orange: #f60;
+  --main-color-golden-strong: #ffa000;
+  --main-color-golden: #ffb600;
+  --main-color-golden-hover: #ffc900;
+  --main-color-pink: #ff5e79;
+  --main-color-blue-strong: #4b9fff;
+  --main-color-blue: #5ea9ff;
+  --main-color-blue-hover: #79b7fd;
+  --main-color-green-strong: #22cf22;
+  --main-color-green: #56d856;
+  --main-color-green-hover: #70df70;
+  --main-color-grey: #aaa;
+  --main-color-grey-hover: #bbb;
+  background: #fff;
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+::-webkit-scrollbar,
+::-webkit-scrollbar-track {
+  display: none;
+}
+::-webkit-scrollbar-thumb {
+  display: none;
+}

@@ -1,0 +1,20 @@
+@import "/pages/activity/main/modify/titlePop.wxss";
+.title {
+  margin: 0rpx 0 30rpx;
+}
+.nick-input {
+  height: 400rpx;
+  padding: 5rpx;
+  width: 660rpx;
+}
+.btn-comfirm {
+  margin: 35rpx 0 15rpx;
+  width: 300rpx;
+}
+.link-cancel {
+  margin: 35rpx 15rpx 15rpx;
+  width: 150rpx;
+}
+.popup-close {
+  top: -5rpx;
+}

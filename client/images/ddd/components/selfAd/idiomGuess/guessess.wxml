@@ -1,0 +1,17 @@
+<view bindtap="onToGuess" class="guess-range" hoverClass="guess-hover" wx:if="{{guesses.length>0}}">
+    <view class="row guess-title">
+        <image class="title-pic" src="/images/xiuxian.png"></image>
+        <view>考考你：这几个是什么成语？</view>
+        <view catchtap="onGuessAnswer" class="center dir-icon">
+            <text class="answer">答案</text>
+            <view class="right-dir"></view>
+        </view>
+    </view>
+    <swiper autoplay="{{autoplay}}" bindchange="onSwiperChanged" circular="{{true}}" indicatorActiveColor="#aaa" indicatorColor="#ddd" indicatorDots="{{true}}" style="width: calc(100vw - 40rpx); height: 390rpx;">
+        <swiper-item style="width: calc(100vw - 40rpx);" wx:for="{{guesses}}" wx:key="key">
+            <view class="center" style="width: calc(100vw - 40rpx);">
+                <image class="guess-pic" src="{{item._picUrl}}" style="width: 450rpx; height: 360rpx;"></image>
+            </view>
+        </swiper-item>
+    </swiper>
+</view>

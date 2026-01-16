@@ -1,0 +1,37 @@
+@import "/style/base.wxss";
+@import "/style/btns.wxss";
+@import "/style/comm.wxss";
+@import "/style/pop.wxss";
+.title {
+  margin: 40rpx 0 20rpx;
+}
+.content {
+  color: var(--main-color-orange);
+  font-size: 40rpx;
+  padding: 20rpx 0;
+}
+.btn-comfirm {
+  font-size: 30rpx;
+  height: 72rpx;
+  margin: 20rpx 0 0;
+  width: 380rpx;
+}
+.agree-ss {
+  font-size: 28rpx;
+  padding: 25rpx 0 50rpx;
+}
+.selected {
+  background-color: var(--main-color-green);
+  height: 26rpx;
+  width: 26rpx;
+}
+.selected,
+.un-selected {
+  border-radius: 50%;
+  margin: 0 10rpx 0 0;
+}
+.un-selected {
+  border: 2rpx solid #ccc;
+  height: 22rpx;
+  width: 22rpx;
+}

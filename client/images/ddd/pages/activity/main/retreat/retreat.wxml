@@ -1,0 +1,87 @@
+<template name="playerslist">
+    <view class="column players" style="position: relative;">
+        <view class="left-col players-block">
+            <block wx:for="{{players}}" wx:for-item="role" wx:key="key">
+                <view bindtap="onPlayer" class="row one-pker-range" data-player="{{role}}" hoverClass="pker-hover" id="player{{1+index}}" style="padding: 20rpx 30rpx;">
+                    <template is="playerInfos" data="{{...{role:role,selfid:selfid,players:players,index:index,page:'retreat',isRealname:activity._infos.isRealname,showPublic:showPublic}}}"></template>
+                    <view class="row right-content" wx:if="{{crtTimeMil<activity._startTimeMil&&type!='retreat'}}">
+                        <view style="font-size: 24rpx; color: #888;" wx:if="{{crtTimeMil>activity._startTimeMil-activity._infos.retreatTime*60*60*1000&&!role._isAlternate}}">退坑已超时</view>
+                        <view class="center btn-retreat" wx:if="{{role._playerid===selfid&&role._status==='normal'}}">操作</view>
+                    </view>
+                </view>
+                <view class="divide-line" wx:if="{{index<players.length-1}}"></view>
+            </block>
+        </view>
+    </view>
+</template>
+<import src="../players/players.wxml"></import>
+<navigation id="navigation" loading="{{(!signed||signed.length<=0)&&!isAlready}}" title="我的报名" url="/pages/activit/players/players"></navigation>
+<nav bindnavchange="onSwitchType" crtType="{{crtType}}" switchList="{{switchList}}" wx:if="{{isAlready||signed.length>0}}"></nav>
+<swiper bindchange="onSwiperChanged" current="{{crtTypeIdx}}" style="height: calc(100vh - {{navInfo.height}}px - 72rpx); background-color: #f6f6f6;">
+    <swiper-item>
+        <scroll-view scrollY bindrefresherrefresh="onRefresh" refresherEnabled="true" refresherTriggered="{{triggered}}" scrollIntoView="{{toView}}" style="height: calc(100vh - {{navInfo.height}}px - 72rpx);">
+            <view class="center" style="height: calc(100vh - {{navInfo.height}}px - 72rpx - env(safe-area-inset-bottom));" wx:if="{{signed.length<=0&&isAlready}}">
+                <view class="center-col" style="margin: 0 0 150rpx 0;">
+                    <image class="no-content-pic" src="/images/icon-club.png"></image>
+                    <view class="no-content-text">您还没报名哦</view>
+                </view>
+            </view>
+            <block wx:elif="{{signed.length>0}}">
+                <view style="padding: 15rpx 0 0 15rpx;"></view>
+                <view bindtap="onChangeListType" class="row tips-info" hoverClass="pker-hover" style="position: relative;" wx:if="{{hasAnonymous||hasOtherHead}}">
+                    <view class="center tips-icon">!</view>
+                    <view wx:if="{{showPublic}}">现在显示的是<text style="color: var(--main-color-blue);">公开头像&名称</text>
+                    </view>
+                    <view wx:else>现在显示的是<text style="color: var(--main-color-blue);">原头像&名称</text>
+                    </view>
+                    <view class="row" style="position: absolute; right: 20rpx;">
+                        <text style="margin: 0 10rpx 0 0; color: #999;">切换</text>
+                        <view class="right-dir"></view>
+                    </view>
+                </view>
+                <template is="playerslist" data="{{...{activity:activity,players:smart,selfid:selfid,type:'smart',crtTimeMil:crtTimeMil,showPublic:showPublic}}}"></template>
+                <view style="padding: 30rpx 0 env(safe-area-inset-bottom) 50rpx;"></view>
+            </block>
+        </scroll-view>
+    </swiper-item>
+    <swiper-item>
+        <scroll-view scrollY bindrefresherrefresh="onRefresh" refresherEnabled="true" refresherTriggered="{{triggered}}" scrollIntoView="{{toView}}" style="height: calc(100vh - {{navInfo.height}}px - 72rpx);">
+            <block wx:if="{{activity}}">
+                <block wx:if="{{alternates.length>0}}">
+                    <view style="padding: 15rpx 0 0 15rpx;"></view>
+                    <template is="playerslist" data="{{...{activity:activity,players:alternates,selfid:selfid,type:'alternate',crtTimeMil:crtTimeMil,showPublic:showPublic}}}"></template>
+                    <view style="padding: 30rpx 0 env(safe-area-inset-bottom) 50rpx;"></view>
+                </block>
+                <view class="center" style="height: calc(100vh - {{navInfo.height}}px - 72rpx - env(safe-area-inset-bottom));" wx:else>
+                    <view class="center-col" style="margin: 0 0 150rpx 0;">
+                        <image class="no-content-pic" src="/images/icon-club.png"></image>
+                        <view class="no-content-text">您没有候补哦</view>
+                    </view>
+                </view>
+            </block>
+        </scroll-view>
+    </swiper-item>
+    <swiper-item>
+        <scroll-view scrollY bindrefresherrefresh="onRefresh" refresherEnabled="true" refresherTriggered="{{triggered}}" scrollIntoView="{{toView}}" style="height: calc(100vh - {{navInfo.height}}px - 72rpx);">
+            <block wx:if="{{activity}}">
+                <block wx:if="{{retreats.length>0}}">
+                    <view style="padding: 15rpx 0 0 15rpx;"></view>
+                    <template is="playerslist" data="{{...{activity:activity,players:retreats,selfid:selfid,type:'retreat',crtTimeMil:crtTimeMil,showPublic:showPublic}}}"></template>
+                    <view style="padding: 30rpx 0 env(safe-area-inset-bottom) 50rpx;"></view>
+                </block>
+                <view class="center" style="height: calc(100vh - {{navInfo.height}}px - 72rpx - env(safe-area-inset-bottom));" wx:else>
+                    <view class="center-col" style="margin: 0 0 150rpx 0;">
+                        <image class="no-content-pic" src="/images/icon-club.png"></image>
+                        <view class="no-content-text">您没有退坑哦</view>
+                    </view>
+                </view>
+            </block>
+        </scroll-view>
+    </swiper-item>
+</swiper>
+<retreat activity="{{activity}}" bindrefresh="onRefreshByRetreat" id="retreat" playerInfo="{{retreatPlayer}}" showPublic="{{showPublic}}"></retreat>
+<sign-other bindrefresh="onRefreshByModify" id="signOther" mode="modify"></sign-other>
+<post-script activity="{{activity}}" bindrefresh="onRefresh" id="postscript" type="modify"></post-script>
+<anonymous-self activity="{{activity}}" bindrefresh="onRefresh" id="anonymousSelf"></anonymous-self>
+<signOther-head bindrefresh="onRefresh" id="signOtherHead"></signOther-head>
+<wxs module="comm" src="../../../../utils/comm.wxs"/>

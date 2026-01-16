@@ -1,0 +1,52 @@
+@import "/style/base.wxss";
+@import "/style/comm.wxss";
+.sift {
+  background-color: #fff;
+  border-radius: 20rpx;
+  font-size: 30rpx;
+  margin: 18rpx 20rpx 0;
+  padding: 0 0 36rpx;
+  position: relative;
+  width: calc(100vw - 40rpx);
+}
+.sift-hover {
+  background-color: #f2f2f2;
+}
+.title-range {
+  width: 100%;
+}
+.title {
+  padding: 30rpx 30rpx 20rpx 0;
+}
+.ques {
+  background-color: var(--main-color-golden-hover);
+}
+.ad-range {
+  position: relative;
+  width: 100%;
+}
+.head {
+  border-radius: 100rpx;
+  height: 46rpx;
+  margin: 0 10rpx 0 40rpx;
+  width: 46rpx;
+}
+.dir-icon {
+  padding: 30rpx 26rpx 20rpx;
+  position: absolute;
+  right: 0rpx;
+}
+.more {
+  color: #aaa;
+  font-size: 24rpx;
+}
+.right-dir {
+  border-bottom: 2rpx solid #b9b9b9;
+  border-right: 2rpx solid #b9b9b9;
+  margin: 0 0 0 6rpx;
+}
+.divider {
+  border-top: 2rpx solid #f6f6f6;
+  margin: 20rpx 0;
+  width: 95%;
+}

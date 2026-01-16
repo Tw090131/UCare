@@ -1,0 +1,45 @@
+@import "/style/base.wxss";
+@import "/style/btns.wxss";
+@import "/style/comm.wxss";
+@import "/style/pop.wxss";
+@import "/style/comm_2.wxss";
+.popup-block {
+  color: #333;
+  font-size: 30rpx;
+}
+.title {
+  margin: 40rpx 0;
+}
+.line-content {
+  margin: 0 0 0 15rpx;
+}
+.check-option {
+  height: 90rpx;
+  padding: 0 20rpx 0 0;
+}
+.check-option,
+.choosed,
+.un-choosed {
+  margin: 0 10rpx 0 0;
+}
+.nick-input {
+  border: 2rpx solid #ccc;
+  border-radius: 15rpx;
+  color: #000;
+  font-size: 30rpx;
+  height: 60rpx;
+  margin: 0 15rpx;
+  padding: 0rpx 20rpx;
+  text-align: start;
+  width: 330rpx;
+}
+.not-fill {
+  color: #888;
+  font-size: 28rpx;
+}
+.btn-comfirm {
+  font-size: 30rpx;
+  height: 70rpx;
+  margin: 50rpx 0 60rpx;
+  width: 290rpx;
+}

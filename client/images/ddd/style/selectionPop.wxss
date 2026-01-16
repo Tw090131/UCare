@@ -1,0 +1,37 @@
+@import "/style/base.wxss";
+@import "/style/btns.wxss";
+@import "/style/half.wxss";
+.popup-block {
+  font-size: 30rpx;
+  max-height: 80vh;
+  min-height: 20vh;
+  padding: 2vh 0;
+}
+.popup-close {
+  top: 0;
+}
+.content,
+.title {
+  font-size: 28rpx;
+}
+.title {
+  margin: 20rpx 0 25rpx;
+}
+.option-title {
+  color: #555;
+  margin: 0 10rpx 0 0;
+}
+.check-box {
+  padding: 20rpx 30rpx 20rpx 0rpx;
+}
+.simple-tips {
+  color: #888;
+  font-size: 26rpx;
+  margin: 20rpx 0;
+}
+.btn-confirm {
+  font-size: 30rpx;
+  height: 70rpx;
+  margin: 20rpx 0;
+  width: 280rpx;
+}

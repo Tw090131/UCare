@@ -1,0 +1,55 @@
+.assess-not,
+.assess-self,
+.assessed,
+.role-manager,
+.role-member,
+.role-president,
+.role-sealed,
+.role-vip {
+  background-color: var(--main-color-blue);
+  border: 2rpx solid var(--main-color-blue);
+  border-radius: 10rpx;
+  color: #fff;
+  font-size: 24rpx;
+  line-height: 1;
+  margin: 0 0 0 10rpx;
+  padding: 4rpx;
+}
+.role-vip {
+  background-color: var(--main-color-golden-strong);
+  border: 2rpx solid var(--main-color-golden-strong);
+}
+.assessed {
+  background-color: var(--main-color-green);
+  border: 2rpx solid var(--main-color-green);
+}
+.assess-not,
+.assessed {
+  font-size: 20rpx;
+  margin: 0 0 0 6rpx;
+}
+.assess-not {
+  background-color: #bbb;
+  border: 2rpx solid #bbb;
+}
+.assess-self {
+  background-color: var(--main-color-blue-hover);
+  border: 2rpx solid var(--main-color-blue-hover);
+}
+.assess-self,
+.role-sealed {
+  font-size: 20rpx;
+  margin: 0 0 0 6rpx;
+}
+.role-sealed {
+  background-color: #999;
+  border: 2rpx solid #999;
+}
+.assess-level {
+  margin: 0 0 0 10rpx;
+}
+.no-content-pic {
+  border-radius: 50%;
+  height: 130rpx;
+  width: 130rpx;
+}

@@ -1,0 +1,8 @@
+<template name="rank-no">
+    <view class="center order-range" wx:if="{{index>=0}}">
+        <image class="pic-order" src="/images/order_1.jpg" wx:if="{{index===0}}"></image>
+        <image class="pic-order" src="/images/order_2.jpg" wx:elif="{{index===1}}"></image>
+        <image class="pic-order" src="/images/order_3.jpg" wx:elif="{{index===2&&(!list||list.length>7)}}"></image>
+        <view class="center index-order" wx:else>{{index+1}}</view>
+    </view>
+</template>

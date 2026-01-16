@@ -1,0 +1,152 @@
+@import "/style/base.wxss";
+@import "/style/btns.wxss";
+@import "/style/comm.wxss";
+@import "/style/clubcom.wxss";
+.players,
+.tips-info {
+  background-color: #fff;
+  color: #333;
+  font-size: 30rpx;
+  padding: 15rpx 0;
+  width: 100vw;
+}
+.tips-info {
+  font-size: 28rpx;
+  margin: 0 0 15rpx;
+  padding: 20rpx 0;
+}
+.tips-icon {
+  border: 2rpx solid var(--main-color-blue);
+  border-radius: 50%;
+  color: var(--main-color-blue);
+  font-size: 24rpx;
+  height: 28rpx;
+  margin: 0 15rpx 0 35rpx;
+  width: 28rpx;
+}
+.players-block {
+  flex-wrap: wrap;
+  width: 100%;
+}
+.one-pker-range {
+  height: 82rpx;
+  padding: 0 30rpx;
+  position: relative;
+  width: calc(100% - 60rpx);
+}
+.pker-hover {
+  background-color: #f6f6f6;
+}
+.divide-line,
+.divide-line-doubles {
+  align-self: center;
+  border-top: 2rpx solid #f9f9f9;
+  width: 95%;
+}
+.divide-line-doubles {
+  margin: 20rpx 0;
+}
+.wait-text {
+  color: #333;
+}
+.select-here {
+  color: var(--main-color-golden-strong);
+  font-size: 24rpx;
+}
+.avatar-range {
+  border-radius: 100rpx;
+  line-height: 0;
+  margin: 0 20rpx 6rpx 0;
+}
+.add-player,
+.pker-pic {
+  border-radius: 200rpx;
+  height: 72rpx;
+  width: 72rpx;
+}
+.add-player {
+  margin: 0 20rpx 6rpx 0;
+}
+.wait-pker,
+.wait-pker-2 {
+  border: 2rpx dashed var(--main-color-golden-strong);
+  border-radius: 200rpx;
+  color: var(--main-color-golden-strong);
+  font-size: 28rpx;
+  height: 68rpx;
+  margin: 0 20rpx 0 0;
+  width: 68rpx;
+}
+.wait-pker-2 {
+  border: 0;
+  height: 72rpx;
+  overflow: hidden;
+  width: 72rpx;
+}
+.me {
+  right: 6rpx;
+}
+.nick-name {
+  flex-wrap: nowrap;
+  max-height: 45rpx;
+  max-width: 180rpx;
+  overflow-x: hidden;
+  white-space: nowrap;
+}
+.gender-pic {
+  margin: 0 0 0 12rpx;
+}
+.gender-pic,
+.revise {
+  height: 22rpx;
+  width: 22rpx;
+}
+.revise {
+  margin: 0 0 0 5rpx;
+}
+.right-content {
+  position: absolute;
+  right: 30rpx;
+}
+.member-level {
+  font-size: 26rpx;
+  margin: 2rpx 0 0;
+}
+.light-text {
+  color: #bbb;
+  font-size: 24rpx;
+}
+.level-text {
+  color: #aaa;
+  font-size: 24rpx;
+  margin: 2rpx 0 0;
+}
+.circle-right {
+  background-color: var(--main-color-blue-strong);
+  height: 28rpx;
+  width: 28rpx;
+}
+.arena-ss {
+  padding: 15rpx 35rpx;
+}
+.team-round-ss,
+.team-round-ss-2 {
+  padding: 25rpx 35rpx;
+  position: relative;
+  width: calc(100vw - 70rpx);
+}
+.team-round-ss-2 {
+  border-top: 15rpx solid #f6f6f6;
+  margin: 20rpx 0 0;
+  padding: 50rpx 35rpx 25rpx;
+}
+.team-flag {
+  height: 32rpx;
+  margin: 0 15rpx 0 10rpx;
+  width: 32rpx;
+}
+.total-level {
+  font-size: 28rpx;
+  position: absolute;
+  right: 30rpx;
+}

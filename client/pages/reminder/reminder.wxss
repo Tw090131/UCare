@@ -1,0 +1,109 @@
+/* pages/reminder/reminder.wxss */
+.container {
+  padding: 20rpx;
+  background-color: #F5F5F5;
+  min-height: 100vh;
+}
+
+.filter-bar {
+  display: flex;
+  background: white;
+  border-radius: 20rpx;
+  padding: 10rpx;
+  margin-bottom: 20rpx;
+}
+
+.filter-item {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx;
+  font-size: 28rpx;
+  color: #999;
+  border-radius: 10rpx;
+}
+
+.filter-item.active {
+  background: #FF6B9D;
+  color: white;
+}
+
+.reminder-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.reminder-item {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.reminder-item.unread {
+  border-left: 6rpx solid #FF6B9D;
+}
+
+.reminder-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.reminder-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.reminder-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-right: 10rpx;
+}
+
+.reminder-dot {
+  width: 16rpx;
+  height: 16rpx;
+  background: #FF6B9D;
+  border-radius: 50%;
+  display: block;
+}
+
+.reminder-text {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+  line-height: 1.6;
+}
+
+.reminder-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.reminder-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.action-btn {
+  padding: 12rpx 24rpx;
+  background: #FF6B9D;
+  color: white;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}

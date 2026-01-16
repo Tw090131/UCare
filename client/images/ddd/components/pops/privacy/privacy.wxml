@@ -1,0 +1,23 @@
+<view catchtap="onDoNothing" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view class="row title">
+            <image class="logo-pic" src="/images/logo-72.png"></image>
+            <text style="line-height: 1;">羽毛球助手</text>
+        </view>
+        <view class="center content" wx:if="{{page==='login'}}">
+            <view>请仔细阅读<text bindtap="onService" style="color: var(--main-color-blue);">《羽毛球助手服务协议》</text>和<text bindtap="onPrivacy" style="color: var(--main-color-blue);">《羽毛球助手隐私保护指引》</text>。如您同意，请点击“同意”继续使用【羽毛球助手】。</view>
+        </view>
+        <view class="center content" wx:elif="{{page==='copy'}}">
+            <view>复制链接需要剪切板权限，请仔细阅读<text bindtap="onPrivacy" style="color: var(--main-color-blue);">《羽毛球助手隐私保护指引》</text>。如您同意，请点击“同意”继续使用【羽毛球助手】。</view>
+        </view>
+        <view class="center content" wx:else>
+            <view>请仔细阅读<text bindtap="onPrivacy" style="color: var(--main-color-blue);">《羽毛球助手隐私保护指引》</text>。如您同意，请点击“同意”继续使用【羽毛球助手】。</view>
+        </view>
+        <view class="row">
+            <view bindtap="onReject" class="center btn-grey btn-grey-hover btn-comfirm">拒绝</view>
+            <button bindagreeprivacyauthorization="onAgreePrivacyAuthorization" openType="agreePrivacyAuthorization" plain="true" size="mini" style="border: 0; padding: 0; margin: 0;">
+                <view class="center btn-green btn-comfirm" hoverClass="btn-green-hover">同意</view>
+            </button>
+        </view>
+    </view>
+</view>

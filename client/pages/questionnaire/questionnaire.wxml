@@ -1,0 +1,20 @@
+<!--pages/questionnaire/questionnaire.wxml-->
+<view class="container">
+  <view class="questionnaire-list">
+    <view class="questionnaire-item" wx:for="{{questionnaires}}" wx:key="_id" 
+          bindtap="startQuestionnaire" data-id="{{item._id}}">
+      <view class="questionnaire-header">
+        <text class="questionnaire-name">{{item.name}}</text>
+        <text class="questionnaire-status">待完成</text>
+      </view>
+      <text class="questionnaire-desc" wx:if="{{item.description}}">{{item.description}}</text>
+      <view class="questionnaire-info">
+        <text class="question-count">{{item.questions.length}} 道题</text>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{questionnaires.length === 0}}">
+      <text>暂无可用问卷</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,39 @@
+<view catchtap="{{isCreating?'':'onClosePop'}}" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view class="title">带人设置</view>
+        <view class="left-col content">
+            <view class="row {{infos.feeMode==='free'?'selection-2':'selection'}}">
+                <view bind:tap="onCanOther" class="center box-range">
+                    <view class="center circle-right" wx:if="{{infos.signOther==='canOther'}}">
+                        <view class="right-ss"></view>
+                    </view>
+                    <view class="center un-selected" wx:else></view>
+                    <view class="box-text" wx:if="{{infos.feeMode==='free'}}">可带人报名，</view>
+                    <view class="box-text" wx:else>可带人(需付报名费)，</view>
+                </view>
+                <picker bindchange="onSignOtherLimitChange" range="{{configs.signOtherLimits}}" value="{{infos.signOtherLimit}}">
+                    <view class="row limit">
+                        <text>{{configs.signOtherLimits[infos.signOtherLimit?infos.signOtherLimit:0]}}</text>
+                        <view style="margin: 12rpx 0 0 5rpx;">
+                            <view class="triangle" style="transform: scale(0.95);"></view>
+                        </view>
+                    </view>
+                </picker>
+            </view>
+            <view bind:tap="onOnlySelf" class="row {{infos.feeMode==='free'?'selection-2':'selection'}}">
+                <view class="center box-range">
+                    <view class="center circle-right" wx:if="{{infos.signOther==='onlySelf'}}">
+                        <view class="right-ss"></view>
+                    </view>
+                    <view class="center un-selected" wx:else></view>
+                    <view class="box-text">仅本人报名</view>
+                </view>
+            </view>
+        </view>
+        <view class="row btns">
+            <view bindtap="onConfirm" class="center btn-comm {{infos.feeMode==='free'?'btn-confirm-2':'btn-confirm'}}" hoverClass="btn-hover">确定</view>
+        </view>
+        <view style="padding-bottom: env(safe-area-inset-bottom);"></view>
+        <view catchtap="onClosePop" class="popup-close" wx:if="{{!isCreating}}">×</view>
+    </view>
+</view>

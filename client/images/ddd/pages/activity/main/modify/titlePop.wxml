@@ -1,0 +1,17 @@
+<view catchtap="onClosePop" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view class="title">修改{{classify==='activity'?'活动':'比赛'}}名称</view>
+        <view class="left-col content">
+            <view class="top one-line">
+                <input bindinput="onTitleInput" class="nick-input" cursorSpacing="90" focus="true" holdKeyboard="true" maxlength="{{100}}" placeholder="请输入{{classify==='activity'?'活动':'比赛'}}名称，未填将默认名称" placeholderClass="not-fill" value="{{crtTitle}}"></input>
+            </view>
+        </view>
+        <view class="row">
+            <view bindtap="onTitleRecover" class="center link-cancel">复原</view>
+            <view bindtap="onTitleModify" class="center btn-blue btn-comfirm" hoverClass="btn-blue-hover">确定修改</view>
+            <view bindtap="onTitleClear" class="center link-cancel">清空</view>
+        </view>
+        <view style="padding-bottom: env(safe-area-inset-bottom);"></view>
+        <view catchtap="onClosePop" class="popup-close">×</view>
+    </view>
+</view>

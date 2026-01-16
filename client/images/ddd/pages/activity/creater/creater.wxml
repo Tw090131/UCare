@@ -1,0 +1,212 @@
+<view class="container">
+    <scroll-view scrollY="true" style="height: calc(100vh - {{navInfo.height}}px - 92rpx); border-top: solid 2rpx #f2f2f2;">
+        <view class="column options">
+            <view class="column options-group">
+                <picker bindchange="onClubPickerChange" class="option" range="{{configs.clubs.names}}" value="{{comm.indexOf(configs.clubs.values,infos.clubid)}}" wx:if="{{configs.clubs.names.length>1}}">
+                    <view class="row picker-row" hoverClass="option-hover">
+                        <view class="row option-name">俱乐部：</view>
+                        <view class="center option-content">
+                            <text wx:if="{{comm.indexOf(configs.clubs.values,infos.clubid)===-1}}">{{clubName}}</text>
+                            <text wx:else>{{configs.clubs.names[ comm.indexOf(configs.clubs.values,infos.clubid) ]}}</text>
+                        </view>
+                        <view class="center option-icon">
+                            <image class="loading-pic" src="/images/loading.gif" wx:if="{{clubloading}}"></image>
+                            <view class="right-dir" wx:else></view>
+                        </view>
+                    </view>
+                </picker>
+                <view class="row option" style="border-bottom: 0">
+                    <view class="row option-name">名称：</view>
+                    <view class="center option-content">
+                        <input bindinput="onTitleInput" class="title-input" placeholder="请输入活动名称" placeholderClass="center not-fill" value="{{infos.title}}"></input>
+                    </view>
+                </view>
+            </view>
+            <view class="column options-group">
+                <view bindtap="onDaterPop" class="row option" hoverClass="option-hover">
+                    <view class="row option-name">日期：</view>
+                    <view class="center option-content">
+                        <text class="not-fill" wx:if="{{infos.date===null}}">请选择日期</text>
+                        <text wx:else>{{infos.date.year}}年{{infos.date.month}}月{{infos.date.day}}日（{{comm.getWeek(infos.date.weekDay)}}）</text>
+                    </view>
+                    <view class="center option-icon">
+                        <image class="calendar-pic" src="/images/calendar3.png"></image>
+                    </view>
+                </view>
+                <view bindtap="onTimerPop" class="row option" hoverClass="option-hover">
+                    <view class="row option-name">时间：</view>
+                    <view class="center option-content">
+                        <text class="not-fill" decode="true" wx:if="{{!infos.time||!infos.time.endhour&&infos.time.endhour!=0}}">请选择时间</text>
+                        <view class="row" wx:else>
+                            <text>{{infos.time.hour}}:{{infos.time.minute<10?'0'+infos.time.minute:infos.time.minute}}</text>
+                            <text decode="true">­­­­­­­­­­­­­­­­­­­–</text>
+                            <text>{{infos.time.endhour}}:{{infos.time.endminute<10?'0'+infos.time.endminute:infos.time.endminute}}</text>
+                        </view>­ </view>
+                    <view class="center option-icon">
+                        <image class="time-pic" src="/images/time3.png"></image>
+                    </view>
+                </view>
+                <view bindtap="onLocation" class="row option" hoverClass="option-hover">
+                    <view class="row option-name">地点：</view>
+                    <view class="center option-content">
+                        <text class="not-fill" wx:if="{{infos.location===null}}">请选择地址</text>
+                        <text wx:elif="{{comm.strLen(infos.location.name)<=30}}">{{comm.cutString(infos.location.name,30)}}</text>
+                        <text wx:else>{{comm.cutString(infos.location.name,28)}}</text>
+                    </view>
+                    <view class="center option-icon">
+                        <image class="location-pic" src="/images/location.png"></image>
+                    </view>
+                </view>
+                <view class="row option" style="border-bottom: 0;">
+                    <view class="row option-name">场地号：</view>
+                    <view class="center option-content">
+                        <input bindinput="onVenueInput" class="title-input" placeholder="待定先不填" placeholderClass="center not-fill" value="{{infos.venue}}"></input>
+                    </view>
+                    <view class="center option-icon"></view>
+                </view>
+            </view>
+            <view class="column options-group">
+                <picker bindchange="onFiguresPickerChange" class="option" range="{{configs.figures}}" value="{{infos.figures-2}}">
+                    <view class="row picker-row" hoverClass="option-hover">
+                        <view class="row option-name">人数：</view>
+                        <view class="center option-content">预计{{infos.figures}}人</view>
+                        <view class="center option-icon">
+                            <view class="right-dir"></view>
+                        </view>
+                    </view>
+                </picker>
+                <picker bindchange="onFeeModePickerChange" class="option" range="{{configs.feeModes.names}}" value="{{comm.indexOf(configs.feeModes.values,infos.feeMode)}}">
+                    <view class="row picker-row" hoverClass="option-hover">
+                        <view class="row option-name">报名费：</view>
+                        <view class="center option-content">{{configs.feeModes.names[ comm.indexOf(configs.feeModes.values,infos.feeMode) ]}}</view>
+                        <view class="center option-icon">
+                            <view class="right-dir"></view>
+                        </view>
+                        <view catch:tap="onReceiptBeforeIntro" class="center receipt-before" hoverClass="stopss" hoverStopPropagation="{{true}}" wx:if="{{infos.feeMode==='before'}}">用法</view>
+                    </view>
+                </picker>
+                <view class="row option" wx:if="{{infos.feeMode==='moreless'||infos.feeMode==='charge'||infos.feeMode==='before'||infos.feeMode==='offline'||infos.feeMode==='byself'}}">
+                    <view class="row option-name">
+                        <text wx:if="{{infos.feeMode==='moreless'}}">预收</text>
+                        <text wx:else>金额</text>
+                        <text style="font-size: 24rpx;">(元)</text>
+                        <text>：</text>
+                    </view>
+                    <view class="center option-content">
+                        <view class="center fee-block">
+                            <view>男</view>
+                            <input bindinput="onFeeManInput" class="fee-input" cursorSpacing="90" placeholder="" placeholderClass="center not-fill" type="digit" value="{{infos.feeMan}}"></input>
+                        </view>
+                        <view class="center fee-block">
+                            <view>女</view>
+                            <input bindinput="onFeeWomanInput" class="fee-input" cursorSpacing="90" placeholder="" placeholderClass="center not-fill" type="digit" value="{{infos.feeWoman}}"></input>
+                        </view>
+                    </view>
+                </view>
+                <view class="row option" style="border-bottom: 0;" wx:if="{{(infos.feeMode==='charge'||infos.feeMode==='before')&&configs.clubs.vipPrices[ comm.indexOf(configs.clubs.values,infos.clubid) ]==='opened'}}">
+                    <view class="row option-name">VIP<text style="font-size: 24rpx;">(元)</text>：</view>
+                    <view class="center option-content">
+                        <view class="center fee-block">
+                            <view>男</view>
+                            <input bindinput="onFeeManVipInput" class="fee-input" cursorSpacing="90" placeholder="" placeholderClass="center not-fill" type="digit" value="{{infos.feeManVip}}"></input>
+                        </view>
+                        <view class="center fee-block">
+                            <view>女</view>
+                            <input bindinput="onFeeWomanVipInput" class="fee-input" cursorSpacing="90" placeholder="" placeholderClass="center not-fill" type="digit" value="{{infos.feeWomanVip}}"></input>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="column options-group">
+                <view bindtap="onLimits" class="row option" hoverClass="option-hover">
+                    <view class="row option-name">限报名：</view>
+                    <view class="center option-content">
+                        <text>{{comm.cutString(comm.showLimitText(configs,infos,'activity'),28,false)}}</text>
+                    </view>
+                    <view class="center option-icon">
+                        <view class="right-dir"></view>
+                    </view>
+                </view>
+                <picker bindchange="onRetreatPickerChange" class="option" range="{{configs.retreats}}" value="{{infos.retreatTime}}">
+                    <view class="row picker-row" hoverClass="option-hover">
+                        <view class="row option-name">退坑：</view>
+                        <view class="center option-content" wx:if="{{infos.retreatTime===0}}">{{configs.retreats[infos.retreatTime]}}</view>
+                        <view class="center option-content" wx:else>提前{{configs.retreats[infos.retreatTime]}}</view>
+                        <view class="center option-icon">
+                            <view class="right-dir"></view>
+                        </view>
+                    </view>
+                </picker>
+                <view class="option">
+                    <view bind:tap="onSignOtherSetup" class="row picker-row" hoverClass="option-hover">
+                        <view class="row option-name">带人：</view>
+                        <view class="center option-content">
+                            <text wx:if="{{infos.feeMode==='free'}}">{{configs.signOthers.names[ comm.indexOf(configs.signOthers.values,infos.signOther) ]}}</text>
+                            <text wx:else>{{configs.signOthers.names_2[ comm.indexOf(configs.signOthers.values,infos.signOther) ]}}</text>
+                            <block wx:if="{{infos.signOther==='canOther'}}">
+                                <text wx:if="{{infos.signOtherLimit}}">，{{configs.signOtherLimits[infos.signOtherLimit]}}</text>
+                                <text wx:else>，{{configs.signOtherLimits[0]}}</text>
+                            </block>
+                        </view>
+                        <view class="center option-icon">
+                            <view class="right-dir"></view>
+                        </view>
+                    </view>
+                </view>
+                <picker bindchange="onCanSignLaterPickerChange" class="option" range="{{configs.canSignLater.names}}" value="{{comm.indexOf(configs.canSignLater.values,infos.canSignLater)}}">
+                    <view class="row picker-row" hoverClass="option-hover">
+                        <view class="row option-name">补报名：</view>
+                        <view class="center option-content">
+                            <text>{{configs.canSignLater.names[ comm.indexOf(configs.canSignLater.values,infos.canSignLater) ]}}</text>
+                        </view>
+                        <view class="center option-icon">
+                            <view class="right-dir"></view>
+                        </view>
+                    </view>
+                </picker>
+                <view bind:tap="onForGroup" class="row option" hoverClass="option-hover">
+                    <view class="row option-name">分组：</view>
+                    <view class="center option-content">
+                        <text wx:if="{{infos.groupCanPlayer}}">报名时，可选分组(共{{infos.groups.length}}个)</text>
+                        <block wx:else>
+                            <text wx:if="{{infos.groupOnlyManager}}">批量分组时，暂不公开</text>
+                            <text wx:else>报名时，不选分组</text>
+                        </block>
+                    </view>
+                    <view class="center option-icon">
+                        <view class="right-dir"></view>
+                    </view>
+                </view>
+            </view>
+            <view class="column options-group">
+                <view class="row option" style="height: 220rpx; border-bottom: 0; margin: 0 0 20rpx 0;">
+                    <view class="row option-name">补充：</view>
+                    <view class="right-col option-content" style="width: 75%; position: relative;">
+                        <textarea bindinput="onRemarksInput" class="remark" cursorSpacing="92" maxlength="{{6000}}" placeholder="" showConfirmBar="{{false}}" value="{{infos.remarks}}"></textarea>
+                        <view bindtap="onFullRemark" class="top-col full-input">全屏输入</view>
+                    </view>
+                </view>
+            </view>
+            <view style="padding: 20rpx;"></view>
+        </view>
+        <view style="padding-bottom: env(safe-area-inset-bottom);"></view>
+    </scroll-view>
+    <view class="center btn-bar">
+        <view bindtap="onClear" class="center bar-link" wx:if="{{status==='create'||status==='copy'}}">清空</view>
+        <view bindtap="onBack" class="center bar-link" wx:else>返回</view>
+        <block wx:if="{{status==='create'||status==='copy'}}">
+            <view class="center btn-comm btn-release" wx:if="{{isReleasing}}">发布中</view>
+            <view bindtap="onRelease" class="center btn-comm btn-release" hoverClass="btn-hover" wx:else>发布</view>
+        </block>
+        <view bindtap="onModify" class="center btn-comm btn-release" hoverClass="btn-hover" wx:else>完成修改</view>
+        <view bindtap="{{showStore?'onStore':''}}" class="center bar-link">{{showStore?'保存':''}}</view>
+    </view>
+</view>
+<dater bindselectDate="onSelectDate" id="dater"></dater>
+<timer bindselcetTimer="onSelcetTimer" id="timer"></timer>
+<for-person bind:personSetted="onPersonSetted" configs="{{configs}}" id="forPerson" infos="{{infos}}"></for-person>
+<for-group bind:groupEdited="onGroupEdited" id="forGroup" infos="{{infos}}"></for-group>
+<limits bindsetlimits="onSetLimits" id="limits" infos="{{infos}}" kind="activity"></limits>
+<sign-other-setup bindsetSignOther="onSetSignOther" id="signOtherSetup" infos="{{infos}}"></sign-other-setup>
+<full-remark bindfullRemarksInput="onRemarksInput" id="fullRemark" navInfo="{{navInfo}}" remarks="{{infos.remarks}}"></full-remark>
+<wxs module="comm" src="../../../utils/comm.wxs"/>

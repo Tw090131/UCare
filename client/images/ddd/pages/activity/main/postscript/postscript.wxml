@@ -1,0 +1,57 @@
+<view catchtap="onDoNothing" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view class="center title">
+            <block wx:if="{{showSettedTips&&!showAnonymous}}">
+                <view class="center circle-right">
+                    <view class="right-ss"></view>
+                </view>
+                <text wx:if="{{kind==='self'}}">匿名成功</text>
+                <text wx:else>头像设置成功</text>
+            </block>
+            <block wx:elif="{{type==='add'}}">
+                <view class="center circle-right">
+                    <view class="right-ss"></view>
+                </view>
+                <text wx:if="{{mode==='signup'}}">报名成功</text>
+                <text wx:elif="{{mode==='alternate'}}">候补成功</text>
+            </block>
+            <text wx:else>修改备注</text>
+        </view>
+        <view class="left-col postscripts">
+            <input bindblur="onInputBlur" bindfocus="onInputFocus" bindinput="onPostscriptInput" class="row postscript-input" cursorSpacing="160" focus="{{crtFocus}}" holdKeyboard="true" maxlength="{{32}}" placeholder="备注2字最佳，无备注可直接关闭" placeholderClass="row not-fill" value="{{postscript}}"></input>
+            <view class="row fast-links">
+                <view class="left-col" wx:if="{{classify==='activity'}}">
+                    <view class="row">
+                        <view bindtap="onPend" class="one-link">待定</view>
+                        <view bindtap="onFerry" class="one-link">接送</view>
+                        <view bindtap="onWaterBets" class="one-link">打水</view>
+                        <view bindtap="onLater" class="one-link">晚点</view>
+                        <view bindtap="onRace" class="one-link">比赛</view>
+                        <view bindtap="onStudy" class="one-link">学球</view>
+                    </view>
+                    <block wx:if="{{showAnonymous}}">
+                        <view bindtap="onOtherhead" class="link-to" wx:if="{{kind==='other'}}">带人头像设置 >></view>
+                        <view bindtap="onAnonymous" class="link-to" wx:elif="{{kind==='self'&&!activity._infos.banAnonymous}}">在公开名单匿名 >></view>
+                    </block>
+                </view>
+                <view class="one-link" style="padding: 15rpx 20rpx;" wx:else></view>
+            </view>
+        </view>
+        <view class="center opts">
+            <view catchtap="onClear" class="center link-close" wx:if="{{postscript}}">清空</view>
+            <view class="center link-close" wx:else></view>
+            <view bindtap="onAdd" class="center btn-blue btn-postscript" hoverClass="btn-blue-hover" wx:if="{{type==='add'}}">添加备注</view>
+            <view bindtap="onModify" class="center btn-blue btn-postscript" hoverClass="btn-blue-hover" wx:else>确定修改</view>
+            <view catchtap="onClosePop" class="center link-close">关闭</view>
+        </view>
+        <view catchtap="onClosePop" class="popup-close">×</view>
+    </view>
+    <block wx:if="{{!(selfInfo.trustLevel>=4&&selfInfo.trustDueMil>=crtMil)}}">
+        <view class="ad-comm" style="width: calc(88vw - 5rpx);" wx:if="{{activity.showBanner}}">
+            <ad unitId="adunit-6d372ffb4fbb14ff"></ad>
+        </view>
+    </block>
+</view>
+<anonymous-self activity="{{activity}}" bindanonySuccess="onAnonySuccess" bindclosePop="onAnonyClose" bindrefresh="onRefresh" id="anonymousSelf"></anonymous-self>
+<signOther-head bindanonySuccess="onAnonySuccess" bindclosePop="onAnonyClose" bindrefresh="onRefresh" id="signOtherHead"></signOther-head>
+<wxs module="comm" src="../../../../utils/comm.wxs"/>

@@ -1,0 +1,6 @@
+@import "/pages/activity/groups/byHand/byHand.wxss";
+.tips-info {
+  color: #666;
+  padding: 26rpx 0;
+  position: relative;
+}

@@ -1,0 +1,45 @@
+@import "/style/base.wxss";
+@import "/style/half.wxss";
+.popup-block {
+  max-height: 80vh;
+  min-height: 15vh;
+  padding: 2vh 0;
+}
+.popup-close {
+  top: 0;
+}
+.content {
+  font-size: 30rpx;
+  height: 18vh;
+  justify-content: space-evenly;
+  width: 100%;
+}
+.column {
+  align-items: center;
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+}
+.multi-race {
+  padding: 40rpx 60rpx;
+  position: relative;
+}
+.icon-pic {
+  height: 96rpx;
+  width: 96rpx;
+}
+.title {
+  color: #333;
+  margin: 15rpx 0 0;
+}
+.new {
+  color: red;
+  font-size: 28rpx;
+  position: absolute;
+  right: 0rpx;
+}
+.tips-club {
+  color: #999;
+  font-size: 26rpx;
+  margin: 0 0 20rpx;
+}

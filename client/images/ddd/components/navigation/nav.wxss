@@ -1,0 +1,56 @@
+@import "/style/base.wxss";
+.nav {
+  border-bottom: 2rpx solid #eaeaea;
+  font-size: 30rpx;
+  justify-content: space-evenly;
+}
+.tab {
+  height: 60rpx;
+  padding: 0 0 12rpx;
+  position: relative;
+  width: 200rpx;
+}
+.tab-crt {
+  font-size: 32rpx;
+  position: relative;
+}
+.new,
+.tab-crt {
+  color: var(--main-color-orange);
+  font-weight: 700;
+}
+.new {
+  font-size: 24rpx;
+  position: absolute;
+  right: 32rpx;
+  top: 0;
+}
+.image {
+  height: 36rpx;
+  margin: 0 6rpx 0 0;
+  width: 36rpx;
+}
+.image-s {
+  filter: grayscale(100%);
+  height: 34rpx;
+  margin: 0 5rpx 0 0;
+  width: 34rpx;
+}
+.left-menu {
+  background-color: #fff;
+  border-right: 2rpx solid #ddd;
+  margin: 15rpx 0;
+  width: 15vw;
+}
+.menu-item {
+  color: #888;
+  font-size: 28rpx;
+  padding: 25rpx 0;
+  width: 15vw;
+}
+.crt-item {
+  border-right: 2rpx solid var(--main-color-orange);
+  color: var(--main-color-orange);
+  font-size: 30rpx;
+  font-weight: 700;
+}

@@ -1,0 +1,54 @@
+<view catchtap="onClosePop" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view class="title">修改{{comm.numToAZ(groupIndex+1)}}组人数&组名</view>
+        <view class="left-col content">
+            <view class="top one-line">
+                <text class="line-name" style="padding: 20rpx 0 0 0;">人数：</text>
+                <view class="left-col">
+                    <view class="row">
+                        <view bind:tap="onLimitSysAuto" class="row limit-range" style="margin: 0 20rpx 0 0;">
+                            <view class="center choosed" wx:if="{{!crtLimitMax}}">
+                                <view class="right-ss"></view>
+                            </view>
+                            <view class="center un-choosed" wx:else></view>
+                            <text wx:if="{{groupCanPlayer}}">人数不定</text>
+                            <text wx:else>系统均分</text>
+                        </view>
+                        <picker bindchange="onLimitPickerChange" range="{{comm.listNumUnit(20,'人')}}" value="{{crtPickerValue}}">
+                            <view class="row limit-range">
+                                <view class="center choosed" wx:if="{{crtLimitMax}}">
+                                    <view class="right-ss"></view>
+                                </view>
+                                <view class="center un-choosed" wx:else></view>
+                                <text wx:if="{{crtPickerValue>=0}}">最多{{crtPickerValue+1}}人</text>
+                                <text wx:else>最多6人</text>
+                                <view style="margin: 12rpx 0 0 5rpx;">
+                                    <view class="triangle" style="transform: scale(0.85);"></view>
+                                </view>
+                            </view>
+                        </picker>
+                    </view>
+                    <view class="limit-tips">
+                        <block wx:if="{{groupCanPlayer}}">
+                            <text wx:if="{{crtLimitMax}}">※ 该人数限制会在报名、抽签时生效</text>
+                            <text wx:else>※ 报名时不限人数，抽签时每组平分</text>
+                        </block>
+                        <text wx:else>※ 人数设置仅在抽签分组时生效</text>
+                    </view>
+                </view>
+            </view>
+            <view class="row one-line">
+                <text class="line-name">组名：</text>
+                <input bindinput="onGroupNameInput" class="nick-input" cursorSpacing="90" focus="true" holdKeyboard="true" maxlength="{{50}}" placeholder="{{comm.numToAZ(groupIndex+1)}}组的别名/简介等，16字以内" placeholderClass="not-fill" value="{{crtGroupName}}"></input>
+            </view>
+        </view>
+        <view class="row">
+            <view class="center link-cancel"></view>
+            <view bindtap="onGroupNameLimitModify" class="center btn-blue btn-comfirm" hoverClass="btn-blue-hover">确定</view>
+            <view class="center link-cancel"></view>
+        </view>
+        <view style="padding-bottom: env(safe-area-inset-bottom);"></view>
+        <view catchtap="onClosePop" class="popup-close">×</view>
+    </view>
+</view>
+<wxs module="comm" src="../../../../../utils/comm.wxs"/>

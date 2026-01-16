@@ -1,0 +1,22 @@
+@import "/components/pops/group/group.wxss";
+.group-title {
+  margin: 0 10rpx 0 0;
+  width: 140rpx;
+}
+.one-option {
+  padding: 20rpx 5rpx;
+}
+.person-cnt {
+  border: 2rpx solid #ccc;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  height: 65rpx;
+  padding: 0 0 0 26rpx;
+  width: 280rpx;
+}
+.btns {
+  margin: 10px 0;
+}
+.btn-confirm {
+  width: 420rpx;
+}

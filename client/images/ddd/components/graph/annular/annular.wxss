@@ -1,0 +1,45 @@
+@import "/style/base.wxss";
+.annular {
+  background-color: #ccc;
+  border-radius: 50%;
+  height: 100rpx;
+  position: relative;
+  width: 100rpx;
+}
+.left-box,
+.right-box {
+  height: 100rpx;
+  overflow: hidden;
+  position: absolute;
+  width: 50rpx;
+}
+.right-box {
+  right: 0;
+}
+.left-circle,
+.right-circle {
+  background-color: var(--main-color-green-strong);
+  height: 100rpx;
+  width: 50rpx;
+}
+.left-circle {
+  border-radius: 1000rpx 0 0 1000rpx;
+  transform: rotate(180deg);
+  transform-origin: right center;
+}
+.right-circle {
+  border-radius: 0 1000rpx 1000rpx 0;
+  transform: rotate(-180deg);
+  transform-origin: left center;
+}
+.middle {
+  background-color: #fff;
+  border-radius: 50%;
+  font-size: 30rpx;
+  height: 80rpx;
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 80rpx;
+}

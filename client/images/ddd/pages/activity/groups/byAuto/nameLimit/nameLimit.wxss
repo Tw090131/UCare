@@ -1,0 +1,39 @@
+@import "/pages/activity/main/modify/titlePop.wxss";
+@import "/style/comm.wxss";
+.title {
+  margin: 20rpx 0 30rpx;
+}
+.line-name {
+  width: 100rpx;
+}
+.limit-range {
+  padding: 20rpx 20rpx 20rpx 0;
+}
+.choosed {
+  background-color: var(--main-color-green);
+  height: 28rpx;
+  width: 28rpx;
+}
+.choosed,
+.un-choosed {
+  border-radius: 50%;
+  margin: 0 15rpx 0 0;
+}
+.un-choosed {
+  border: 2rpx solid #ccc;
+  height: 24rpx;
+  width: 24rpx;
+}
+.limit-tips {
+  color: #999;
+  font-size: 28rpx;
+  margin: 0 0 50rpx 5rpx;
+}
+.nick-input {
+  margin: 0;
+  width: 400rpx;
+}
+.btn-comfirm {
+  margin: 50rpx 0 20rpx;
+  width: 330rpx;
+}

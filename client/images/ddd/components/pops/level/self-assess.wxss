@@ -1,0 +1,71 @@
+@import "/style/base.wxss";
+@import "/style/btns.wxss";
+@import "/style/comm.wxss";
+@import "/style/pop.wxss";
+.title {
+  font-size: 32rpx;
+  padding: 40rpx 0 0;
+}
+.levels {
+  flex-wrap: wrap;
+  font-size: 30rpx;
+  width: 80vw;
+}
+.vice-block {
+  border: 2rpx solid var(--main-color-golden);
+  border-radius: 12rpx;
+  margin: 40rpx 0 0;
+}
+.tips-block,
+.vice-block {
+  width: calc(80vw - (80vw / 3 - 150rpx));
+}
+.tips-block {
+  color: #333;
+  font-size: 28rpx;
+  padding: 40rpx 0;
+}
+.one-level-range,
+.one-vice-range {
+  width: calc(80vw / 3);
+}
+.one-vice-range {
+  font-size: 30rpx;
+  padding: 12rpx 0;
+}
+.one-level,
+.one-vice {
+  border: 2rpx solid #ccc;
+  border-radius: 15rpx;
+  height: 72rpx;
+  margin: 40rpx 0 0;
+  position: relative;
+  width: 150rpx;
+}
+.one-vice {
+  border: 0;
+  height: 50rpx;
+  margin: 0;
+  width: auto;
+}
+.circle-right {
+  position: absolute;
+  right: 6rpx;
+  top: 6rpx;
+}
+.vice-flag {
+  right: -30rpx;
+  top: auto;
+}
+.btn-confirm {
+  height: 72rpx;
+  width: 420rpx;
+}
+.link {
+  color: var(--main-color-blue-strong);
+  font-size: 30rpx;
+  padding: 20rpx 30rpx 40rpx;
+}
+.link-hover {
+  color: var(--main-color-blue-hover);
+}

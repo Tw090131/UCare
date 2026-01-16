@@ -1,0 +1,19 @@
+@import "/components/pops/group/group.wxss";
+.options {
+  margin: 0 0rpx 0 25px;
+  padding: 30rpx 0 0;
+  width: 90vw;
+}
+.group-bar {
+  bottom: 0;
+  left: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  position: fixed;
+  right: 0;
+}
+.group-confirm {
+  font-size: 30rpx;
+  height: 78rpx;
+  margin: 20rpx 0 50rpx;
+  width: 350rpx;
+}

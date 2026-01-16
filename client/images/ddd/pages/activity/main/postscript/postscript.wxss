@@ -1,0 +1,57 @@
+@import "/style/base.wxss";
+@import "/style/btns.wxss";
+@import "/style/comm.wxss";
+@import "/style/pop.wxss";
+.title {
+  padding: 40rpx 0;
+}
+.circle-right {
+  height: 28rpx;
+  margin: 0 10rpx 0 0;
+  width: 28rpx;
+}
+.right-ss {
+  height: 14rpx;
+  width: 8rpx;
+}
+.postscript-input {
+  border: 2rpx solid #bbb;
+  border-radius: 15rpx;
+  color: #000;
+  font-size: 30rpx;
+  height: 76rpx;
+  padding: 0rpx 20rpx;
+  text-align: start;
+  width: 490rpx;
+}
+.not-fill {
+  color: #888;
+  font-size: 28rpx;
+}
+.fast-links {
+  margin: 0 0 20rpx;
+}
+.one-link {
+  color: #666;
+  font-size: 26rpx;
+  padding: 30rpx 15rpx 30rpx 20rpx;
+  text-decoration: underline;
+}
+.link-to {
+  color: var(--main-color-blue-strong);
+  font-size: 28rpx;
+  padding: 10rpx 10rpx 25rpx 20rpx;
+}
+.opts {
+  margin: 0 0 55rpx;
+}
+.btn-postscript,
+.link-close {
+  font-size: 30rpx;
+  height: 75rpx;
+  width: 320rpx;
+}
+.link-close {
+  color: var(--main-color-blue-strong);
+  width: 120rpx;
+}

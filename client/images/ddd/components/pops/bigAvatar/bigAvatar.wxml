@@ -1,0 +1,25 @@
+<view catchtap="{{zoom===0?'onClosePop':''}}" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view class="title">
+            <text>{{comm.cutString(user.nickName,32,true)}}</text>
+            <image class="gender-pic" src="/images/man.png" wx:if="{{user.gender===1}}"></image>
+            <image class="gender-pic" src="/images/woman.png" wx:elif="{{user.gender===2}}"></image>
+        </view>
+        <view class="center" style="min-height: {{baseWidth}}rpx;">
+            <image class="logo-pic" src="{{user.avatarUrl}}" style="width: {{baseWidth+30*zoom}}rpx; height: {{baseWidth+30*zoom}}rpx;"></image>
+        </view>
+        <view class="row opt-bar">
+            <view bind:tap="onNarrow" class="opt-zoom">
+                <view class="center zoom" style="font-size: 30rpx;">-</view>
+            </view>
+            <view class="center scale-ratio">
+                <text wx:if="{{zoom===0}}">1:1</text>
+            </view>
+            <view bind:tap="onEnlarge" class="opt-zoom">
+                <view class="center zoom">+</view>
+            </view>
+        </view>
+        <view catchtap="onClosePop" class="popup-close">×</view>
+    </view>
+</view>
+<wxs module="comm" src="../../../utils/comm.wxs"/>

@@ -1,0 +1,44 @@
+<!--pages/reminder/reminder.wxml-->
+<view class="container">
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <view class="filter-item {{filterStatus === 'all' ? 'active' : ''}}" 
+          bindtap="switchFilter" data-status="all">全部</view>
+    <view class="filter-item {{filterStatus === 'pending' ? 'active' : ''}}" 
+          bindtap="switchFilter" data-status="pending">待处理</view>
+    <view class="filter-item {{filterStatus === 'sent' ? 'active' : ''}}" 
+          bindtap="switchFilter" data-status="sent">已发送</view>
+    <view class="filter-item {{filterStatus === 'completed' ? 'active' : ''}}" 
+          bindtap="switchFilter" data-status="completed">已完成</view>
+  </view>
+
+  <!-- 提醒列表 -->
+  <view class="reminder-list">
+    <view class="reminder-item {{!item.isRead ? 'unread' : ''}}" 
+          wx:for="{{reminders}}" wx:key="_id">
+      <view class="reminder-content">
+        <view class="reminder-header">
+          <text class="reminder-title">{{item.title}}</text>
+          <text class="reminder-dot" wx:if="{{!item.isRead}}"></text>
+        </view>
+        <text class="reminder-text">{{item.content}}</text>
+        <text class="reminder-time">{{item.timeStr}}</text>
+      </view>
+      
+      <view class="reminder-actions">
+        <view class="action-btn" wx:if="{{item.reminderType === 'medication' && item.status === 'sent'}}" 
+              bindtap="checkIn" data-id="{{item._id}}">
+          打卡
+        </view>
+        <view class="action-btn" wx:if="{{!item.isRead}}" 
+              bindtap="markAsRead" data-id="{{item._id}}">
+          已读
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{reminders.length === 0}}">
+      <text>暂无提醒</text>
+    </view>
+  </view>
+</view>

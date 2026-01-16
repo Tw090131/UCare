@@ -1,0 +1,72 @@
+<template name="activity-item">
+    <view class="top one-item">
+        <view class="column organizer">
+            <view class="avatar-range" style="margin: 0 0 2rpx 0;">
+                <image class="organizer-head" data-playerid="{{activity.players[0]._playerid}}" src="{{comm.matchUser(activity.playersInfo,activity.players[0]._playerid,16)._avatarUrl}}"></image>
+            </view>
+            <text wx:if="{{comm.matchUser(activity.playersInfo,activity.players[0]._playerid,6)._realName.length>0&&activity._infos.isRealname}}">{{comm.matchUser(activity.playersInfo,activity.players[0]._playerid,12)._realName}}</text>
+            <text wx:else>{{comm.matchUser(activity.playersInfo,activity.players[0]._playerid,6)._nickName}}</text>
+        </view>
+        <view bindtap="onActivity" class="chief-group" data-activityid="{{activity._id}}" hoverClass="option-hover">
+            <view class="row option race-title">
+                <view class="row title-text" style="font-size: 28rpx; overflow: hidden; white-space: nowrap; width: 93%;">
+                    <text wx:if="{{activity._infos.title}}">{{comm.cutString(activity._infos.title,36)}}</text>
+                    <text wx:elif="{{activity._startTimeMil}}">{{comm.getMMDD(activity._startTimeMil)}}（{{comm.getWeekCN(activity._startTimeMil)}}）羽毛球活动</text>
+                    <text wx:else>{{activity._infos.date.month<10?'0':''}}{{activity._infos.date.month}}.{{activity._infos.date.day<10?'0':''}}{{activity._infos.date.day}}（{{comm.getWeek(activity._infos.date.weekDay)}}）羽毛球活动</text>
+                </view>
+            </view>
+            <view class="row option">
+                <view class="row option-content">
+                    <view class="center pic-block">
+                        <image class="time-pic" src="/images/time4.jpg"></image>
+                    </view>
+                    <text>{{comm.showDateTime(activity._infos.date,activity._infos.time,activity._startTimeMil,activity._endTimeMil)}}</text>
+                </view>
+            </view>
+            <view class="row option">
+                <view class="row option-content">
+                    <view class="center pic-block">
+                        <image class="location-pic" src="/images/location3.png"></image>
+                    </view>
+                    <text>{{comm.cutString(activity._infos.location.name,32)}}</text>
+                </view>
+            </view>
+            <view class="row option race-title" style="margin: 0 0 10rpx 0;">
+                <view class="row option-content">
+                    <view class="center pic-block">
+                        <image class="time-pic" src="/images/visitor.jpg"></image>
+                    </view>
+                    <view class="row">
+                        <text wx:if="{{activity._nos.length-1>=0}}">报名{{activity._nos.length-1>activity._infos.figures?activity._infos.figures:activity._nos.length-1}}/{{activity._infos.figures}}</text>
+                        <text wx:if="{{activity._nos.length-1>activity._infos.figures}}">，候补{{activity._nos.length-1-activity._infos.figures}}</text>
+                        <block wx:if="{{activity._visitor.person}}">
+                            <text wx:if="{{activity._isSample}}">，浏览{{comm.showView(activity._visitor.view)}}</text>
+                            <text wx:else>，浏览{{comm.showCount(activity._visitor.view)}}</text>
+                        </block>
+                    </view>
+                </view>
+            </view>
+            <view class="row" style="margin: 12rpx 0 10rpx 0;" wx:if="{{activity._nos.length-1>0}}">
+                <view class="top title-text">
+                    <view class="top-col" style="position: relative;" wx:if="{{index<8}}" wx:for="{{activity.uniPlayers}}" wx:key="key">
+                        <view class="avatar-range" wx:if="{{item._anonymous.isAnonymous}}">
+                            <image class="head-pic" src="{{item._anonymous.headurl}}"></image>
+                        </view>
+                        <view class="avatar-range" wx:else>
+                            <image class="head-pic" data-playerid="{{item._playerid}}" src="{{comm.matchUser(activity.playersInfo,item._playerid,10)._avatarUrl}}"></image>
+                        </view>
+                        <view class="add-nums" wx:if="{{item._total>1}}">+{{item._total-1}}</view>
+                    </view>
+                    <image class="head-pic" src="/images/ellipsis.jpg" style="margin: 0 0 0 10rpx;" wx:if="{{activity.uniPlayers.length>8}}"></image>
+                </view>
+            </view>
+            <block wx:if="{{nowMil<activity._startTimeMil}}">
+                <view class="bottom status-enrolling" wx:if="{{activity._isSuspend}}">已截止</view>
+                <view class="bottom status-enrolling" wx:else>报名中</view>
+            </block>
+            <view class="bottom status-being" wx:elif="{{nowMil<activity._endTimeMil}}">进行中</view>
+            <view class="bottom status-end" wx:else>已结束</view>
+        </view>
+    </view>
+</template>
+<wxs module="comm" src="../../../../../utils/comm.wxs"/>

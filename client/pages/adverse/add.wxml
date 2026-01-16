@@ -1,0 +1,48 @@
+<!--pages/adverse/add.wxml-->
+<view class="container">
+  <view class="form">
+    <view class="form-item">
+      <text class="label">不良反应类型 *</text>
+      <picker mode="selector" range="{{eventTypes}}" range-key="label" 
+              value="{{eventTypeIndex}}" bindchange="selectEventType">
+        <view class="picker">{{eventTypeLabel}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">严重程度 *</text>
+      <picker mode="selector" range="{{severities}}" range-key="label" 
+              value="{{severityIndex}}" bindchange="selectSeverity">
+        <view class="picker">{{severityLabel}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">发生日期 *</text>
+      <picker mode="date" value="{{occurrenceDate}}" bindchange="selectDate">
+        <view class="picker">{{occurrenceDate || '请选择日期'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">持续时间（天）</text>
+      <input type="number" placeholder="请输入持续时间" value="{{duration}}" bindinput="inputDuration" />
+    </view>
+
+    <view class="form-item">
+      <text class="label">详细描述</text>
+      <textarea placeholder="请描述不良反应的具体情况" value="{{description}}" bindinput="inputDescription" 
+                maxlength="500" show-confirm-bar="{{false}}"></textarea>
+    </view>
+
+    <view class="form-item">
+      <text class="label">处理措施</text>
+      <textarea placeholder="请描述已采取的处理措施" value="{{management}}" bindinput="inputManagement" 
+                maxlength="500" show-confirm-bar="{{false}}"></textarea>
+    </view>
+
+    <view class="submit-btn" bindtap="submit">
+      <text>提交</text>
+    </view>
+  </view>
+</view>

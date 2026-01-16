@@ -1,0 +1,43 @@
+@import "/pages/mine/mine.wxss";
+.container {
+  color: #333;
+  font-size: 30rpx;
+  height: unset;
+  justify-content: flex-start;
+}
+.bars {
+  background-color: #fff;
+  border-top: 2rpx solid #f2f2f2;
+  bottom: 0;
+  left: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  position: fixed;
+  right: 0;
+  transform: translate3d(0, 0, 0);
+}
+.tips-link {
+  color: var(--main-color-blue);
+  font-size: 30rpx;
+  margin: 30rpx 0;
+}
+.link-hover {
+  color: var(--main-color-blue-hover);
+}
+.dir-icon {
+  position: absolute;
+  right: 0;
+}
+.one-link {
+  border-bottom: 0;
+  font-size: 28rpx;
+  height: 90rpx;
+  padding: 0 40rpx;
+  position: relative;
+  width: calc(100vw - 40rpx - 80rpx);
+}
+.mine-icon {
+  border-radius: 35%;
+  height: 40rpx;
+  margin: 0 15rpx 0 0;
+  width: 40rpx;
+}

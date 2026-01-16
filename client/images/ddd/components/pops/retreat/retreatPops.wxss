@@ -1,0 +1,14 @@
+@import "/style/halfPop.wxss";
+.fast-links {
+  margin: 0 0 20rpx;
+  padding: 0 0 0 20rpx;
+}
+.one-link {
+  color: #666;
+  font-size: 24rpx;
+  padding: 20rpx 15rpx 25rpx;
+  text-decoration: underline;
+}
+.btn-comfirm {
+  margin: 0rpx 0 20rpx;
+}

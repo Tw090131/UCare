@@ -1,0 +1,49 @@
+<template name="records">
+    <view class="center already-all">
+        <text>
+            <text style="color: var(--main-color-orange);">{{user._wins}}</text> - {{user._fail}}</text>
+    </view>
+    <view class="center points">{{user._point}}</view>
+    <view class="center netballs">{{user._netball}}</view>
+</template>
+<template name="base-info">
+    <view class="row base-infos">
+        <template is="rank-no" data="{{index:index}}"></template>
+        <view class="player-info">
+            <template is="player-infos" data="{{...{index:index,player:user._p1,selfid:selfid,hideDetail:true,hideCrown:true,isRealname:isRealname}}}"></template>
+        </view>
+    </view>
+</template>
+<template name="rank-item">
+    <view class="row item-block">
+        <template is="base-info" data="{{...{user:user,selfid:selfid,index:index,isRealname:activity._infos.isRealname}}}"></template>
+        <template is="records" data="{{...{user:user}}}"></template>
+    </view>
+</template>
+<import src="./memtempt.wxml"></import>
+<import src="./tempt.wxml"></import>
+<scroll-view scrollY bindrefresherrefresh="onRefresh" enableBackToTop="true" refresherEnabled="true" refresherTriggered="{{triggered}}" scrollTop="{{toTop}}" style="height: calc(100vh - {{navInfo.height}}px - 72rpx); background-color: #f6f6f6; border-top: 2rpx solid #f2f2f2;">
+    <block wx:if="{{!isAlready}}"></block>
+    <view class="column list" wx:elif="{{rank.length>0}}">
+        <view class="column list-content">
+            <view class="center item-block" style="height: 55rpx;">
+                <view class="left rank-no">名次</view>
+                <view class="center player-info">选手</view>
+                <view class="center already-all">胜-负</view>
+                <view class="center points">积分</view>
+                <view class="center netballs">净胜分</view>
+            </view>
+            <template is="rank-item" data="{{...{user:item,selfid:selfid,index:options.member===2?item.index:index,nearDays:nearDays,loaded:loaded,selections:srcOptions.selections,activity:activity}}}" wx:if="{{index<100}}" wx:for="{{rank}}" wx:key="key"></template>
+        </view>
+        <view style="padding: 160rpx 0 env(safe-area-inset-bottom) 0;"></view>
+    </view>
+    <view class="center-col no-content" style="height: calc(100vh - {{navInfo.height}}px - 72rpx);" wx:else>
+        <view class="center-col" style="margin: 0 0 150rpx 0;">
+            <image class="no-content-pic" src="/images/icon-club.png"></image>
+            <view class="column no-content">
+                <text>还没人报名哦~</text>
+            </view>
+        </view>
+    </view>
+</scroll-view>
+<wxs module="comm" src="../../../../utils/comm.wxs"/>

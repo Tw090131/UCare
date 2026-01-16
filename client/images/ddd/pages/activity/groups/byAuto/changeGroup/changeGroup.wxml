@@ -1,0 +1,71 @@
+<view catchtap="onClosePop" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view class="row title">
+            <text wx:if="{{groupIndex<previewGroups.length-1}}">原{{comm.numToAZ(groupIndex+1)}}组</text>
+            <text wx:else>原待分组</text>
+            <text>，</text>
+            <rich-text>{{comm.cutString(activity._infos.isRealname&&player._realName[0]?player._realName[0]:player._nickName[0],player._signType==='other'?6:10,true)}}</rich-text>
+            <block wx:if="{{player._signType==='other'}}">
+                <view class="center add-numss">
+                    <text>+{{player._num}}</text>
+                </view>
+                <text style="margin: 0 0 0 15rpx;" wx:if="{{player._otherInfos.nickName}}">{{comm.cutString(player._otherInfos.nickName,4,true)}}</text>
+            </block>
+            <block wx:if="{{player._signType==='self'}}">
+                <image class="gender-pic" src="/images/man.png" wx:if="{{player._gender[0]===1}}"></image>
+                <image class="gender-pic" src="/images/woman.png" wx:elif="{{player._gender[0]===2}}"></image>
+            </block>
+            <block wx:else>
+                <image class="gender-pic" src="/images/man.png" wx:if="{{player._otherInfos.gender===1}}"></image>
+                <image class="gender-pic" src="/images/woman.png" wx:elif="{{player._otherInfos.gender===2}}"></image>
+            </block>
+        </view>
+        <view class="infos">
+            <scroll-view scrollY scrollIntoView="{{toView}}" scrollWithAnimation="{{true}}" style="max-height: 36vh;">
+                <view class="left-col">
+                    <view wx:for="{{groups}}" wx:key="key">
+                        <view bind:tap="onGroupChoosed" class="row one-group" data-index="{{index}}" id="group_{{index}}">
+                            <view class="center">
+                                <view class="center choosed" wx:if="{{crtIndex===index}}">
+                                    <view class="right-ss"></view>
+                                </view>
+                                <view class="center un-choosed" wx:else></view>
+                            </view>
+                            <view class="row group-no">{{comm.numToAZ(item.no)}}组</view>
+                            <view class="group-name">
+                                <text wx:if="{{index<previewGroups.length-1&&previewGroups[index].players.length>=0}}">{{previewGroups[index].players.length}}人</text>
+                                <text wx:else>0人</text>
+                                <text wx:if="{{item.name}}">（{{comm.cutString(item.name,18)}}）</text>
+                                <text wx:else>（别名/简述待完善）</text>
+                            </view>
+                        </view>
+                    </view>
+                    <view bind:tap="onGroupChoosed" class="row one-group" data-index="{{groups.length}}" id="group_{{groups.length}}" style="padding-right: 270rpx;">
+                        <view class="center">
+                            <view class="center choosed" wx:if="{{crtIndex===groups.length}}">
+                                <view class="right-ss"></view>
+                            </view>
+                            <view class="center un-choosed" wx:else></view>
+                        </view>
+                        <view class="row group-no" style="width: auto; margin: 0 10rpx 0 0;">待分组</view>
+                        <view class="group-name">
+                            <text wx:if="{{previewGroups[previewGroups.length-1].players.length>=0}}">{{previewGroups[previewGroups.length-1].players.length}}人</text>
+                        </view>
+                    </view>
+                </view>
+            </scroll-view>
+        </view>
+        <view class="column btns">
+            <view class="row">
+                <view class="center add-group"></view>
+                <view bindtap="onGroupsConfirm" class="center btn-blue ok-btn" hoverClass="btn-blue-hover">确定调整分组</view>
+                <view class="center add-group"></view>
+            </view>
+            <view class="left-col tips">
+                <text>※ 不受人数限制，仅此预览生效</text>
+            </view>
+        </view>
+        <view catchtap="onClosePop" class="popup-close">×</view>
+    </view>
+</view>
+<wxs module="comm" src="../../../../../utils/comm.wxs"/>

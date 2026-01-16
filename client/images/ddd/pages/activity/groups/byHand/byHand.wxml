@@ -1,0 +1,147 @@
+<template name="playerslist">
+    <view class="column players" style="position: relative;">
+        <view class="left-col players-block" wx:if="{{base.hasPlayer(players,hideGrouped,genderType)}}">
+            <block wx:if="{{base.isPlayer(role,hideGrouped,genderType)}}" wx:for="{{players}}" wx:for-item="role" wx:key="key">
+                <view catch:tap="onChoose" class="row one-pker-range" data-player="{{role}}" hoverClass="player-hover" id="player{{1+index}}" style="padding: 20rpx 30rpx;">
+                    <template is="playerInfos" data="{{...{role:role,selfid:selfid,players:players,index:index,type:type,page:'players',isRealname:activity._infos.isRealname}}}"></template>
+                    <view class="row right-content">
+                        <view class="grp-name" wx:if="{{!inGroup&&hasGrouped}}">
+                            <text wx:if="{{role._groupNo}}">{{comm.numToAZ(role._groupNo)}}组</text>
+                        </view>
+                        <view class="center">
+                            <view class="center choosed" wx:if="{{role.checked}}">
+                                <view class="right-ss"></view>
+                            </view>
+                            <view class="center un-choosed" wx:else></view>
+                        </view>
+                    </view>
+                </view>
+                <view class="divide-line" wx:if="{{index<players.length-1}}"></view>
+            </block>
+        </view>
+        <block wx:else>
+            <view style="margin: 20rpx 0; color: #999;" wx:if="{{type==='oneGroup'}}">
+                <text>本组没有符合条件的报名哦</text>
+            </view>
+            <view class="center-col" style="height: calc(100vh - {{navInfo.height}}px - 15rpx - 105rpx - 112rpx - env(safe-area-inset-bottom) - 30rpx - 20rpx);" wx:else>
+                <view class="center-col" style="margin: 0 0 170rpx 0;">
+                    <image class="no-content-pic" src="/images/icon-club.png"></image>
+                    <view style="margin: 30rpx 0 0 0;">没有符合条件的报名哦</view>
+                    <view bindtap="onReturnAll" class="center return-all">返回所有名单</view>
+                </view>
+            </view>
+        </block>
+    </view>
+</template>
+<template name="groupslist">
+    <view class="groups-range" wx:if="{{hideGrouped}}">
+        <template is="playerslist" data="{{...{activity:activity,players:groupList[groupList.length-1].players,selfid:selfid,type:'smart',inGroup:true,hideGrouped:hideGrouped,genderType:genderType,navInfo:navInfo,isDebug:isDebug}}}"></template>
+    </view>
+    <view class="groups-range" wx:else>
+        <block wx:if="{{item.players.length>0&&(!subtype||(subtype==='rescind'||subtype==='modify')&&index<groupList.length-1)}}" wx:for="{{groupList}}" wx:key="key">
+            <view bind:tap="onGroupsFold" class="one-group opened" data-index="{{index}}" wx:if="{{item.showPlayers}}">
+                <view class="row group-title">
+                    <view class="group-name">
+                        <block wx:if="{{index<groupList.length-1}}">
+                            <text>{{comm.numToAZ(activity._infos.groups[index].no)}}组</text>
+                            <text class="name-2" wx:if="{{activity._infos.groups[index].name}}">（{{comm.cutString(activity._infos.groups[index].name,32,true)}}）</text>
+                        </block>
+                        <text wx:else>待分组</text>
+                    </view>
+                    <view catch:tap="onGroupAll" class="center group-all" data-index="{{index}}" wx:if="{{subtype==='rescind'}}">
+                        <view class="group-text">全选</view>
+                        <view class="center">
+                            <view class="center choosed" wx:if="{{item.choosed}}">
+                                <view class="right-ss"></view>
+                            </view>
+                            <view class="center un-choosed" wx:else></view>
+                        </view>
+                    </view>
+                    <view catch:tap="onGroupManage" class="center group-all" data-index="{{index}}" wx:elif="{{subtype==='modify'}}">
+                        <image class="revise-pic" src="/images/revise.png"></image>
+                    </view>
+                    <view class="center fold-opened" wx:else>
+                        <view class="down-dir"></view>
+                    </view>
+                </view>
+                <template is="playerslist" data="{{...{activity:activity,players:item.players,selfid:selfid,type:'oneGroup',inGroup:true,hideGrouped:hideGrouped,genderType:genderType,navInfo:navInfo,isDebug:isDebug}}}"></template>
+            </view>
+            <view bind:tap="onGroupsOpen" class="one-group fold" data-index="{{index}}" wx:else>
+                <view class="row group-title">
+                    <view class="group-name">
+                        <block wx:if="{{index<groupList.length-1}}">
+                            <text>{{comm.numToAZ(activity._infos.groups[index].no)}}组</text>
+                            <text class="name-2" wx:if="{{activity._infos.groups[index].name}}">（{{comm.cutString(activity._infos.groups[index].name,32,true)}}）</text>
+                        </block>
+                        <text wx:else>待分组</text>
+                    </view>
+                    <view class="center fold-opened-2">
+                        <text class="person-cnt">{{base.playersCnt(item.players,hideGrouped,genderType)}}人</text>
+                        <view class="right-dir"></view>
+                    </view>
+                </view>
+            </view>
+        </block>
+    </view>
+</template>
+<import src="../groupComm.wxml"></import>
+<navigation id="navigation" loading="{{(!signed||signed.length<=0)&&!isAlready}}" title="活动名单 · 手动分组" url="pages/activity/groups/byAuto/byAuto"></navigation>
+<scroll-view scrollY bindrefresherrefresh="onRefresh" enableBackToTop="true" refresherEnabled="true" refresherTriggered="{{triggered}}" scrollTop="{{toTop}}" style="height: calc(100vh - {{navInfo.height}}px); background-color: #F6F6F6; border-top: 2rpx solid #f2f2f2;">
+    <view class="center" style="height: calc(100vh - {{navInfo.height}}px); background-color: white; margin: 15rpx 0 0 0;" wx:if="{{signed.length<=0&&isAlready}}">
+        <view class="center-col" style="margin: 0 0 150rpx 0;">
+            <image class="no-content-pic" src="/images/icon-club.png"></image>
+            <view class="no-content-text">还没人报名哦</view>
+        </view>
+    </view>
+    <block wx:elif="{{signed.length>0}}">
+        <view style="padding: 15rpx 0 0 15rpx;"></view>
+        <view class="center filter">
+            <view bindtap="{{genderType>=0?'onGenderRestore':''}}" class="center">
+                <view bindtap="{{genderType<0?'onGenderMan':''}}" class="center gender-count" wx:if="{{manCnt>=0&&(genderType===-1||genderType===1)}}">
+                    <image class="male-pic" src="/images/male.png"></image>
+                    <text>{{manCnt}}</text>
+                </view>
+                <view bindtap="{{genderType<0?'onGenderWoman':''}}" class="center gender-count" wx:if="{{womanCnt>=0&&(genderType===-1||genderType===2)}}">
+                    <image class="male-pic" src="/images/female.png"></image>
+                    <text>{{womanCnt}}</text>
+                </view>
+                <view bindtap="{{genderType<0?'onGenderUnknow':''}}" class="center gender-count" wx:if="{{nogender>0&&genderType===-1||nogender>=0&&genderType===0}}">
+                    <image class="male-pic" src="/images/nogender.png"></image>
+                    <text>{{nogender}}</text>
+                </view>
+                <view class="center gender-restore" wx:if="{{genderType>=0}}">×</view>
+            </view>
+            <picker bindchange="onOrderPickerChange" range="{{orderConfig.names}}" value="{{comm.indexOf(orderConfig.values,crtOrder)}}">
+                <view class="row order-change">
+                    <view>{{orderConfig.names[ comm.indexOf(orderConfig.values,crtOrder) ]}}</view>
+                    <view style="margin: 12rpx 0 0 2rpx;">
+                        <view class="triangle" style="transform: scale(0.85);"></view>
+                    </view>
+                </view>
+            </picker>
+            <view bindtap="onHideGrouped" class="order-change" style="padding: 24rpx 0 20rpx 0;">
+                <checkbox checked="{{hideGrouped}}" style="transform: scale(0.7);"></checkbox>
+                <text style="color: var(--main-color-orange);" wx:if="{{hideGrouped}}">仅显示待分组报名</text>
+                <text wx:else>仅显示待分组报名</text>
+            </view>
+        </view>
+        <template is="groupslist" data="{{...{activity:activity,groupList:groupList,selfid:selfid,type:'groupList',hideGrouped:hideGrouped,genderType:genderType,navInfo:navInfo,isDebug:isDebug}}}" wx:if="{{crtOrder==='group'}}"></template>
+        <template is="playerslist" data="{{...{activity:activity,players:smart,selfid:selfid,type:'smart',hideGrouped:hideGrouped,genderType:genderType,navInfo:navInfo,isDebug:isDebug,hasGrouped:hasGrouped}}}" wx:elif="{{crtOrder==='smart'}}"></template>
+        <template is="playerslist" data="{{...{activity:activity,players:signed,selfid:selfid,type:'bytime',hideGrouped:hideGrouped,genderType:genderType,navInfo:navInfo,isDebug:isDebug,hasGrouped:hasGrouped}}}" wx:elif="{{crtOrder==='bytime'}}"></template>
+        <template is="playerslist" data="{{...{activity:activity,players:levels,selfid:selfid,type:'bylevel',hideGrouped:hideGrouped,genderType:genderType,navInfo:navInfo,isDebug:isDebug,hasGrouped:hasGrouped}}}" wx:elif="{{crtOrder==='bylevel'}}"></template>
+        <template is="playerslist" data="{{...{activity:activity,players:byremarks,selfid:selfid,type:'byremark',hideGrouped:hideGrouped,genderType:genderType,navInfo:navInfo,isDebug:isDebug,hasGrouped:hasGrouped}}}" wx:elif="{{crtOrder==='byremark'}}"></template>
+        <view style="padding: calc(112rpx + 30rpx) 0 env(safe-area-inset-bottom) 0;" wx:if="{{base.hasPlayer(players,hideGrouped,genderType)}}"></view>
+    </block>
+</scroll-view>
+<view class="center bars" wx:if="{{isAlready&&signed.length>0}}">
+    <view class="center opt-link">
+        <text wx:if="{{choosedMan>0&&choosedWoman>0}}">当前已选：男×{{choosedMan}}，女×{{choosedWoman}}</text>
+        <text wx:elif="{{choosedMan>0}}">当前已选：男×{{choosedMan}}</text>
+        <text wx:elif="{{choosedWoman>0}}">当前已选：女×{{choosedWoman}}</text>
+        <text wx:else>请选择需分组的报名</text>
+    </view>
+    <view bindtap="onConfirm" class="center btn-blue opt-btn" hoverClass="btn-blue-hover">确定</view>
+</view>
+<for-groups activity="{{activity}}" bind:groupDealed="onGroupDealed" groupList="{{groupList}}" id="forGroups" isActPlayer="{{isActPlayer}}" pageType="{{pageType}}" selfid="{{selfid}}"></for-groups>
+<wxs module="comm" src="../../../../utils/comm.wxs"/>
+<wxs module="base">var hasPlayer = (function (players,hideGrouped,genderType){var count = 0;for(var index = 0;index < players.length;index++){var role = players[((nt_0=(index),null==nt_0?undefined:'number'=== typeof nt_0?nt_0:""+nt_0))];if (isPlayer(role,hideGrouped,genderType)){return(true)}};return(false)});var isPlayer = (function (role,hideGrouped,genderType){if ((!hideGrouped && genderType === -1) || (hideGrouped && genderType === -1 && !role._groupNo) || (!hideGrouped && genderType != -1 && genderType === role.gender) || (hideGrouped && genderType != -1 && genderType === role.gender && !role._groupNo)){return(true)} else {return(false)}});var playersCnt = (function (players,hideGrouped,genderType){var count = 0;for(var index = 0;index < players.length;index++){var role = players[((nt_1=(index),null==nt_1?undefined:'number'=== typeof nt_1?nt_1:""+nt_1))];if (isPlayer(role,hideGrouped,genderType)){count++}};return(count)});module.exports.hasPlayer = hasPlayer;module.exports.isPlayer = isPlayer;module.exports.playersCnt = playersCnt;</wxs>

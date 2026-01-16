@@ -1,0 +1,82 @@
+<view catchtap="onClosePop" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view class="center title">添加子比赛</view>
+        <view class="left-col content">
+            <view class="row one-line" style="padding: 0;">
+                <text class="line-name">类型：</text>
+                <view class="row line-content">
+                    <view bind:tap="onClassifyDoubles" class="row race-type">
+                        <view class="center">
+                            <view class="center choosed" wx:if="{{classify==='doubles'}}">
+                                <view class="right-ss"></view>
+                            </view>
+                            <view class="center un-choosed" wx:else></view>
+                        </view>
+                        <text>双打</text>
+                    </view>
+                    <view bind:tap="onClassifySingles" class="row race-type">
+                        <view class="center">
+                            <view class="center choosed" wx:if="{{classify==='singles'}}">
+                                <view class="right-ss"></view>
+                            </view>
+                            <view class="center un-choosed" wx:else></view>
+                        </view>
+                        <text>单打</text>
+                    </view>
+                    <view bind:tap="onClassifyMatches" class="row race-type">
+                        <view class="center">
+                            <view class="center choosed" wx:if="{{classify==='matches'}}">
+                                <view class="right-ss"></view>
+                            </view>
+                            <view class="center un-choosed" wx:else></view>
+                        </view>
+                        <text>对抗</text>
+                    </view>
+                </view>
+            </view>
+            <view bind:tap="onRaceModePop" class="row one-line">
+                <text class="line-name">赛制：</text>
+                <view class="line-content">
+                    <text wx:if="{{classify==='doubles'}}">默认八人转，添加后可修改</text>
+                    <text wx:if="{{classify==='singles'}}">默认单打转，添加后可修改</text>
+                    <text wx:if="{{classify==='matches'}}">默认小队转，添加后可修改</text>
+                </view>
+            </view>
+            <view class="row one-line">
+                <text class="line-name">名称：</text>
+                <input bindinput="onTitleInput" class="title-input" cursorSpacing="{{160}}" holdKeyboard="true" maxlength="{{100}}" placeholder="比赛名称，选填" placeholderClass="not-fill" value="{{title}}"></input>
+            </view>
+            <view class="top one-line">
+                <text class="line-name">时间：</text>
+                <view class="left-col">
+                    <view bind:tap="onFormerBynow" class="row race-time">
+                        <view class="center">
+                            <view class="center choosed" wx:if="{{former==='bynow'}}">
+                                <view class="right-ss"></view>
+                            </view>
+                            <view class="center un-choosed" wx:else></view>
+                        </view>
+                        <text>当前时间，现场组织</text>
+                    </view>
+                    <view bind:tap="onFormerEnlist" class="row race-time">
+                        <view class="center">
+                            <view class="center choosed" wx:if="{{former==='enlist'}}">
+                                <view class="right-ss"></view>
+                            </view>
+                            <view class="center un-choosed" wx:else></view>
+                        </view>
+                        <text>使用活动时间地点信息</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="center opts">
+            <view class="center link-close"></view>
+            <view bindtap="onConfirm" class="center btn-blue btn-confirm" hoverClass="btn-blue-hover">确定添加</view>
+            <view class="center link-close"></view>
+        </view>
+        <view catchtap="onClosePop" class="popup-close">×</view>
+    </view>
+</view>
+<race-mode bind:modeSelected="onModeSelected" id="raceModePop"></race-mode>
+<wxs module="comm" src="../../../../utils/comm.wxs"/>

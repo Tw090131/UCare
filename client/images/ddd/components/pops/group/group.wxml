@@ -1,0 +1,111 @@
+<template name="groupsList">
+    <view class="row one-group" wx:for="{{groups}}" wx:key="key">
+        <view class="center group-no">{{comm.numToAZ(index+1)}}组：</view>
+        <view bind:tap="onGroupNameLimit" class="row group-name" data-index="{{index}}">
+            <view class="row group-limit">
+                <view class="right limit-range">
+                    <text wx:if="{{item.limitMax}}">预计{{item.limitMax}}人</text>
+                    <text wx:elif="{{groupCanPlayer}}">人数不定</text>
+                    <text wx:else>人数均分</text>
+                </view>
+                <view style="margin: 12rpx 0 0 5rpx;">
+                    <view class="triangle" style="transform: scale(0.85);"></view>
+                </view>
+            </view>
+            <view class="name-value">
+                <text wx:if="{{item.name}}">{{comm.cutString(item.name,22,false)}}</text>
+                <text style="color: #aaa;" wx:else>组名/简介等，16字以内</text>
+            </view>
+        </view>
+        <view bind:tap="onDeleteGroup" class="center group-del" data-index="{{index}}" wx:if="{{index>=2}}">×</view>
+        <view class="group-del" wx:else></view>
+        <view id="group_{{index}}"></view>
+    </view>
+    <view class="row">
+        <view bind:tap="onAddGroup" class="group-add">+分组</view>
+    </view>
+    <view style="padding: 30rpx 0 0 0;"></view>
+    <view id="listEnd"></view>
+</template>
+<template name="groupBatch">
+    <view class="center options">
+        <view class="right group-title">批量分组时：</view>
+        <view bind:tap="onGroupPublic" class="row one-option">
+            <view class="center choosed" wx:if="{{!groupOnlyManager}}">
+                <view class="right-ss"></view>
+            </view>
+            <view class="center un-choosed" wx:else></view>
+            <text>公开可见</text>
+        </view>
+        <view style="padding: 0 15rpx;"></view>
+        <view bind:tap="onGroupOnlyManager" class="row one-option">
+            <view class="center choosed" wx:if="{{groupOnlyManager}}">
+                <view class="right-ss"></view>
+            </view>
+            <view class="center un-choosed" wx:else></view>
+            <text>暂不公开</text>
+        </view>
+    </view>
+</template>
+<template name="groupPlayer">
+    <view class="center options">
+        <view class="right group-title">报名时：</view>
+        <view bind:tap="onGroupCanotPlayer" class="row one-option">
+            <view class="center choosed" wx:if="{{!groupCanPlayer}}">
+                <view class="right-ss"></view>
+            </view>
+            <view class="center un-choosed" wx:else></view>
+            <text>不选分组</text>
+        </view>
+        <view style="padding: 0 15rpx;"></view>
+        <view bind:tap="onGroupCanPlayer" class="row one-option">
+            <view class="center choosed" wx:if="{{groupCanPlayer}}">
+                <view class="right-ss"></view>
+            </view>
+            <view class="center un-choosed" wx:else></view>
+            <text>可选分组</text>
+        </view>
+    </view>
+</template>
+<view catchtap="{{changed?'':'onClosePop'}}" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <block wx:if="{{status==='mainFuns'}}">
+            <view bind:tap="onFunsIntro" class="center title">
+                <text>分组设置</text>
+                <view class="center ques" wx:if="{{!groupCanPlayer}}">?</view>
+            </view>
+            <view class="content">
+                <scroll-view scrollY scrollIntoView="{{toView}}" scrollWithAnimation="{{true}}" style="max-height: 68vh;">
+                    <view class="left-col groups-range">
+                        <template is="groupPlayer" data="{{...{groupCanPlayer:groupCanPlayer}}}"></template>
+                        <template is="groupBatch" data="{{...{groupOnlyManager:groupOnlyManager}}}" wx:if="{{!groupCanPlayer}}"></template>
+                        <template is="groupsList" data="{{...{groups:groups,groupCanPlayer:groupCanPlayer}}}" wx:if="{{groupCanPlayer}}"></template>
+                    </view>
+                </scroll-view>
+            </view>
+            <view class="center btns" style="{{groupCanPlayer?'border-top: solid 2rpx #f2f2f2;':'padding: 40rpx 0 30rpx 0;'}}">
+                <view class="opt-link"></view>
+                <view bindtap="onConfirm" class="center btn-comm btn-confirm" hoverClass="btn-hover">确定</view>
+                <view bind:tap="onGroupsInit" class="center opt-link" wx:if="{{groupCanPlayer}}">初始化</view>
+                <view class="center opt-link" wx:else></view>
+            </view>
+        </block>
+        <block wx:else>
+            <view class="row title">分组功能介绍</view>
+            <view class="left-col content">
+                <text class="one-line">1、设置【报名时不选分组】，参与者报名时不能自己选择分组；但作为组织者，发布活动后您在【名单分组】中可以手动、或抽签批量分组。</text>
+                <text class="one-line">2、设置【报名时可选分组】，参与者报名时可以自由选择您创建的分组，但不能随意修改分组，只能通过退坑再报名的方式重选分组。</text>
+                <text class="one-line">3、批量分组时，若选择暂不公开，名单分组只会在管理名单等组织方功能页显示；设置为公开可见，公开名单中才会优先显示分组。</text>
+                <text class="one-line">4、作为组织者，发布活动后您可以在【名单分组】中管理本次活动所有报名的分组。</text>
+                <text class="one-line">5、若有分组，候补自动补位时，将进入待分组。</text>
+            </view>
+            <view class="center btns">
+                <view bindtap="onMainFuns" class="center btn-comm btn-confirm" hoverClass="btn-hover">已了解，返回</view>
+            </view>
+        </block>
+        <view style="padding-bottom: env(safe-area-inset-bottom);"></view>
+        <view catchtap="{{status==='mainFuns'?'onClosePop':'onMainFuns'}}" class="popup-close">×</view>
+    </view>
+</view>
+<name-limit bind:groupEdited="onGroupEdited" groupCanPlayer="{{groupCanPlayer}}" id="nameLimit" pageAt="actCreator"></name-limit>
+<wxs module="comm" src="../../../utils/comm.wxs"/>

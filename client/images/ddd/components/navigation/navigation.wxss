@@ -1,0 +1,45 @@
+@import "/style/base.wxss";
+.nav {
+  font-size: 32rpx;
+  position: fixed;
+  z-index: 100;
+}
+.loading-pic {
+  height: 38rpx;
+  margin: 6rpx 10rpx 0 0;
+  width: 36rpx;
+}
+.title-pic {
+  border-radius: 100rpx;
+  height: 34rpx;
+  margin: 2rpx 6rpx 0 0;
+  width: 34rpx;
+}
+.title {
+  overflow: hidden;
+  width: calc(100vw - 168rpx);
+}
+.index-nav {
+  background-color: #fff;
+  color: #666;
+  font-size: 28rpx;
+  left: 0;
+  padding: 0 0 0 25rpx;
+  position: fixed;
+  width: 60rpx;
+}
+.comm {
+  height: 100%;
+  width: 100%;
+}
+.left-dir {
+  border-left: 2rpx solid #333;
+  border-top: 2rpx solid #333;
+  height: 18rpx;
+  transform: rotate(-45deg);
+  width: 18rpx;
+}
+.home {
+  height: 36rpx;
+  width: 36rpx;
+}

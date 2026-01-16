@@ -1,0 +1,46 @@
+<view catchtap="{{isCreating?'':'onClosePop'}}" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view class="title" wx:if="{{mode==='add'}}">带人参与活动</view>
+        <view class="title" wx:else>修改带人信息</view>
+        <view class="left-col content">
+            <view class="row one-line">
+                <text>性别：</text>
+                <view bindtap="onMan" class="row gender">
+                    <checkbox checked="{{gender===1}}" style="transform: scale(0.75);"></checkbox>
+                    <text>男</text>
+                    <image class="gender-pic" src="/images/man.png"></image>
+                </view>
+                <view bindtap="onWoman" class="row gender">
+                    <checkbox checked="{{gender===2}}" style="transform: scale(0.75);"></checkbox>
+                    <text>女</text>
+                    <image class="gender-pic" src="/images/woman.png"></image>
+                </view>
+            </view>
+            <view class="row one-line">
+                <text wx:if="{{activity._infos.isRealname}}">姓名：</text>
+                <text wx:else>昵称：</text>
+                <input bindinput="onNickInput" class="nick-input" cursorSpacing="{{spacing}}" focus="{{focus}}" holdKeyboard="{{holdKeyboard}}" maxlength="{{8}}" placeholder="朋友{{activity._infos.isRealname?'姓名':'昵称'}}，4字以内" placeholderClass="not-fill" value="{{nickname}}"></input>
+            </view>
+            <view bindtap="onOtherAssess" class="row one-line" style="padding: 40rpx 60rpx 40rpx 0;">
+                <text>等级：</text>
+                <view class="center btn-assess" wx:if="{{level<0}}">请选择</view>
+                <view class="row level-ss" wx:else>
+                    <text>{{comm.showLevel(level,levelvice)}}</text>
+                    <text class="level-modify">修改</text>
+                </view>
+            </view>
+        </view>
+        <view bindtap="onConfirm" class="center btn-blue btn-comfirm" hoverClass="btn-blue-hover" style="margin: 0 0 20rpx 0;" wx:if="{{mode==='add'}}">
+            <text wx:if="{{type==='sign'}}">确定报名</text>
+            <text wx:elif="{{type==='alternate'}}">确定候补</text>
+        </view>
+        <view bindtap="onModify" class="center btn-blue btn-comfirm" hoverClass="btn-blue-hover" style="margin: 0 0 20rpx 0;" wx:else>确定修改</view>
+        <view style="padding-bottom: env(safe-area-inset-bottom);"></view>
+        <view catchtap="onClosePop" class="popup-close" wx:if="{{!isCreating}}">×</view>
+    </view>
+</view>
+<self-assess assessOther="{{true}}" bindassessed="onLevelAssessed" bindclosePop="onCloseAssess" id="selfAssess" memLevel="{{level}}" memVice="{{levelvice}}"></self-assess>
+<group-select activity="{{activity}}" bind:groupSelected="onGroupSelected" bindclosePop="onCloseAssess" groupList="{{groupList}}" id="groupSelect"></group-select>
+<pay-pop bindclosePop="onCloseAssess" bindpaySuccess="onPaySuccess" id="payPop"></pay-pop>
+<clubfee-pay activity="{{activity}}" bindclosePop="onCloseAssess" bindclubfeePayJoined="onClubfeePayJoined" id="clubfeePay"></clubfee-pay>
+<wxs module="comm" src="../../../../utils/comm.wxs"/>

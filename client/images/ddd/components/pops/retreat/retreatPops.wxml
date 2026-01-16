@@ -1,0 +1,55 @@
+<view catchtap="{{isCreating?'':'onClosePop'}}" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view class="title">
+            <text wx:if="{{classify==='activity'}}">退坑确认</text>
+            <text wx:else>退赛理由</text>
+        </view>
+        <view class="left-col content">
+            <view class="row one-line" wx:if="{{classify==='activity'}}">
+                <text>昵称：</text>
+                <view class="row gender">
+                    <view style="margin: 0 0 0 10rpx;">
+                        <rich-text wx:if="{{activity._infos.isRealname&&playerInfo._realName[0]}}">{{comm.cutString(playerInfo._realName[0],16,true)}}</rich-text>
+                        <rich-text wx:elif="{{showPublic&&playerInfo._anonymous.isAnonymous&&playerInfo._anonymous.nickName}}">{{comm.cutString(playerInfo._anonymous.nickName,16,true)}}</rich-text>
+                        <rich-text wx:else>{{comm.cutString(playerInfo._nickName[0],16,true)}}</rich-text>
+                    </view>
+                    <block wx:if="{{playerInfo._signType==='other'}}">
+                        <text>+{{playerInfo._num}}</text>
+                        <text wx:if="{{playerInfo._otherInfos.nickName}}">，{{comm.cutString(playerInfo._otherInfos.nickName,10,true)}}</text>
+                    </block>
+                    <block wx:if="{{playerInfo._signType==='self'}}">
+                        <image class="gender-pic" src="/images/man.png" wx:if="{{playerInfo._gender[0]===1}}"></image>
+                        <image class="gender-pic" src="/images/woman.png" wx:elif="{{playerInfo._gender[0]===2}}"></image>
+                    </block>
+                    <block wx:else>
+                        <image class="gender-pic" src="/images/man.png" wx:if="{{playerInfo._otherInfos.gender===1}}"></image>
+                        <image class="gender-pic" src="/images/woman.png" wx:elif="{{playerInfo._otherInfos.gender===2}}"></image>
+                    </block>
+                </view>
+            </view>
+            <view style="padding: 15rpx;" wx:else></view>
+            <view class="top one-line">
+                <text style="margin: 10rpx 0 0 0;" wx:if="{{classify==='activity'}}">理由：</text>
+                <view class="left-col">
+                    <input bindinput="onReasonInput" class="nick-input" cursorSpacing="120" focus="true" holdKeyboard="true" maxlength="{{32}}" placeholder="10字以内" placeholderClass="not-fill" style="{{classify==='race'?'width: 450rpx;':''}}" value="{{reason}}"></input>
+                    <view class="row fast-links">
+                        <view bindtap="onWork" class="one-link">加班</view>
+                        <view bindtap="onBusy" class="one-link">有事</view>
+                        <view bindtap="onParty" class="one-link">另约</view>
+                        <view bindtap="onWounds" class="one-link">养伤</view>
+                        <view bindtap="onMiss" class="one-link">误时</view>
+                        <view bindtap="onChange" class="one-link" wx:if="{{classify==='race'}}">换位</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <block wx:if="{{classify==='activity'}}">
+            <view bindtap="onRetreat" class="center btn-green btn-comfirm" hoverClass="btn-green-hover" wx:if="{{canRetreat||isManage}}">确定退坑</view>
+            <view class="center btn-green btn-comfirm btn-green-hover" wx:else>退坑已超时</view>
+        </block>
+        <view bindtap="onRetreat" class="center btn-green btn-comfirm" hoverClass="btn-green-hover" wx:else>确认退赛</view>
+        <view style="padding-bottom: env(safe-area-inset-bottom);"></view>
+        <view catchtap="onClosePop" class="popup-close" wx:if="{{!isCreating}}">×</view>
+    </view>
+</view>
+<wxs module="comm" src="../../../utils/comm.wxs"/>

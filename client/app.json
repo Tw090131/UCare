@@ -1,0 +1,53 @@
+{
+    "pages": [
+        "pages/index/index",
+        "pages/treatment/treatment",
+        "pages/reminder/reminder",
+        "pages/questionnaire/questionnaire",
+        "pages/questionnaire/detail",
+        "pages/adverse/adverse",
+        "pages/adverse/add",
+        "pages/education/education",
+        "pages/education/detail",
+        "pages/report/report",
+        "pages/report/detail",
+        "pages/profile/profile"
+    ],
+    "window": {
+        "backgroundTextStyle": "light",
+        "navigationBarBackgroundColor": "#FF6B9D",
+        "navigationBarTitleText": "乳腺癌护理支持",
+        "navigationBarTextStyle": "white",
+        "backgroundColor": "#F5F5F5"
+    },
+    "tabBar": {
+        "color": "#999999",
+        "selectedColor": "#FF6B9D",
+        "backgroundColor": "#FFFFFF",
+        "borderStyle": "black",
+        "list": [
+            {
+                "pagePath": "pages/index/index",
+                "text": "首页"
+            },
+            {
+                "pagePath": "pages/treatment/treatment",
+                "text": "治疗周期"
+            },
+            {
+                "pagePath": "pages/education/education",
+                "text": "健康宣教"
+            },
+            {
+                "pagePath": "pages/profile/profile",
+                "text": "我的"
+            }
+        ]
+    },
+    "networkTimeout": {
+        "request": 10000,
+        "downloadFile": 10000
+    },
+    "debug": true,
+    "sitemapLocation": "sitemap.json"
+}

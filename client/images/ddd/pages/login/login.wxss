@@ -1,0 +1,87 @@
+.container {
+  border-top: 2rpx solid #f2f2f2;
+  color: #000;
+  font-size: 28rpx;
+}
+.avatar {
+  border-radius: 50%;
+  height: 116rpx;
+  margin: 0 0 18rpx;
+  width: 116rpx;
+}
+.head {
+  color: #333;
+  font-size: 28rpx;
+}
+.nick-line {
+  margin: 10rpx 0 100rpx;
+}
+.sex-line {
+  margin: 0 0 90rpx;
+}
+.title {
+  color: #888;
+  width: 12vw;
+}
+.gender,
+.input-range {
+  width: 48vw;
+}
+.input-range {
+  border-bottom: 2rpx solid #ddd;
+}
+.input {
+  padding: 15rpx 0;
+}
+.input,
+.not-fill {
+  text-align: center;
+}
+.not-fill {
+  color: #333;
+  font-size: 28rpx;
+}
+.gender-man,
+.gender-woman {
+  margin: 0 2vw;
+  padding: 30rpx 0;
+  width: 19vw;
+}
+.gender-pic {
+  height: 28rpx;
+  margin: 0 0 0 5rpx;
+  width: 28rpx;
+}
+.gender-tips {
+  color: #999;
+  padding: 0 0 16rpx 40rpx;
+}
+.ques {
+  background-color: #d0d0d0;
+}
+.btn-login {
+  font-size: 30rpx;
+  height: 80rpx;
+  width: 550rpx;
+}
+.agree-ss {
+  color: #666;
+  font-size: 28rpx;
+  margin: 0 0 100rpx;
+  padding: 25rpx 0 90rpx;
+}
+.selected {
+  background-color: var(--main-color-green);
+  height: 26rpx;
+  width: 26rpx;
+}
+.selected,
+.un-selected {
+  border-radius: 50%;
+  margin: 0 10rpx 0 0;
+}
+.un-selected {
+  border: 2rpx solid #bbb;
+  height: 22rpx;
+  width: 22rpx;
+}

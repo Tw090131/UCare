@@ -1,0 +1,72 @@
+<view catchtap="onDoNothing" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view class="title">付费功能</view>
+        <view class="left-col content">
+            <view class="description" wx:if="{{mode==='visit'}}">
+                <text>浏览详情，汇总了每人浏览次数、最近浏览时间等，是付费特权之一哦</text>
+            </view>
+            <view class="description" wx:elif="{{mode==='quickFilt'}}">
+                <text wx:if="{{venueCnt>=2}}">一键排除比赛中选手，是付费特权之一哦；对于多场地对阵，请按系统给定的对阵顺序一轮轮进行</text>
+                <text wx:else>一键排除比赛中选手，快速筛选可比赛对阵，是付费特权之一哦</text>
+            </view>
+            <view class="description" wx:elif="{{mode==='group'}}">
+                <text>活动名单批量分组，支持手动分组、抽签分组、修改分组、取消分组等，是付费特权之一哦</text>
+            </view>
+            <view class="left-col description" wx:elif="{{mode==='share'}}">
+                <text style="padding: 0 0 25rpx 0;">※ 转发统计，仅{{page==='club'?'会长/副会长':'组织者自己'}}可见 ※</text>
+                <text>转发详情，汇总了每人在小程序内的转发次数（只要打开了微信原生分享弹窗都会统计进来）、最近时间等，是特权之一哦</text>
+            </view>
+            <view class="description" wx:elif="{{mode==='batchRetreat'}}">
+                <text>批量退坑，建议活动结束后使用，可更高效清理候补名单，是特权之一哦</text>
+            </view>
+            <view class="description" wx:elif="{{mode==='assHistory'}}">
+                <text>记录俱乐部的等级认证日志，需要额外消耗云服务器存储空间，查看日志详情是特权之一哦</text>
+            </view>
+            <view class="description" wx:elif="{{mode==='bigAvatar'}}">
+                <text>头像原图（132×132，非高清），大小是列表头像（36×36）的10倍+，并且支持缩放，是付费特权之一哦</text>
+            </view>
+            <view bind:tap="onMore" class="row more">
+                <text>特权：</text>
+                <text class="more-text">更多专享特权 >></text>
+            </view>
+            <view class="row fee-mode">
+                <text>价格：</text>
+                <view bindtap="onFeeMonth" class="row one-checbox">
+                    <view class="center">
+                        <view class="center circle-right right-2" wx:if="{{feeMode==='month'}}">
+                            <view class="right-ss"></view>
+                        </view>
+                        <view class="center un-selected un-2" wx:else></view>
+                    </view>
+                    <text class="checkbox-text">10元/月</text>
+                </view>
+                <view bindtap="onFeeYear" class="row one-checbox">
+                    <view class="center">
+                        <view class="center circle-right right-2" wx:if="{{feeMode==='year'}}">
+                            <view class="right-ss"></view>
+                        </view>
+                        <view class="center un-selected un-2" wx:else></view>
+                    </view>
+                    <text class="checkbox-text">98元/年</text>
+                    <view class="price-flag">8折</view>
+                </view>
+            </view>
+        </view>
+        <view class="row">
+            <view bindtap="onPayConfirm" class="center btn-green btn-comfirm" hoverClass="btn-green-hover">立即支付</view>
+        </view>
+        <view class="row">
+            <view bindtap="onAgree" class="row agree-ss">
+                <view class="center selected" wx:if="{{isAgree}}">
+                    <view class="right-ss"></view>
+                </view>
+                <view class="center un-selected" wx:else></view>
+                <text>我同意</text>
+            </view>
+            <view bindtap="onAgreement" class="row agree-ss">
+                <text style="color: var(--main-color-blue-strong);">付费特权协议</text>
+            </view>
+        </view>
+        <view catchtap="onClosePop" class="popup-close">×</view>
+    </view>
+</view>

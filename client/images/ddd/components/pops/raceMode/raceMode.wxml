@@ -1,0 +1,44 @@
+<template name="modeList">
+    <scroll-view class="column global" scrollY="true" style="height: 860rpx;">
+        <view style="padding: 5rpx 0;"></view>
+        <view class="column item-ss">
+            <view bind:tap="onModeSelect" class="row one-mode" data-mode="{{item.mode}}" wx:for="{{list}}" wx:key="key">
+                <view class="mode-name">{{item.name}}</view>
+                <view class="mode-intro">（{{item.intro}}）</view>
+                <view class="center mode-selecter">
+                    <view class="center choosed" wx:if="{{item.mode===crtMode&&type===crtType}}">
+                        <view class="right-ss"></view>
+                    </view>
+                    <view class="center un-choosed" wx:else></view>
+                </view>
+            </view>
+        </view>
+    </scroll-view>
+</template>
+<view catchtap="{{changed?'':'onClosePop'}}" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view style="padding: 25rpx;"></view>
+        <nav bindnavchange="onSwitchType" crtType="{{crtType}}" mode="middle" switchList="{{switchList}}"></nav>
+        <view class="content">
+            <swiper bindchange="onSwiperChanged" current="{{crtTypeIdx}}" style="height: 860rpx; border-top: 2rpx solid #f2f2f2;">
+                <swiper-item>
+                    <template is="modeList" data="{{...{list:doubles,crtMode:crtMode,type:'doubles',crtType:crtType}}}"></template>
+                </swiper-item>
+                <swiper-item>
+                    <template is="modeList" data="{{...{list:singles,crtMode:crtMode,type:'singles',crtType:crtType}}}"></template>
+                </swiper-item>
+                <swiper-item>
+                    <template is="modeList" data="{{...{list:matches,crtMode:crtMode,type:'match',crtType:crtType}}}"></template>
+                </swiper-item>
+            </swiper>
+        </view>
+        <view class="center btns">
+            <view class="center opt-link"></view>
+            <view bindtap="onConfirm" class="center btn-blue btn-confirm" hoverClass="btn-hover-blue">确定</view>
+            <view bind:tap="onLevels" class="center opt-link">赛制介绍</view>
+        </view>
+        <view style="padding-bottom: env(safe-area-inset-bottom);"></view>
+        <view catchtap="onClosePop" class="popup-close">×</view>
+    </view>
+</view>
+<wxs module="comm" src="../../../utils/comm.wxs"/>

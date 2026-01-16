@@ -1,0 +1,18 @@
+<view catchtap="onClosePop" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view class="title">修改{{comm.numToAZ(groupIndex+1)}}组别名</view>
+        <view class="left-col content">
+            <view class="top one-line">
+                <input bindinput="onGroupNameInput" class="nick-input" cursorSpacing="90" focus="true" holdKeyboard="true" maxlength="{{50}}" placeholder="{{comm.numToAZ(groupIndex+1)}}组的别名/场地号/组长/简介等，16字以内" placeholderClass="not-fill" value="{{crtGroupName}}"></input>
+            </view>
+        </view>
+        <view class="row">
+            <view bindtap="onGroupNameRecover" class="center link-cancel">复原</view>
+            <view bindtap="onGroupNameModify" class="center btn-blue btn-comfirm" hoverClass="btn-blue-hover">确定修改</view>
+            <view bindtap="onGroupNameClear" class="center link-cancel">清空</view>
+        </view>
+        <view style="padding-bottom: env(safe-area-inset-bottom);"></view>
+        <view catchtap="onClosePop" class="popup-close">×</view>
+    </view>
+</view>
+<wxs module="comm" src="../../../../../utils/comm.wxs"/>

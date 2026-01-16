@@ -1,0 +1,61 @@
+<view catchtap="{{isSetRange?'onClosePop':'onDoNothing'}}" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <text class="title" wx:if="{{assessOther}}">代评朋友等级</text>
+        <text class="title" wx:elif="{{byManager}}">认证等级</text>
+        <text class="title" wx:elif="{{isSetRange}}">{{rangeKind==='min'?'最低要求':'最高要求'}}</text>
+        <text class="title" wx:else>自评等级</text>
+        <view class="row levels">
+            <view class="center one-level-range" wx:for="{{comm.listNum(11)}}" wx:key="key">
+                <view bindtap="onSelectLevel" class="center one-level" data-level="{{index}}" style="{{crtLevel===index?'border: 2rpx solid var(--main-color-golden-strong);':''}}">
+                    <text wx:if="{{index<=0}}">萌新</text>
+                    <text wx:elif="{{index<=9}}">{{index}}级</text>
+                    <text wx:else>专业级</text>
+                    <view class="center circle-right" wx:if="{{crtLevel===index}}">
+                        <view class="right-ss"></view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="row vice-block" wx:if="{{crtLevel>=2&&crtLevel<=7}}">
+            <view bindtap="onSelectVice" class="center one-vice-range" data-vice="{{index+1}}" wx:for="{{comm.listNum(3)}}" wx:key="key">
+                <view class="center one-vice">
+                    <text wx:if="{{index+1===1}}">{{crtLevel}}级-</text>
+                    <text wx:if="{{index+1===2}}">标准{{crtLevel}}级</text>
+                    <text wx:if="{{index+1===3}}">{{crtLevel}}级+</text>
+                    <view class="center circle-right vice-flag" wx:if="{{crtVice===index+1}}">
+                        <view class="right-ss"></view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view style="padding: 40rpx 0 0 0;" wx:if="{{crtLevel<0}}"></view>
+        <view bindtap="onDetail" class="row tips-block" style="{{crtLevel>=2&&crtLevel<=7?'padding: 25rpx 0 40rpx 0;':''}}" wx:else>
+            <block wx:if="{{crtVice===1}}">
+                <text wx:if="{{crtLevel===2}}">※ 已掌握正确握拍、正反手发球 ></text>
+                <text wx:elif="{{crtLevel<7}}">※ {{crtLevel}}级技术大部分掌握，一两项尚未达标 ></text>
+                <text wx:else>※ 自觉能跟业余赛事冠军对抗一下 ></text>
+            </block>
+            <block wx:if="{{crtVice===2}}">
+                <text wx:if="{{crtLevel===0}}">※ 还不会打羽毛球，萌哒哒白纸一张 ></text>
+                <text wx:elif="{{crtLevel===1}}">※ 初学者，能把球打过网 ></text>
+                <text wx:elif="{{crtLevel===2}}">※ 了解基本规则和基本技术，但很不稳定 ></text>
+                <text wx:elif="{{crtLevel===3}}">※ 熟悉基本技术，不会反手，步法较乱 ></text>
+                <text wx:elif="{{crtLevel===4}}">※ 基本技术比较熟练，能简单应用反手 ></text>
+                <text wx:elif="{{crtLevel===5}}">※ 技术较全面，击球到位，简单战术应用 ></text>
+                <text wx:elif="{{crtLevel===6}}">※ 技术全面，步法娴熟，战术比较丰富 ></text>
+                <text wx:elif="{{crtLevel===7}}">※ 很强的攻防能力，熟练各种高级技战术 ></text>
+                <text wx:elif="{{crtLevel===8}}">※ 经常取得大型业余比赛前三名 ></text>
+                <text wx:elif="{{crtLevel===9}}">※ 专业退役运动员 ></text>
+                <text wx:elif="{{crtLevel===10}}">※ 现役专业运动员 ></text>
+            </block>
+            <block wx:if="{{crtVice===3}}">
+                <text wx:if="{{crtLevel<7}}">※ {{crtLevel}}级技术都掌握，一两项{{crtLevel+1}}级以上水准 ></text>
+                <text wx:else>※ 自觉跟业余赛事冠军旗鼓相当 ></text>
+            </block>
+        </view>
+        <view bindtap="onConfirm" class="center btn-comm btn-confirm" hoverClass="btn-hover">确定</view>
+        <view bindtap="onLevels" class="link" hoverClass="link-hover">羽毛球等级参考标准</view>
+        <view catchtap="onClosePop" class="popup-close">×</view>
+    </view>
+</view>
+<wxs module="comm" src="../../../utils/comm.wxs"/>

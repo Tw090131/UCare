@@ -1,0 +1,17 @@
+<view catchtap="onClosePop" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view class="title">修改温馨提示</view>
+        <view class="left-col content">
+            <view class="top one-line">
+                <textarea bindinput="onRemarkInput" class="nick-input" cursorSpacing="280" focus="true" holdKeyboard="true" maxlength="{{6000}}" placeholder="请输入温馨提示" placeholderClass="not-fill" showConfirmBar="{{false}}" value="{{crtRemark}}"></textarea>
+            </view>
+        </view>
+        <view class="row">
+            <view bindtap="onRemarkRecover" class="center link-cancel">复原</view>
+            <view bindtap="onRemarkModify" class="center btn-blue btn-comfirm" hoverClass="btn-blue-hover">确定修改</view>
+            <view bindtap="onRemarkClear" class="center link-cancel">清空</view>
+        </view>
+        <view style="padding-bottom: env(safe-area-inset-bottom);"></view>
+        <view catchtap="onClosePop" class="popup-close">×</view>
+    </view>
+</view>

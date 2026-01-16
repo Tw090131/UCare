@@ -1,0 +1,64 @@
+/* pages/questionnaire/questionnaire.wxss */
+.container {
+  padding: 20rpx;
+  background-color: #F5F5F5;
+  min-height: 100vh;
+}
+
+.questionnaire-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.questionnaire-item {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.questionnaire-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.questionnaire-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.questionnaire-status {
+  font-size: 24rpx;
+  color: #FF6B9D;
+  padding: 4rpx 12rpx;
+  background: #FFF0F5;
+  border-radius: 4rpx;
+}
+
+.questionnaire-desc {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.questionnaire-info {
+  display: flex;
+  align-items: center;
+}
+
+.question-count {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}

@@ -1,0 +1,25 @@
+<block wx:if="{{status==='create'}}">
+    <navigation id="navigation" title="{{from==='clubCreate'?'发起活动':'羽毛球助手'}}" url="/pages/activity/activity"></navigation>
+    <creater bindcreate="onCreateActivity" id="creater"></creater>
+</block>
+<block wx:elif="{{status==='modify'}}">
+    <navigation id="navigation" title="修改活动" url="/pages/activity/activity"></navigation>
+    <creater activityid="{{activityid}}" bindback="onBackFromModify" bindmodify="onModifyComplete" clubName="{{activity.club._name}}" id="creater" infos="{{activity._infos}}" status="modify"></creater>
+</block>
+<block wx:elif="{{status==='copy'}}">
+    <navigation id="navigation" title="复制活动" url="/pages/activity/activity"></navigation>
+    <creater bindcreate="onCreateActivity" id="creater" infos="{{activity._infos}}" status="copy"></creater>
+</block>
+<block wx:else>
+    <navigation id="navigation" loading="{{status==='loading'||isLoading}}" title="羽毛球助手" url="/pages/activity/activity"></navigation>
+    <block wx:if="{{status==='loading'}}"></block>
+    <view class="center-col" style="height: calc(100vh - {{navInfo.height}}px); border-top: 2rpx solid #f2f2f2;" wx:elif="{{activity===null}}">
+        <view class="center-col" style="margin: 0 0 150rpx 0;">
+            <image class="no-content-pic" src="/images/icon-club.png"></image>
+            <view style="margin: 30rpx 0 0 0;">抱歉，没有找到这次活动</view>
+            <view bindtap="onHome" class="center btn-comm go-home" hoverClass="btn-hover">去首页</view>
+        </view>
+    </view>
+    <main activity="{{activity}}" bindloading="onLoading" bindmodify="onModify" bindrefresh="onRefresh" configs="{{configs}}" id="main" isPlayer="{{isActPlayer}}" isSharing="{{isSharing}}" isSignOther="{{isSignOther}}" referer="{{referer}}" selfInfo="{{selfInfo}}" selfid="{{selfid}}" triggered="{{triggered}}" wx:else></main>
+</block>
+<wxs module="comm" src="../../utils/comm.wxs"/>

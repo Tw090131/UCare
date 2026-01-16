@@ -1,0 +1,23 @@
+<view class="column sift" hoverClass="{{showCnt===1||sifts.length===1?'sift-hover':''}}" wx:if="{{sifts.length>0}}">
+    <view class="left title-range" hoverStopPropagation="{{true}}">
+        <view catchtap="onSiftIntro" class="row title">
+            <image class="head" src="/images/jd2.jpg"></image>
+            <view>京东 · 渠道特价</view>
+            <view class="center ques">?</view>
+        </view>
+        <view catchtap="onSiftList" class="center dir-icon" hoverStopPropagation="{{true}}">
+            <text class="more">全部</text>
+            <view class="right-dir"></view>
+        </view>
+    </view>
+    <block wx:if="{{index<showCnt}}" wx:for="{{sifts}}" wx:key="key">
+        <view class="left ad-range">
+            <sift-item page="{{page}}" sift="{{item}}"></sift-item>
+            <view class="center dir-icon" wx:if="{{showCnt===1||sifts.length===1}}">
+                <view class="right-dir"></view>
+            </view>
+        </view>
+        <view class="divider" wx:if="{{index<sifts.length-1&&index<showCnt-1}}"></view>
+    </block>
+</view>
+<wxs module="comm" src="../../../utils/comm.wxs"/>

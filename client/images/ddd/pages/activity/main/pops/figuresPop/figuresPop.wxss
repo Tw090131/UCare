@@ -1,0 +1,11 @@
+@import "/style/halfPop.wxss";
+.one-line {
+  margin: 30rpx 0 0;
+}
+.picker-row {
+  border: 2rpx solid #aaa;
+  border-radius: 10rpx;
+  height: 62rpx;
+  padding: 0 0 0 20rpx;
+  width: 340rpx;
+}

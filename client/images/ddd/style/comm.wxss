@@ -1,0 +1,122 @@
+.no-content-pic {
+  border-radius: 50%;
+  height: 130rpx;
+  width: 130rpx;
+}
+.no-content-text {
+  color: #333;
+  font-size: 30rpx;
+  margin: 30rpx 0 0;
+}
+.go-home {
+  height: 80rpx;
+  margin: 40rpx 0 0;
+  width: 360rpx;
+}
+.down-dir,
+.right-dir {
+  border-bottom: 2rpx solid #aeaeae;
+  border-right: 2rpx solid #aeaeae;
+  height: 12rpx;
+  margin: 0 8rpx 0 0;
+  transform: rotate(-45deg);
+  width: 12rpx;
+}
+.down-dir {
+  transform: rotate(45deg);
+}
+.me {
+  background-color: var(--main-color-blue);
+  border-radius: 50rpx;
+  color: #fff;
+  font-size: 20rpx;
+  height: 32rpx;
+  position: absolute;
+  right: -10rpx;
+  top: -5rpx;
+  width: 32rpx;
+}
+.circle-right {
+  background-color: var(--main-color-green-strong);
+  border-radius: 50%;
+  height: 24rpx;
+  width: 24rpx;
+}
+.right-ss {
+  border-bottom: 4rpx solid #fff;
+  border-right: 4rpx solid #fff;
+  height: 10rpx;
+  margin: 0 0 4rpx;
+  transform: rotate(45deg);
+  width: 6rpx;
+}
+.left-triangle,
+.right-triangle,
+.triangle {
+  border: 10rpx solid transparent;
+  border-top: 16rpx solid #ffa000;
+  height: 0;
+  width: 0;
+}
+.right-triangle {
+  border-left: 16rpx solid #ccc;
+}
+.left-triangle,
+.right-triangle {
+  border-top: 10rpx solid transparent;
+}
+.left-triangle {
+  border-right: 16rpx solid #ccc;
+}
+.status-being,
+.status-end,
+.status-enrolling {
+  background-color: var(--main-color-green);
+  color: #fff;
+  font-size: 22rpx;
+  height: 22rpx;
+  line-height: 1.5;
+  padding: 16rpx 10rpx 0rpx;
+  position: absolute;
+  right: -36rpx;
+  top: 12rpx;
+  transform: rotate(45deg);
+  width: 110rpx;
+}
+.status-being {
+  background-color: var(--main-color-blue);
+}
+.status-end {
+  background-color: var(--main-color-grey);
+}
+.list-end {
+  color: #999;
+  font-size: 28rpx;
+  height: 100rpx;
+}
+.divide {
+  border-top: 2rpx solid #f2f2f2;
+  position: relative;
+  width: 100%;
+}
+.divide-dot {
+  background-color: #fff;
+  color: #ccc;
+  height: 60rpx;
+  line-height: 0.5;
+  position: absolute;
+  width: 60rpx;
+}
+.ques {
+  background-color: var(--main-color-golden);
+  border-radius: 100rpx;
+  color: #fff;
+  font-size: 22rpx;
+  height: 26rpx;
+  line-height: 1;
+  margin: 0 0 0 6rpx;
+  width: 26rpx;
+}
+.high-light {
+  color: var(--main-color-orange);
+}

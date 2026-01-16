@@ -1,0 +1,57 @@
+<!--pages/report/detail.wxml-->
+<view class="container" wx:if="{{report}}">
+  <view class="report-header">
+    <text class="report-type">{{report.reportType === 'cycle' ? '周期报告' : report.reportType === 'monthly' ? '月度报告' : '自定义报告'}}</text>
+    <text class="report-date">{{report.generatedAt}}</text>
+  </view>
+
+  <!-- 依从性统计 -->
+  <view class="section">
+    <text class="section-title">治疗依从性</text>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-value">{{report.compliance.treatmentRate.toFixed(1)}}%</text>
+        <text class="stat-label">治疗完成率</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{report.compliance.medicationRate.toFixed(1)}}%</text>
+        <text class="stat-label">服药完成率</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{report.compliance.consecutiveDays}}</text>
+        <text class="stat-label">连续服药天数</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 不良反应统计 -->
+  <view class="section">
+    <text class="section-title">不良反应统计</text>
+    <view class="adverse-summary">
+      <text class="total">总计：{{report.adverseEvents.total}}次</text>
+      <view class="adverse-types">
+        <view class="adverse-type-item" wx:for="{{report.adverseEvents.byType}}" wx:key="type">
+          <text class="type-name">{{item.type}}</text>
+          <text class="type-count">{{item.count}}次</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 问卷完成情况 -->
+  <view class="section">
+    <text class="section-title">问卷完成情况</text>
+    <text class="questionnaire-info">
+      完成 {{report.questionnaires.completed}} / {{report.questionnaires.total}} 份问卷
+    </text>
+  </view>
+
+  <!-- 宣教阅读情况 -->
+  <view class="section">
+    <text class="section-title">宣教阅读情况</text>
+    <view class="education-stats">
+      <text class="read-count">已阅读 {{report.educations.totalRead}} 篇</text>
+      <text class="read-rate">阅读率：{{report.educations.readRate.toFixed(1)}}%</text>
+    </view>
+  </view>
+</view>

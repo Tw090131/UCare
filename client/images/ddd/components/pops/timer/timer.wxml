@@ -1,0 +1,44 @@
+<view catchtap="{{isCreating?'':'onClosePop'}}" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view class="row content">
+            <view class="column start-time">
+                <view class="title">开始时间</view>
+                <view class="row">
+                    <picker-view bindchange="onHourChange" bindpickend="onStarthourPickEnd" bindpickstart="onStarthourPickStart" indicatorStyle="height: 40px;" style="width: 100rpx; height: 200px;" value="{{valueHour}}">
+                        <picker-view-column>
+                            <view class="center item" wx:for="{{hours}}" wx:key="key">{{item}}</view>
+                        </picker-view-column>
+                    </picker-view>
+                    <view style="margin: 0 10rpx 6rpx 10rpx;">:</view>
+                    <picker-view bindchange="onMinuteChange" bindpickend="onStartminutePickEnd" bindpickstart="onStartminutePickStart" indicatorStyle="height: 40px;" style="width: 100rpx; height: 200px;" value="{{valueMinute}}">
+                        <picker-view-column>
+                            <view class="center item" wx:for="{{minutes}}" wx:key="key">{{item}}</view>
+                        </picker-view-column>
+                    </picker-view>
+                </view>
+            </view>
+            <view style="padding: 0 40rpx;"></view>
+            <view class="column start-time">
+                <view class="title">结束时间</view>
+                <view class="row">
+                    <picker-view bindchange="onEndHourChange" bindpickend="onEndhourPickEnd" bindpickstart="onEndhourPickStart" indicatorStyle="height: 40px;" style="width: 100rpx; height: 200px;" value="{{valueEndHour}}">
+                        <picker-view-column>
+                            <view class="center item" wx:for="{{hours}}" wx:key="key">{{item}}</view>
+                        </picker-view-column>
+                    </picker-view>
+                    <view style="margin: 0 10rpx 6rpx 10rpx;">:</view>
+                    <picker-view bindchange="onEndMinuteChange" bindpickend="onEndminutePickEnd" bindpickstart="onEndminutePickStart" indicatorStyle="height: 40px;" style="width: 100rpx; height: 200px;" value="{{valueEndMinute}}">
+                        <picker-view-column>
+                            <view class="center item" wx:for="{{minutes}}" wx:key="key">{{item}}</view>
+                        </picker-view-column>
+                    </picker-view>
+                </view>
+            </view>
+        </view>
+        <view class="row btns">
+            <view bindtap="onConfirm" class="center btn-comm btn-confirm" hoverClass="btn-hover">确定</view>
+        </view>
+        <view style="padding-bottom: env(safe-area-inset-bottom);"></view>
+        <view catchtap="onClosePop" class="popup-close" wx:if="{{!isCreating}}">×</view>
+    </view>
+</view>

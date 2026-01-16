@@ -1,0 +1,19 @@
+<view catchtap="onDoNothing" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view class="title">会费支付</view>
+        <view class="left-col content"> {{comm.toFixed(fee,2)}}元 </view>
+        <view class="row">
+            <view bindtap="onPayConfirm" class="center btn-green btn-comfirm" hoverClass="btn-green-hover">
+                <text wx:if="{{type==='receipt'}}">确认扣费</text>
+                <text wx:else>确认扣费报名</text>
+            </view>
+        </view>
+        <view class="row">
+            <view bindtap="onClubFeeRecharge" class="row agree-ss">
+                <text style="color: var(--main-color-blue-strong);">会费充值和明细</text>
+            </view>
+        </view>
+        <view catchtap="onClosePop" class="popup-close">×</view>
+    </view>
+</view>
+<wxs module="comm" src="../../../utils/comm.wxs"/>

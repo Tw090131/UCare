@@ -1,0 +1,35 @@
+@import "/style/base.wxss";
+@import "/style/btns.wxss";
+@import "/style/comm.wxss";
+@import "/pages/activity/subrace/races/tempt/activities.wxss";
+.no-content {
+  background-color: #fff;
+  margin: 15rpx 0 0;
+}
+.add-race {
+  font-size: 30rpx;
+  height: 72rpx;
+  margin: 40rpx 0 0;
+  width: 350rpx;
+}
+.tip-text {
+  color: #999;
+  font-size: 26rpx;
+  margin: 20rpx 0 0;
+}
+.bars {
+  background-color: #fff;
+  border-top: 2rpx solid #f2f2f2;
+  bottom: 0;
+  justify-content: space-evenly;
+  left: 0;
+  padding: 0 0 env(safe-area-inset-bottom);
+  position: fixed;
+  right: 0;
+}
+.btn-addrace {
+  font-size: 30rpx;
+  height: 68rpx;
+  margin: 20rpx;
+  width: 300rpx;
+}

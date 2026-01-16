@@ -1,0 +1,20 @@
+<view class="nav" style="height: {{navInfo.capsule.height}}px; width: {{navInfo.sys.screenWidth}}px; top: {{navInfo.capsule.top}}px;">
+    <view bind:tap="onTitle" class="center comm">
+        <view class="center title" style="font-size: {{titleSize}}rpx;">
+            <image class="loading-pic" src="../../images/loading.gif" wx:if="{{loading}}"></image>
+            <image class="title-pic" src="{{picUrl}}" wx:elif="{{picUrl}}"></image>
+            <text>{{title}}</text>
+        </view>
+    </view>
+    <view bindtap="{{showMenu?leftMenu.event:''}}" class="index-nav" style="height: {{navInfo.capsule.height}}px; top: {{navInfo.capsule.top}}px;" wx:if="{{isTabPage}}"></view>
+    <viiew bindtap="{{showMenu?leftMenu.event:''}}" class="row index-nav" style="height: {{navInfo.capsule.height}}px; top: {{navInfo.capsule.top}}px;" wx:elif="{{leftMenu}}">
+        <view class="row comm" style="margin-top: 2rpx; {{leftMenu.color}}" wx:if="{{showMenu}}">{{leftMenu.text}}</view>
+    </viiew>
+    <viiew bindtap="{{showMenu?'onBack':''}}" class="row index-nav" style="height: {{navInfo.capsule.height}}px; top: {{navInfo.capsule.top}}px;" wx:else>
+        <block wx:if="{{showMenu}}">
+            <view class="left-dir" wx:if="{{pagesLength>1}}"></view>
+            <image class="home" src="/images/home.jpg" wx:else></image>
+        </block>
+    </viiew>
+</view>
+<view style="width: {{navInfo.sys.screenWidth}}px; height: {{navInfo.height}}px; background: #FFFFFF;"></view>

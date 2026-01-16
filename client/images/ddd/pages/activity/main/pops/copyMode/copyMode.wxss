@@ -1,0 +1,16 @@
+@import "/components/pops/payfor/payVisit.wxss";
+.title {
+  margin: 50rpx 0 0;
+}
+.one-checbox {
+  padding: 20rpx 35rpx 20rpx 0;
+}
+.group-tips {
+  color: #999;
+  font-size: 28rpx;
+  margin: 0 0 20rpx;
+}
+.btn-comfirm {
+  margin: 10rpx 0 65rpx;
+  width: 350rpx;
+}

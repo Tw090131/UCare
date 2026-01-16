@@ -1,0 +1,73 @@
+@import "/pages/activity/groups/byHand/byHand.wxss";
+page {
+  background: #f6f6f6;
+}
+.auto-select {
+  background-color: #fff;
+  color: #333;
+  font-size: 30rpx;
+  width: 100vw;
+}
+.title {
+  margin: 50rpx 0;
+}
+.auto-modes {
+  border: 2rpx solid #ccc;
+  border-radius: 15rpx;
+  flex-wrap: wrap;
+  width: 82vw;
+}
+.one-auto {
+  border-bottom: 2rpx solid #ccc;
+  border-right: 2rpx solid #ccc;
+  height: 15vw;
+  position: relative;
+  width: calc(41vw - 2rpx);
+}
+.mode-seleted {
+  position: absolute;
+  right: 20rpx;
+  top: 20rpx;
+}
+.circle-right {
+  background-color: var(--main-color-green);
+  height: 28rpx;
+  width: 28rpx;
+}
+.auto-opt {
+  margin: 60rpx 0 100rpx;
+}
+.btn-preview {
+  font-size: 30rpx;
+  height: 75rpx;
+  width: 300rpx;
+}
+.opt-link {
+  color: var(--main-color-blue);
+  font-size: 28rpx;
+  height: 75rpx;
+  width: 160rpx;
+}
+.change-count {
+  color: #666;
+  font-size: 30rpx;
+}
+.revise-pic {
+  height: 20rpx;
+  width: 20rpx;
+}
+.bar-auto {
+  padding: 20rpx 0;
+}
+.btn-byauto {
+  font-size: 30rpx;
+  height: 78rpx;
+  width: 300rpx;
+}
+.auto-link {
+  color: var(--main-color-blue-strong);
+  font-size: 30rpx;
+  height: 72rpx;
+  padding: 0 25rpx;
+  width: 150rpx;
+}

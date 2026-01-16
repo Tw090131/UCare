@@ -1,0 +1,57 @@
+@import "/style/base.wxss";
+@import "/style/btns.wxss";
+@import "/style/comm.wxss";
+@import "/style/comm_2.wxss";
+@import "/style/pop.wxss";
+.content {
+  color: #333;
+}
+.title {
+  font-size: 30rpx;
+  padding: 40rpx 0 20rpx;
+}
+.one-line {
+  font-size: 30rpx;
+  padding: 20rpx 0;
+}
+.line-name {
+  color: #666;
+}
+.line-content {
+  margin: 0 18rpx;
+}
+.race-type {
+  padding: 20rpx 30rpx 20rpx 0;
+}
+.team-input,
+.title-input {
+  border: 2rpx solid #ccc;
+  border-radius: 15rpx;
+  color: #000;
+  font-size: 30rpx;
+  height: 60rpx;
+  margin: 0 15rpx;
+  padding: 0rpx 20rpx;
+  text-align: start;
+  width: 350rpx;
+}
+.team-input {
+  width: 160rpx;
+}
+.not-fill {
+  color: #888;
+  font-size: 28rpx;
+}
+.race-time {
+  padding: 0 15rpx 15rpx;
+}
+.choosed,
+.un-choosed {
+  margin: 0 10rpx 0 0;
+}
+.btn-confirm {
+  font-size: 30rpx;
+  height: 72rpx;
+  margin: 10rpx 0 60rpx;
+  width: 420rpx;
+}

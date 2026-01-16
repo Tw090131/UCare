@@ -1,0 +1,135 @@
+<view catchtap="onClosePop" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view class="title">复制名单</view>
+        <view class="left-col content">
+            <view class="top fee-mode">
+                <text style="margin: 20rpx 0;">报名：</text>
+                <view class="left-col">
+                    <view class="row">
+                        <view bindtap="onListTypeSmart" class="row one-checbox">
+                            <view class="center">
+                                <view class="center circle-right right-2" wx:if="{{copyMode.listType==='smart'}}">
+                                    <view class="right-ss"></view>
+                                </view>
+                                <view class="center un-selected un-2" wx:else></view>
+                            </view>
+                            <text class="checkbox-text">智能排序</text>
+                        </view>
+                        <view bindtap="onListTypeGroup" class="row one-checbox">
+                            <view class="center">
+                                <view class="center circle-right right-2" wx:if="{{copyMode.listType==='group'}}">
+                                    <view class="right-ss"></view>
+                                </view>
+                                <view class="center un-selected un-2" wx:else></view>
+                            </view>
+                            <text class="checkbox-text">分组安排</text>
+                        </view>
+                    </view>
+                    <view class="group-tips" wx:if="{{copyMode.listType==='group'}}">
+                        <text style="margin: 0 0 0 5rpx;">※ 若无分组，将按智能排序</text>
+                    </view>
+                </view>
+            </view>
+            <view class="top level-mode">
+                <text style="margin: 20rpx 0;">等级：</text>
+                <view bindtap="onNoLevel" class="row one-checbox">
+                    <view class="center">
+                        <view class="center circle-right right-2" wx:if="{{!copyMode.needLevel}}">
+                            <view class="right-ss"></view>
+                        </view>
+                        <view class="center un-selected un-2" wx:else></view>
+                    </view>
+                    <text class="checkbox-text">不含等级</text>
+                </view>
+                <view bindtap="onNeedLevel" class="row one-checbox">
+                    <view class="center">
+                        <view class="center circle-right right-2" wx:if="{{copyMode.needLevel}}">
+                            <view class="right-ss"></view>
+                        </view>
+                        <view class="center un-selected un-2" wx:else></view>
+                    </view>
+                    <text class="checkbox-text">包含等级</text>
+                </view>
+            </view>
+            <view class="top fee-mode">
+                <text style="margin: 20rpx 0;">匿名：</text>
+                <view class="left-col">
+                    <view class="row">
+                        <view bindtap="onShowAnonymous" class="row one-checbox">
+                            <view class="center">
+                                <view class="center circle-right right-2" wx:if="{{copyMode.showAnonymous}}">
+                                    <view class="right-ss"></view>
+                                </view>
+                                <view class="center un-selected un-2" wx:else></view>
+                            </view>
+                            <text class="checkbox-text">公开名单</text>
+                        </view>
+                        <view bindtap="onNotShowAnonymous" class="row one-checbox">
+                            <view class="center">
+                                <view class="center circle-right right-2" wx:if="{{!copyMode.showAnonymous}}">
+                                    <view class="right-ss"></view>
+                                </view>
+                                <view class="center un-selected un-2" wx:else></view>
+                            </view>
+                            <text class="checkbox-text">原始名单</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="top fee-mode">
+                <text style="margin: 20rpx 0;">候补：</text>
+                <view class="left-col">
+                    <view class="row">
+                        <view bindtap="onNeedAlternates" class="row one-checbox">
+                            <view class="center">
+                                <view class="center circle-right right-2" wx:if="{{copyMode.needAlternates}}">
+                                    <view class="right-ss"></view>
+                                </view>
+                                <view class="center un-selected un-2" wx:else></view>
+                            </view>
+                            <text class="checkbox-text">需要候补</text>
+                        </view>
+                        <view bindtap="onNoAlternates" class="row one-checbox">
+                            <view class="center">
+                                <view class="center circle-right right-2" wx:if="{{!copyMode.needAlternates}}">
+                                    <view class="right-ss"></view>
+                                </view>
+                                <view class="center un-selected un-2" wx:else></view>
+                            </view>
+                            <text class="checkbox-text">无需候补</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="top fee-mode">
+                <text style="margin: 20rpx 0;">补充：</text>
+                <view class="left-col">
+                    <view class="row">
+                        <view bindtap="onNeedRemarks" class="row one-checbox">
+                            <view class="center">
+                                <view class="center circle-right right-2" wx:if="{{copyMode.needRemarks}}">
+                                    <view class="right-ss"></view>
+                                </view>
+                                <view class="center un-selected un-2" wx:else></view>
+                            </view>
+                            <text class="checkbox-text">温馨提示</text>
+                        </view>
+                        <view bindtap="onNoRemarks" class="row one-checbox">
+                            <view class="center">
+                                <view class="center circle-right right-2" wx:if="{{!copyMode.needRemarks}}">
+                                    <view class="right-ss"></view>
+                                </view>
+                                <view class="center un-selected un-2" wx:else></view>
+                            </view>
+                            <text class="checkbox-text">不含提示</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="row">
+            <view bindtap="onConfirm" class="center btn-blue btn-comfirm" hoverClass="btn-blue-hover">复制</view>
+        </view>
+        <view catchtap="onClosePop" class="popup-close">×</view>
+    </view>
+</view>

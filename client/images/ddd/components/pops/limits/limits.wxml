@@ -1,0 +1,138 @@
+<view catchtap="{{isCreating?'':'onClosePop'}}" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view class="row title">限报名选项</view>
+        <view class="left-col content">
+            <view class="row one-line" wx:if="{{kind==='race'&&infos.former==='enlist'&&infos.clubid!='alone'||kind==='activity'&&infos.clubid!='alone'}}">
+                <text class="option-title">限会员：</text>
+                <view class="left-col">
+                    <view class="row">
+                        <view bindtap="onClubNolimit" class="row check-box">
+                            <checkbox checked="{{crtRangeType==='open'}}" style="transform: scale(0.7);"></checkbox>
+                            <text>不限</text>
+                        </view>
+                        <view bindtap="onClubMember" class="row check-box">
+                            <checkbox checked="{{crtRangeType==='clubMember'}}" style="transform: scale(0.7);"></checkbox>
+                            <text>仅会员报名</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="row one-line">
+                <text class="option-title">限实名：</text>
+                <view class="left-col">
+                    <view class="row">
+                        <view bindtap="onRealnameNolimit" class="row check-box">
+                            <checkbox checked="{{!crtRealname}}" style="transform: scale(0.7);"></checkbox>
+                            <text>不限</text>
+                        </view>
+                        <view bindtap="onRealname" class="row check-box">
+                            <checkbox checked="{{crtRealname}}" style="transform: scale(0.7);"></checkbox>
+                            <text>真实姓名</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="row one-line">
+                <text class="option-title">手机号：</text>
+                <view class="left-col">
+                    <view class="row">
+                        <view bindtap="onNeedPhoneNolimit" class="row check-box">
+                            <checkbox checked="{{!crtNeedPhone}}" style="transform: scale(0.7);"></checkbox>
+                            <text>不限</text>
+                        </view>
+                        <view bindtap="onNeedPhone" class="row check-box">
+                            <checkbox checked="{{crtNeedPhone}}" style="transform: scale(0.7);"></checkbox>
+                            <text>需手机号</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="row one-line" wx:if="{{infos.type!='womanSingles'&&infos.type!='womanDoubles'}}">
+                <text class="option-title">男等级：</text>
+                <view class="left-col">
+                    <view class="row">
+                        <view bindtap="onManNolimit" class="row check-box">
+                            <checkbox checked="{{!crtManLevel.islimit}}" style="transform: scale(0.7);"></checkbox>
+                            <text>不限</text>
+                        </view>
+                        <view bind:tap="onManLimit" class="row check-box">
+                            <checkbox checked="{{crtManLevel.islimit}}" style="transform: scale(0.7);"></checkbox>
+                            <text wx:if="{{!crtManLevel.islimit}}">等级范围</text>
+                            <view class="row" wx:else>
+                                <text>男{{comm.getLevelText(crtManLevel.min,crtManLevel.max)}}</text>
+                                <text class="certified" wx:if="{{infos.clubid&&infos.clubid!='alone'&&crtManLevel.justCertified}}">(认证)</text>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="row one-line" wx:if="{{infos.type!='manSingles'&&infos.type!='manDoubles'}}">
+                <text class="option-title">女等级：</text>
+                <view class="left-col">
+                    <view class="row">
+                        <view bindtap="onWomanNolimit" class="row check-box">
+                            <checkbox checked="{{!crtWomanLevel.islimit}}" style="transform: scale(0.7);"></checkbox>
+                            <text>不限</text>
+                        </view>
+                        <view bind:tap="onWomanLimit" class="row check-box">
+                            <checkbox checked="{{crtWomanLevel.islimit}}" style="transform: scale(0.7);"></checkbox>
+                            <text wx:if="{{!crtWomanLevel.islimit}}">等级范围</text>
+                            <view class="row" wx:else>
+                                <text>女{{comm.getLevelText(crtWomanLevel.min,crtWomanLevel.max)}}</text>
+                                <text class="certified" wx:if="{{infos.clubid&&infos.clubid!='alone'&&crtWomanLevel.justCertified}}">(认证)</text>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="row one-line">
+                <text class="option-title">限分享：</text>
+                <view class="left-col">
+                    <view class="row">
+                        <view bindtap="onBanShareNolimit" class="row check-box">
+                            <checkbox checked="{{!crtBanShare}}" style="transform: scale(0.7);"></checkbox>
+                            <text>不限</text>
+                        </view>
+                        <view bindtap="onBanShare" class="row check-box">
+                            <checkbox checked="{{crtBanShare}}" style="transform: scale(0.7);"></checkbox>
+                            <text>仅组织方</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="row one-line" wx:if="{{kind==='race'}}">
+                <text class="option-title">限退赛：</text>
+                <view class="left-col">
+                    <view class="row">
+                        <view bindtap="onRetreatNolimit" class="row check-box">
+                            <checkbox checked="{{crtRetreatTime<=0}}" style="transform: scale(0.7);"></checkbox>
+                            <text>不限</text>
+                        </view>
+                        <picker bindcancel="onRetreatCancel" bindchange="onRetreatTime" range="{{configs.retreats}}" value="{{crtRetreatTime<=0?0:crtRetreatTime-1}}">
+                            <view class="row check-box">
+                                <checkbox checked="{{crtRetreatTime>0}}" style="transform: scale(0.7);"></checkbox>
+                                <text wx:if="{{crtRetreatTime<=0}}">时间范围</text>
+                                <view class="row" wx:else>
+                                    <text>提前{{crtRetreatTime}}小时</text>
+                                    <view class="center right-range">
+                                        <view class="right-dir"></view>
+                                    </view>
+                                </view>
+                            </view>
+                        </picker>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="row btns">
+            <view class="link"></view>
+            <view bindtap="onConfirm" class="center btn-comm btn-confirm" hoverClass="btn-hover">确定</view>
+            <view bindtap="onLevels" class="center link">等级</view>
+        </view>
+        <view style="padding-bottom: env(safe-area-inset-bottom);"></view>
+        <view catchtap="onClosePop" class="popup-close" wx:if="{{!isCreating}}">×</view>
+    </view>
+</view>
+<level-range bind:setLevel="onSetLevelMan" id="levelRangeMan"></level-range>
+<level-range bind:setLevel="onSetLevelWoman" id="levelRangeWoman"></level-range>
+<wxs module="comm" src="../../../utils/comm.wxs"/>

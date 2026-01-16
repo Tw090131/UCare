@@ -1,0 +1,21 @@
+@import "/style/base.wxss";
+@import "/style/comm.wxss";
+@import "/style/half.wxss";
+.title {
+  color: #333;
+  font-size: 30rpx;
+  height: 50rpx;
+  margin: 22rpx 0 8rpx;
+}
+.remark-range {
+  color: #000;
+  font-size: 30rpx;
+}
+.remark {
+  width: 95vw;
+}
+.popup-close {
+  color: var(--main-color-blue-strong);
+  font-size: 30rpx;
+  padding: 28rpx 30rpx 8rpx 70rpx;
+}

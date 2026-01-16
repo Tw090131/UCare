@@ -1,0 +1,24 @@
+<!--pages/education/detail.wxml-->
+<view class="container" wx:if="{{education}}">
+  <view class="education-header">
+    <image class="cover" src="{{education.coverImage || '/images/default-cover.png'}}" mode="aspectFill"></image>
+    <view class="header-content">
+      <text class="title">{{education.title}}</text>
+      <view class="meta">
+        <text class="category" wx:for="{{education.categories}}" wx:key="*this">{{item}}</text>
+        <text class="time" wx:if="{{education.readingTime}}">{{education.readingTime}}分钟</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="education-body">
+    <rich-text nodes="{{education.content}}"></rich-text>
+  </view>
+
+  <view class="education-footer">
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{readProgress}}%"></view>
+    </view>
+    <text class="progress-text">阅读进度：{{readProgress}}%</text>
+  </view>
+</view>

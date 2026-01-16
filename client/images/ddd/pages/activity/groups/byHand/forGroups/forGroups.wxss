@@ -1,0 +1,65 @@
+@import "/style/base.wxss";
+@import "/style/btns.wxss";
+@import "/style/comm.wxss";
+@import "/style/pop.wxss";
+.title {
+  margin: 40rpx 0 0;
+}
+.infos,
+.title {
+  color: #333;
+  font-size: 30rpx;
+}
+.infos {
+  margin: 20rpx 0 40rpx;
+}
+.one-group {
+  overflow: auto;
+  padding: 15rpx 20rpx 15rpx 0;
+  position: relative;
+}
+.choosed {
+  background-color: var(--main-color-green);
+  height: 28rpx;
+  width: 28rpx;
+}
+.choosed,
+.un-choosed {
+  border-radius: 50%;
+  margin: 0 15rpx 0 0;
+}
+.un-choosed {
+  border: 2rpx solid #ccc;
+  height: 24rpx;
+  width: 24rpx;
+}
+.group-no {
+  width: 60rpx;
+}
+.group-name {
+  color: #999;
+}
+.revise-range {
+  padding: 10rpx 20rpx;
+  position: absolute;
+  right: -20rpx;
+  z-index: 9999;
+}
+.revise {
+  height: 20rpx;
+  width: 20rpx;
+}
+.btns {
+  margin: 0 0 55rpx;
+}
+.ok-btn {
+  font-size: 30rpx;
+  height: 72rpx;
+  width: 300rpx;
+}
+.add-group {
+  color: var(--main-color-blue-strong);
+  font-size: 28rpx;
+  height: 72rpx;
+  width: 150rpx;
+}

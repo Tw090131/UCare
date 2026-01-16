@@ -1,0 +1,45 @@
+<view catchtap="{{isCreating?'':'onClosePop'}}" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view class="title">批量退坑</view>
+        <view class="left-col content">
+            <view class="row one-line">
+                <text>数量：</text>
+                <view class="line-content">此次共退坑{{retreatList.length}}个报名</view>
+            </view>
+            <view class="row one-line" style="margin: 15rpx 0 20rpx 0;" wx:if="{{hasChargePayed||hasClubfeePayed}}">
+                <text>退款：</text>
+                <view class="row line-content">
+                    <view bind:tap="onRefund" class="row check-option">
+                        <view class="center choosed" wx:if="{{isRefund}}">
+                            <view class="right-ss"></view>
+                        </view>
+                        <view class="un-choosed" wx:else></view>
+                        <text wx:if="{{hasChargePayed&&hasClubfeePayed}}">批量退款/费</text>
+                        <text wx:elif="{{hasClubfeePayed}}">批量退会费</text>
+                        <text wx:else>批量退款</text>
+                    </view>
+                    <view bind:tap="onNotRefund" class="row check-option">
+                        <view class="center choosed" wx:if="{{!isRefund}}">
+                            <view class="right-ss"></view>
+                        </view>
+                        <view class="un-choosed" wx:else></view>
+                        <text wx:if="{{hasChargePayed&&hasClubfeePayed}}">线下退款/费</text>
+                        <text wx:elif="{{hasClubfeePayed}}">线下退会费</text>
+                        <text wx:else>线下退款</text>
+                    </view>
+                </view>
+            </view>
+            <view style="padding: 50rpx 0 0 0;" wx:else></view>
+            <view class="top one-line">
+                <text style="margin: 10rpx 0 0 0;">理由：</text>
+                <view class="left-col">
+                    <input bindinput="onReasonInput" class="nick-input" cursorSpacing="120" focus="{{inputFocus}}" holdKeyboard="{{inputFocus}}" maxlength="{{32}}" placeholder="10字以内，选填" placeholderClass="not-fill" value="{{reason}}"></input>
+                </view>
+            </view>
+        </view>
+        <view bindtap="onRetreatConfirm" class="center btn-blue btn-comfirm" hoverClass="btn-blue-hover" style="{{hasChargePayed||hasClubfeePayed?'width: 320rpx;':''}}">确认退坑</view>
+        <view catchtap="onClosePop" class="popup-close" wx:if="{{!isCreating}}">×</view>
+    </view>
+</view>
+<pay-visit crtMil="{{activity.crtMil}}" id="payVisit"></pay-visit>
+<wxs module="comm" src="../../../../utils/comm.wxs"/>

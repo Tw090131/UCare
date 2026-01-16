@@ -1,0 +1,25 @@
+@import "/style/base.wxss";
+@import "/style/pop.wxss";
+.popup-block {
+  width: 82vw;
+}
+.popup-close {
+  right: 9vw;
+}
+.title {
+  font-size: 32rpx;
+  margin: 50rpx 0 35rpx;
+}
+.loading {
+  height: 450rpx;
+  width: 100%;
+}
+.loading-pic {
+  height: 36rpx;
+  width: 36rpx;
+}
+.acode-pic {
+  height: 410rpx;
+  margin: 0 0 40rpx;
+  width: 410rpx;
+}

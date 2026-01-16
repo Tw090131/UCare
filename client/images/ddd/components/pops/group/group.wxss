@@ -1,0 +1,102 @@
+@import "/style/base.wxss";
+@import "/style/btns.wxss";
+@import "/style/comm.wxss";
+@import "/style/half.wxss";
+.title {
+  font-size: 30rpx;
+  padding: 40rpx 40rpx 0rpx;
+}
+.content,
+.title {
+  color: #333;
+}
+.options {
+  margin: 0 56rpx 0 0;
+  padding: 25rpx 0 0;
+  width: 90vw;
+}
+.one-option {
+  padding: 15rpx 0;
+}
+.group-title {
+  width: 190rpx;
+}
+.choosed {
+  background-color: var(--main-color-green);
+  height: 28rpx;
+  width: 28rpx;
+}
+.choosed,
+.un-choosed {
+  border-radius: 50%;
+  margin: 0 15rpx 0 0;
+}
+.un-choosed {
+  border: 2rpx solid #ccc;
+  height: 24rpx;
+  width: 24rpx;
+}
+.groups-range {
+  background-color: #fff;
+  font-size: 30rpx;
+}
+.one-group {
+  margin: 40rpx 0 0;
+}
+.group-no {
+  margin: 0 0 0 30rpx;
+  width: 90rpx;
+}
+.group-name {
+  border: 2rpx solid #ccc;
+  border-radius: 15rpx;
+  font-size: 28rpx;
+  height: 80rpx;
+  overflow: hidden;
+  width: 550rpx;
+}
+.group-limit {
+  border-right: 2rpx solid #ccc;
+  height: 55rpx;
+  margin: 0 15rpx 0 0;
+  padding: 0 15rpx 0 0;
+}
+.limit-range {
+  width: 132rpx;
+}
+.group-del {
+  font-size: 34rpx;
+  height: 80rpx;
+  width: 80rpx;
+}
+.group-add,
+.group-del {
+  color: var(--main-color-blue-strong);
+}
+.group-add {
+  font-size: 28rpx;
+  padding: 30rpx 120rpx;
+  z-index: 9999;
+}
+.one-line {
+  color: #333;
+  font-size: 30rpx;
+  margin: 25rpx 0 10rpx;
+  width: 87vw;
+}
+.btns {
+  margin: 0 0 10rpx;
+  padding: 30rpx 0;
+  width: 100vw;
+}
+.btn-confirm {
+  font-size: 30rpx;
+  height: 66rpx;
+  width: 320rpx;
+}
+.opt-link {
+  color: var(--main-color-blue);
+  font-size: 28rpx;
+  height: 66rpx;
+  width: 160rpx;
+}

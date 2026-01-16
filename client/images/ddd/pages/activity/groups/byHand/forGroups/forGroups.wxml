@@ -1,0 +1,57 @@
+<view catchtap="onClosePop" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view class="title">请选择分组</view>
+        <view class="infos">
+            <scroll-view scrollY scrollIntoView="{{toView}}" scrollWithAnimation="{{true}}" style="max-height: 36vh;">
+                <view class="left-col">
+                    <view wx:for="{{groups}}" wx:key="key">
+                        <view bind:tap="onGroupChoosed" class="row one-group" data-index="{{index}}" id="group_{{index}}">
+                            <view class="center">
+                                <view class="center choosed" wx:if="{{crtIndex===index}}">
+                                    <view class="right-ss"></view>
+                                </view>
+                                <view class="center un-choosed" wx:else></view>
+                            </view>
+                            <view class="row group-no">{{comm.numToAZ(item.no)}}组</view>
+                            <view class="group-name">
+                                <text wx:if="{{index<groupList.length-1&&groupList[index].players.length>=0}}">{{groupList[index].players.length}}</text>
+                                <text wx:else>0</text>
+                                <block wx:if="{{activity._infos.groupCanPlayer}}">
+                                    <text>/</text>
+                                    <text wx:if="{{groups[index].limitMax}}">{{groups[index].limitMax}}人</text>
+                                    <text style="font-size: 28rpx;" wx:else>不限</text>
+                                </block>
+                                <text wx:else>人</text>
+                                <text wx:if="{{item.name}}">（{{comm.cutString(item.name,18)}}）</text>
+                                <text wx:else>（别名/简述待完善）</text>
+                            </view>
+                            <view catch:tap="onGroupsManage" class="revise-range" data-index="{{index}}" wx:if="{{crtIndex===index}}">
+                                <image class="revise" src="/images/revise.png"></image>
+                            </view>
+                        </view>
+                    </view>
+                    <view bind:tap="onGroupChoosed" class="row one-group" data-index="{{groups.length}}" id="group_{{groups.length}}" style="padding-right: 270rpx;">
+                        <view class="center">
+                            <view class="center choosed" wx:if="{{crtIndex===groups.length}}">
+                                <view class="right-ss"></view>
+                            </view>
+                            <view class="center un-choosed" wx:else></view>
+                        </view>
+                        <view class="row group-no" style="width: auto; margin: 0 10rpx 0 0;">待分组</view>
+                        <view class="group-name">
+                            <text wx:if="{{groupList[groupList.length-1].players.length>=0}}">{{groupList[groupList.length-1].players.length}}人</text>
+                        </view>
+                    </view>
+                </view>
+            </scroll-view>
+        </view>
+        <view class="row btns">
+            <view class="center add-group"></view>
+            <view bindtap="onGroupsConfirm" class="center btn-blue ok-btn" hoverClass="btn-blue-hover">确定</view>
+            <view bindtap="onGroupsManage_2" class="center add-group">+分组</view>
+        </view>
+        <view catchtap="onClosePop" class="popup-close">×</view>
+    </view>
+</view>
+<pay-visit crtMil="{{activity.crtMil}}" id="payVisit" mode="group" page="{{pageType}}"></pay-visit>
+<wxs module="comm" src="../../../../../utils/comm.wxs"/>

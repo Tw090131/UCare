@@ -1,0 +1,21 @@
+@import "/style/base.wxss";
+@import "/style/btns.wxss";
+@import "/style/pop.wxss";
+.title {
+  color: var(--main-color-orange);
+  font-size: 32rpx;
+  margin: 40rpx 0 35rpx;
+}
+.content {
+  font-size: 30rpx;
+  margin: 0 0 25rpx;
+  width: 75vw;
+}
+.content-text {
+  margin: 0 0 15rpx;
+}
+.ok-btn {
+  font-size: 30rpx;
+  margin: 15rpx 0 40rpx;
+  padding: 12rpx 60rpx;
+}

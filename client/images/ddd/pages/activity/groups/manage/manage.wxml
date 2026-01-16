@@ -1,0 +1,15 @@
+<import src="../../../../components/pops/group/group.wxml"></import>
+<navigation id="navigation" title="活动名单 · 分组管理" url="pages/activity/main/groups/manage/manage"></navigation>
+<scroll-view scrollY scrollIntoView="{{toView}}" scrollWithAnimation="{{true}}" style="height: calc(100vh - {{navInfo.height}}px - 142rpx - env(safe-area-inset-bottom)); background-color: #F6F6F6; border-top: 2rpx solid #f2f2f2;">
+    <view style="padding: 15rpx 0 0 0;"></view>
+    <view class="left-col groups-range" style="min-height: calc(100vh - {{navInfo.height}}px - 142rpx - env(safe-area-inset-bottom) - 15rpx);" wx:if="{{groups.length>0}}">
+        <template is="groupBatch" data="{{...{groupOnlyManager:groupOnlyManager}}}" wx:if="{{!groupCanPlayer}}"></template>
+        <template is="groupsList" data="{{...{groups:groups,groupCanPlayer:groupCanPlayer}}}"></template>
+    </view>
+</scroll-view>
+<view class="center group-bar" wx:if="{{groups.length>0}}">
+    <view bind:tap="onGroupConfirm" class="center btn-blue group-confirm" hoverClass="btn-blue-hover" wx:if="{{changed}}">完成修改</view>
+    <view bind:tap="onUnModified" class="center btn-grey group-confirm" wx:else>完成修改</view>
+</view>
+<name-limit activity="{{activity}}" bind:groupEdited="onGroupEdited" groupCanPlayer="{{groupCanPlayer}}" id="nameLimit" pageAt="groupManage"></name-limit>
+<wxs module="comm" src="../../../../utils/comm.wxs"/>

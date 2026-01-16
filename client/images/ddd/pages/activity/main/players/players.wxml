@@ -1,0 +1,303 @@
+<template name="playerInfos">
+    <view style="position: relative; top: 6rpx;">
+        <view class="avatar-range" wx:if="{{(role._anonymous.isAnonymous||role._setOtherHead.isSetted)&&showPublic}}">
+            <image class="pker-pic" lazyLoad="true" src="{{role._setOtherHead.headurl}}" wx:if="{{role._signType==='other'&&role._setOtherHead.isSetted}}"></image>
+            <image class="pker-pic" lazyLoad="true" src="{{role._anonymous.headurl}}" wx:else></image>
+        </view>
+        <view class="avatar-range" wx:else>
+            <image class="pker-pic" data-gender="{{role._gender[0]}}" data-playerid="{{role._playerid}}" lazyLoad="true" src="{{role._avatarUrl[0]}}" wx:if="{{role._avatarUrl[0]}}"></image>
+            <image class="pker-pic" src="/images/userDefault.png" wx:else></image>
+        </view>
+        <view class="center me" wx:if="{{role._playerid===selfid&&role._playerid!=players[index-1]._playerid}}">我</view>
+    </view>
+    <view class="left-col">
+        <view class="row">
+            <rich-text wx:if="{{!isRealname&&role._anonymous.isAnonymous&&role._anonymous.nickName&&showPublic}}">{{comm.cutString(role._anonymous.nickName,longRemark?8:10,true)}}</rich-text>
+            <rich-text wx:else>{{comm.cutString(isRealname&&role._realName[0]?role._realName[0]:role._nickName[0],longRemark?8:role._signType==='other'?10:16,true)}}</rich-text>
+            <block wx:if="{{role._signType==='other'}}">
+                <view class="center add-numss">
+                    <text>+{{role._num}}</text>
+                </view>
+                <text style="margin: 0 0 0 15rpx;" wx:if="{{role._otherInfos.nickName&&!longRemark}}">{{comm.cutString(role._otherInfos.nickName,8,true)}}</text>
+            </block>
+            <view style="font-size: 28rpx;" wx:if="{{role._postscript&&type!='retreat'}}">
+                <text decode="true" wx:if="{{longRemark}}">&nbsp;({{comm.cutString(role._postscript,26,true)}})</text>
+                <text decode="true" wx:else>&nbsp;({{comm.cutString(role._postscript,8,true)}})</text>
+            </view>
+            <block wx:if="{{role._signType==='self'}}">
+                <image class="gender-pic" src="/images/man.png" wx:if="{{role._gender[0]===1}}"></image>
+                <image class="gender-pic" src="/images/woman.png" wx:elif="{{role._gender[0]===2}}"></image>
+            </block>
+            <block wx:else>
+                <image class="gender-pic" src="/images/man.png" wx:if="{{role._otherInfos.gender===1}}"></image>
+                <image class="gender-pic" src="/images/woman.png" wx:elif="{{role._otherInfos.gender===2}}"></image>
+            </block>
+            <image class="revise" src="/images/revise.png" wx:if="{{role._playerid===selfid&&page==='players'&&role._status!='retreat'}}"></image>
+        </view>
+        <view class="row join-time">
+            <block wx:if="{{role._status==='normal'}}">
+                <text>{{comm.showTime(role._createtimemil,false)}}</text>
+                <block wx:if="{{role._tradeDetailid}}">
+                    <text wx:if="{{role._isRefund}}">，已退款</text>
+                    <text wx:elif="{{role._isPayed}}">，已付款</text>
+                    <text wx:if="{{role._isPayed&&role._tradeDetail.feeTotal[0]}}">{{comm.showFixed(role._tradeDetail.feeTotal[0]/100)}}元</text>
+                </block>
+                <block wx:elif="{{role._clubFeeDetailid}}">
+                    <text wx:if="{{role._isRefund}}">，退会费</text>
+                    <text wx:elif="{{role._isPayed}}">，扣会费</text>
+                    <text wx:if="{{role._isPayed}}">{{comm.showFixed(role._costFee/100)}}元</text>
+                </block>
+                <block wx:elif="{{role._receiptBefore}}">
+                    <text wx:if="{{role._receiptBefore.status==='paidAlready'}}">，待收{{comm.showFixed(role._receiptBefore.fee/100)}}元</text>
+                    <text wx:elif="{{role._receiptBefore.status==='paidReceived'}}">，已收{{comm.showFixed(role._receiptBefore.fee/100)}}元</text>
+                    <text wx:elif="{{role._receiptBefore.status==='unReceived'}}">，没收到报名费</text>
+                    <text wx:elif="{{role._receiptBefore.status==='paidAgain'}}">，付款金额不对</text>
+                </block>
+                <block wx:if="{{role._signType==='self'&&role._anonymous.isAnonymous}}">
+                    <text wx:if="{{!isRealname}}">，匿名</text>
+                </block>
+            </block>
+            <block wx:else>
+                <text>{{comm.showTime(role._updatetimemil,false)}}</text>
+                <block wx:if="{{role._tradeDetailid}}">
+                    <text wx:if="{{role._isRefund}}">，已退款</text>
+                    <text wx:elif="{{role._isPayed}}">，已付款</text>
+                    <text wx:if="{{role._isPayed&&role._tradeDetail.feeTotal[0]}}">{{comm.showFixed(role._tradeDetail.feeTotal[0]/100)}}元</text>
+                </block>
+                <block wx:elif="{{role._clubFeeDetailid}}">
+                    <text wx:if="{{role._isRefund}}">，退会费</text>
+                    <text wx:elif="{{role._isPayed}}">，扣会费</text>
+                    <text wx:if="{{role._isPayed}}">{{comm.showFixed(role._costFee/100)}}元</text>
+                </block>
+                <block wx:elif="{{role._receiptBefore}}">
+                    <text wx:if="{{role._receiptBefore.status==='paidAlready'}}">，待收{{comm.showFixed(role._receiptBefore.fee/100)}}元</text>
+                    <text wx:elif="{{role._receiptBefore.status==='paidReceived'}}">，已收{{comm.showFixed(role._receiptBefore.fee/100)}}元</text>
+                    <text wx:elif="{{role._receiptBefore.status==='unReceived'}}">，没收到报名费</text>
+                    <text wx:elif="{{role._receiptBefore.status==='paidAgain'}}">，付款金额不对</text>
+                </block>
+                <block wx:if="{{role._signType==='self'&&role._anonymous.isAnonymous}}">
+                    <text wx:if="{{!isRealname}}">，匿名</text>
+                </block>
+                <text wx:if="{{role._reason}}">，{{comm.cutString(role._reason,role._signType==='self'&&role._anonymous.isAnonymous&&!isRealname?16:20)}}</text>
+            </block>
+        </view>
+    </view>
+</template>
+<template name="playerslist">
+    <view class="column players" style="position: relative;">
+        <view class="left-col players-block" wx:if="{{base.hasPlayer(players,hasRemark,justSelf,selfid,genderType)}}">
+            <block wx:if="{{base.isPlayer(role,hasRemark,justSelf,selfid,genderType)}}" wx:for="{{players}}" wx:for-item="role" wx:key="key">
+                <view catch:tap="onPlayer" class="row one-pker-range" data-player="{{role}}" hoverClass="pker-hover" id="player{{1+index}}" style="padding: 20rpx 30rpx;">
+                    <template is="playerInfos" data="{{...{role:role,selfid:selfid,players:players,index:index,type:type,page:'players',isRealname:activity._infos.isRealname,longRemark:longRemark,showPublic:showPublic}}}"></template>
+                    <view class="right-content" wx:if="{{!longRemark}}">
+                        <view class="row member-level">
+                            <block wx:if="{{role._signType==='self'}}">
+                                <view class="light-text" wx:if="{{role._anonymous.isAnonymous&&role._anonymous.secretLevel&&showPublic}}">等级保密</view>
+                                <block wx:elif="{{role._memInfo.level[0]>=0}}">
+                                    <view>{{comm.showLevel( role._memInfo.level[0],role._memInfo.levelvice[0] )}}</view>
+                                    <view class="assessed" wx:if="{{role._memInfo.lvCertified[0]}}">认证</view>
+                                    <view class="assess-not" wx:else>自评</view>
+                                </block>
+                                <view class="right-col" wx:elif="{{role._infos[0].level>=0}}">
+                                    <view class="row">
+                                        <view class="assess-level">{{comm.showLevel(role._infos[0].level,role._infos[0].levelvice)}}</view>
+                                        <view class="assess-not">自评</view>
+                                    </view>
+                                    <view class="light-text" style="margin: 2rpx 0 0 0;" wx:if="{{activity._infos.clubid&&activity._infos.clubid!='alone'&&(!role._memRoleIdx[0]||role._memRoleIdx[0]<=0)}}">非会员</view>
+                                </view>
+                                <view class="light-text" wx:elif="{{activity._infos.clubid&&activity._infos.clubid!='alone'&&(!role._memRoleIdx[0]||role._memRoleIdx[0]<=0)}}">非会员</view>
+                                <view class="light-text" wx:else>未自评</view>
+                            </block>
+                            <block wx:else>
+                                <view class="right-col" wx:if="{{role._otherInfos.level===0||role._otherInfos.level>0}}">
+                                    <view class="row">
+                                        <view class="assess-level">{{comm.showLevel(role._otherInfos.level,role._otherInfos.levelvice)}}</view>
+                                        <view class="assess-not">代评</view>
+                                    </view>
+                                </view>
+                                <view class="light-text" wx:else>未代评</view>
+                            </block>
+                        </view>
+                    </view>
+                </view>
+                <view class="divide-line" wx:if="{{index<players.length-1}}"></view>
+            </block>
+        </view>
+        <block wx:else>
+            <view style="margin: 20rpx 0; color: #999;" wx:if="{{type==='oneGroup'}}">
+                <text>本组没有符合条件的报名哦</text>
+            </view>
+            <view class="center-col" style="height: calc(100vh - {{navInfo.height}}px - 72rpx - 15rpx - env(safe-area-inset-bottom) - 96rpx - {{selfid===activity._creatorid?'95rpx':'0rpx'}} - 15rpx - 20rpx - 20rpx);" wx:else>
+                <view class="center-col" style="margin: 0 0 150rpx 0;">
+                    <image class="no-content-pic" src="/images/icon-club.png"></image>
+                    <view style="margin: 30rpx 0 0 0;"> 没有符合条件的报名哦 </view>
+                    <view bindtap="onReturnAll" class="center btn-blue return-all" hoverClass="btn-blue-hover">返回所有名单</view>
+                </view>
+            </view>
+        </block>
+    </view>
+</template>
+<template name="groupslist">
+    <view class="groups-range">
+        <block wx:if="{{item.players.length>0}}" wx:for="{{groupList}}" wx:key="key">
+            <view bind:tap="onGroupsFold" class="one-group opened" data-index="{{index}}" wx:if="{{item.showPlayers}}">
+                <view class="row group-title">
+                    <view class="group-name">
+                        <block wx:if="{{index<groupList.length-1}}">
+                            <text>{{comm.numToAZ(activity._infos.groups[index].no)}}组</text>
+                            <text class="name-2" wx:if="{{activity._infos.groups[index].name}}">（{{comm.cutString(activity._infos.groups[index].name,32,true)}}）</text>
+                        </block>
+                        <text wx:else>待分组</text>
+                    </view>
+                    <view class="center fold-opened">
+                        <view class="down-dir"></view>
+                    </view>
+                </view>
+                <template is="playerslist" data="{{...{activity:activity,players:item.players,selfid:selfid,type:'oneGroup',crtTimeMil:crtTimeMil,hasRemark:hasRemark,justSelf:justSelf,longRemark:longRemark,genderType:genderType,navInfo:navInfo,isDebug:isDebug,showPublic:showPublic}}}"></template>
+            </view>
+            <view bind:tap="onGroupsOpen" class="one-group fold" data-index="{{index}}" wx:else>
+                <view class="row group-title">
+                    <view class="group-name">
+                        <block wx:if="{{index<groupList.length-1}}">
+                            <text>{{comm.numToAZ(activity._infos.groups[index].no)}}组</text>
+                            <text class="name-2" wx:if="{{activity._infos.groups[index].name}}">（{{comm.cutString(activity._infos.groups[index].name,32,true)}}）</text>
+                        </block>
+                        <text wx:else>待分组</text>
+                    </view>
+                    <view class="center fold-opened-2">
+                        <text class="person-cnt">{{base.playersCnt(item.players,hasRemark,justSelf,selfid,genderType)}}人</text>
+                        <view class="right-dir"></view>
+                    </view>
+                </view>
+            </view>
+        </block>
+    </view>
+</template>
+<navigation bind:navBack="onNavBack" id="navigation" loading="{{(!signed||signed.length<=0)&&!isAlready}}" showInterAd="{{true}}" title="报名名单" url="/pages/activit/players/players"></navigation>
+<block wx:if="{{isAlready||signed.length>0}}">
+    <view style="padding: 20rpx 0 0 0;" wx:if="{{isSharing&&navInfo.sys.platform==='android'}}"></view>
+    <nav bindnavchange="onSwitchType" crtType="{{crtType}}" switchList="{{switchList}}"></nav>
+</block>
+<swiper bindchange="onSwiperChanged" current="{{crtTypeIdx}}" style="height: calc(100vh - {{navInfo.height}}px - 72rpx); background-color: #f6f6f6;">
+    <swiper-item>
+        <scroll-view scrollY bindrefresherrefresh="onRefresh" enableBackToTop="true" refresherEnabled="true" refresherTriggered="{{triggered}}" scrollIntoView="{{toView}}" scrollTop="{{toTop}}" style="height: calc(100vh - {{navInfo.height}}px - 72rpx);">
+            <view class="center" style="height: calc(100vh - {{navInfo.height}}px - 72rpx - env(safe-area-inset-bottom));" wx:if="{{signed.length<=0&&isAlready}}">
+                <view class="center-col" style="margin: 0 0 150rpx 0;">
+                    <image class="no-content-pic" src="/images/icon-club.png"></image>
+                    <view class="no-content-text">还没人报名哦</view>
+                </view>
+            </view>
+            <block wx:elif="{{signed.length>0}}">
+                <view style="padding: 15rpx 0 0 15rpx;"></view>
+                <view bindtap="onManager" class="row tips-info" hoverClass="pker-hover" style="position: relative;" wx:if="{{selfid===activity._creatorid}}">
+                    <view class="center tips-icon">!</view>
+                    <view>作为组织者，您可以<text style="color: var(--main-color-blue);">管理名单</text>
+                    </view>
+                    <view catchtap="onChangeListType" class="row" hoverClass="stopss" hoverStopPropagation="{{true}}" style="position: absolute; right: 20rpx; font-size: 26rpx;" wx:if="{{hasAnonymous||hasOtherHead}}">
+                        <text style="margin: 20rpx 10rpx 20rpx 20rpx; color: #999;" wx:if="{{showPublic}}">切换原头像</text>
+                        <text style="margin: 20rpx 10rpx 20rpx 20rpx; color: #999;" wx:else>切换公开头像</text>
+                        <view class="right-dir"></view>
+                    </view>
+                    <view class="right-dir" style="position: absolute; right: 20rpx;" wx:else></view>
+                </view>
+                <template is="groupslist" data="{{...{activity:activity,groupList:groupList,selfid:selfid,type:'groupList',crtTimeMil:crtTimeMil,hasRemark:hasRemark,justSelf:justSelf,longRemark:longRemark,genderType:genderType,navInfo:navInfo,isDebug:isDebug,showPublic:showPublic}}}" wx:if="{{crtOrder==='group'}}"></template>
+                <template is="playerslist" data="{{...{activity:activity,players:smart,selfid:selfid,type:'smart',crtTimeMil:crtTimeMil,hasRemark:hasRemark,justSelf:justSelf,longRemark:longRemark,genderType:genderType,navInfo:navInfo,isDebug:isDebug,showPublic:showPublic}}}" wx:elif="{{crtOrder==='smart'}}"></template>
+                <template is="playerslist" data="{{...{activity:activity,players:signed,selfid:selfid,type:'bytime',crtTimeMil:crtTimeMil,hasRemark:hasRemark,justSelf:justSelf,longRemark:longRemark,genderType:genderType,navInfo:navInfo,isDebug:isDebug,showPublic:showPublic}}}" wx:elif="{{crtOrder==='bytime'}}"></template>
+                <template is="playerslist" data="{{...{activity:activity,players:levels,selfid:selfid,type:'bylevel',crtTimeMil:crtTimeMil,hasRemark:hasRemark,justSelf:justSelf,longRemark:longRemark,genderType:genderType,navInfo:navInfo,isDebug:isDebug,showPublic:showPublic}}}" wx:elif="{{crtOrder==='bylevel'}}"></template>
+                <template is="playerslist" data="{{...{activity:activity,players:byremarks,selfid:selfid,type:'byremark',crtTimeMil:crtTimeMil,hasRemark:hasRemark,justSelf:justSelf,longRemark:longRemark,genderType:genderType,navInfo:navInfo,isDebug:isDebug,showPublic:showPublic}}}" wx:elif="{{crtOrder==='byremark'}}"></template>
+                <view style="padding: calc(96rpx + 35rpx) 0 env(safe-area-inset-bottom) 50rpx;"></view>
+            </block>
+        </scroll-view>
+        <view class="center bars" wx:if="{{signed.length>0}}">
+            <view bindtap="{{genderType>=0?'onGenderRestore':''}}" class="center">
+                <view bindtap="{{genderType<0?'onGenderMan':''}}" class="center gender-count" wx:if="{{manCnt>=0&&(genderType===-1||genderType===1)}}">
+                    <image class="male-pic" src="/images/male.png"></image>
+                    <text>{{manCnt}}</text>
+                </view>
+                <view bindtap="{{genderType<0?'onGenderWoman':''}}" class="center gender-count" wx:if="{{womanCnt>=0&&(genderType===-1||genderType===2)}}">
+                    <image class="male-pic" src="/images/female.png"></image>
+                    <text>{{womanCnt}}</text>
+                </view>
+                <view bindtap="{{genderType<0?'onGenderUnknow':''}}" class="center gender-count" wx:if="{{nogender>0&&genderType===-1||nogender>=0&&genderType===0}}">
+                    <image class="male-pic" src="/images/nogender.png"></image>
+                    <text>{{nogender}}</text>
+                </view>
+                <view class="center gender-restore" wx:if="{{genderType>=0}}">×</view>
+            </view>
+            <picker bindchange="onOrderPickerChange" range="{{orderConfig.names}}" value="{{comm.indexOf(orderConfig.values,crtOrder)}}">
+                <view class="row order-change">
+                    <view>{{orderConfig.names[ comm.indexOf(orderConfig.values,crtOrder) ]}}</view>
+                    <view style="margin: 12rpx 0 0 2rpx;">
+                        <view class="triangle" style="transform: scale(0.85);"></view>
+                    </view>
+                </view>
+            </picker>
+            <view bindtap="onHasRemark" class="order-change">
+                <checkbox checked="{{hasRemark}}" style="transform: scale(0.7);"></checkbox>
+                <text class="check-text" style="color: var(--main-color-orange);" wx:if="{{hasRemark}}">有备注</text>
+                <text class="check-text" wx:else>有备注</text>
+            </view>
+            <view bindtap="onJustSelf" class="order-change">
+                <checkbox checked="{{justSelf}}" style="transform: scale(0.7);"></checkbox>
+                <text class="check-text" style="color: var(--main-color-orange);" wx:if="{{justSelf}}">仅自己</text>
+                <text class="check-text" wx:else>仅自己</text>
+            </view>
+            <view bindtap="onLongRemark" class="order-change">
+                <checkbox checked="{{longRemark}}" style="transform: scale(0.7);"></checkbox>
+                <text class="check-text" style="color: var(--main-color-orange);" wx:if="{{longRemark}}">长备注</text>
+                <text class="check-text" wx:else>长备注</text>
+            </view>
+        </view>
+    </swiper-item>
+    <swiper-item>
+        <scroll-view scrollY bindrefresherrefresh="onRefresh" enableBackToTop="true" refresherEnabled="true" refresherTriggered="{{triggered}}" scrollIntoView="{{toView}}" style="height: calc(100vh - {{navInfo.height}}px - 72rpx);">
+            <block wx:if="{{activity}}">
+                <block wx:if="{{alternates.length>0}}">
+                    <view style="padding: 15rpx 0 0 15rpx;"></view>
+                    <view bindtap="onManagerAlternate" class="row tips-info" hoverClass="pker-hover" style="position: relative;" wx:if="{{selfid===activity._creatorid}}">
+                        <view class="center tips-icon">!</view>
+                        <view>作为组织者，您可以根据场地安排，<text style="color: var(--main-color-blue);">调整候补顺序</text>
+                        </view>
+                        <view class="right-dir" style="position: absolute; right: 20rpx;"></view>
+                    </view>
+                    <view class="row tips-info" hoverClass="pker-hover" style="position: relative;" wx:else>
+                        <view class="center tips-icon">!</view>
+                        <view>组织者可以根据场地安排，调整候补顺序哦</view>
+                    </view>
+                    <template is="playerslist" data="{{...{activity:activity,players:alternates,selfid:selfid,type:'alternate',crtTimeMil:crtTimeMil,genderType:-1,showPublic:showPublic}}}"></template>
+                    <view style="padding: 30rpx 0 env(safe-area-inset-bottom) 50rpx;"></view>
+                </block>
+                <view class="center" style="height: calc(100vh - {{navInfo.height}}px - 72rpx - env(safe-area-inset-bottom));" wx:else>
+                    <view class="center-col" style="margin: 0 0 150rpx 0;">
+                        <image class="no-content-pic" src="/images/icon-club.png"></image>
+                        <view class="no-content-text">还没人候补哦</view>
+                    </view>
+                </view>
+            </block>
+        </scroll-view>
+    </swiper-item>
+    <swiper-item>
+        <scroll-view scrollY bindrefresherrefresh="onRefresh" enableBackToTop="true" refresherEnabled="true" refresherTriggered="{{triggered}}" scrollIntoView="{{toView}}" style="height: calc(100vh - {{navInfo.height}}px - 72rpx);">
+            <block wx:if="{{activity}}">
+                <block wx:if="{{retreats.length>0}}">
+                    <view style="padding: 15rpx 0 0 15rpx;"></view>
+                    <template is="playerslist" data="{{...{activity:activity,players:retreats,selfid:selfid,type:'retreat',crtTimeMil:crtTimeMil,genderType:-1,showPublic:showPublic}}}"></template>
+                    <view style="padding: 30rpx 0 env(safe-area-inset-bottom) 50rpx;"></view>
+                </block>
+                <view class="center" style="height: calc(100vh - {{navInfo.height}}px - 72rpx - env(safe-area-inset-bottom));" wx:else>
+                    <view class="center-col" style="margin: 0 0 150rpx 0;">
+                        <image class="no-content-pic" src="/images/icon-club.png"></image>
+                        <view class="no-content-text">还没人退坑哦</view>
+                    </view>
+                </view>
+            </block>
+        </scroll-view>
+    </swiper-item>
+</swiper>
+<retreat activity="{{activity}}" bindrefresh="onRefreshByRetreat" id="retreat" playerInfo="{{retreatPlayer}}"></retreat>
+<sign-other bindrefresh="onRefreshByModify" id="signOther" mode="modify"></sign-other>
+<post-script activity="{{activity}}" bindrefresh="onRefresh" id="postscript" type="modify"></post-script>
+<anonymous-self activity="{{activity}}" bindrefresh="onRefresh" id="anonymousSelf"></anonymous-self>
+<signOther-head bindrefresh="onRefresh" id="signOtherHead"></signOther-head>
+<wxs module="comm" src="../../../../utils/comm.wxs"/>
+<wxs module="base">var hasPlayer = (function (players,hasRemark,justSelf,selfid,genderType){for(var index = 0;index < players.length;index++){var role = players[((nt_0=(index),null==nt_0?undefined:'number'=== typeof nt_0?nt_0:""+nt_0))];if (isPlayer(role,hasRemark,justSelf,selfid,genderType)){return(true)}};return(false)});var isPlayer = (function (role,hasRemark,justSelf,selfid,genderType){if ((!hasRemark && !justSelf && genderType === -1) || (hasRemark && !justSelf && genderType === -1 && role._postscript) || (!hasRemark && justSelf && genderType === -1 && selfid === role._playerid) || (hasRemark && justSelf && genderType === -1 && role._postscript && selfid === role._playerid) || (!hasRemark && !justSelf && genderType != -1 && genderType === role.gender) || (hasRemark && !justSelf && genderType != -1 && genderType === role.gender && role._postscript) || (!hasRemark && justSelf && genderType != -1 && genderType === role.gender && selfid === role._playerid) || (hasRemark && justSelf && genderType != -1 && genderType === role.gender && role._postscript && selfid === role._playerid)){return(true)} else {return(false)}});var playersCnt = (function (players,hasRemark,justSelf,selfid,genderType){var count = 0;for(var index = 0;index < players.length;index++){var role = players[((nt_1=(index),null==nt_1?undefined:'number'=== typeof nt_1?nt_1:""+nt_1))];if (isPlayer(role,hasRemark,justSelf,selfid,genderType)){count++}};return(count)});module.exports.hasPlayer = hasPlayer;module.exports.isPlayer = isPlayer;module.exports.playersCnt = playersCnt;</wxs>

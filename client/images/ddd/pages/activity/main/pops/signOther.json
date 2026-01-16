@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"self-assess":"../../../../components/pops/level/self-assess","pay-pop":"../../../../components/pops/payfor/payfor","clubfee-pay":"../../../../components/pops/payfor/clubfeepay","group-select":"../pops/groupSelect/groupSelect"}}

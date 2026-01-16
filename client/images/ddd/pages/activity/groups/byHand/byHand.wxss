@@ -1,0 +1,22 @@
+@import "/pages/activity/subrace/addsub/addSubRace.wxss";
+.return-all {
+  color: var(--main-color-blue);
+  margin: 0;
+}
+.opt-link {
+  color: #555;
+  font-size: 30rpx;
+  width: 57vw;
+}
+.opt-btn {
+  height: 80rpx;
+  width: 35vw;
+}
+.fold-opened,
+.fold-opened-2 {
+  right: 28rpx;
+}
+.grp-name {
+  color: #aaa;
+  font-size: 26rpx;
+}

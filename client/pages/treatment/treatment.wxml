@@ -1,0 +1,60 @@
+<!--pages/treatment/treatment.wxml-->
+<view class="container">
+  <!-- 视图切换 -->
+  <view class="view-switch">
+    <view class="switch-item {{currentView === 'timeline' ? 'active' : ''}}" 
+          bindtap="switchView" data-view="timeline">
+      时间轴
+    </view>
+    <view class="switch-item {{currentView === 'calendar' ? 'active' : ''}}" 
+          bindtap="switchView" data-view="calendar">
+      日历
+    </view>
+  </view>
+
+  <!-- 时间轴视图 -->
+  <view class="timeline-view" wx:if="{{currentView === 'timeline'}}">
+    <view class="treatment-item" wx:for="{{treatments}}" wx:key="_id" 
+          bindtap="viewCycleDetail" data-id="{{item._id}}">
+      <view class="treatment-header">
+        <view class="treatment-info">
+          <text class="treatment-name">{{item.regimenName}}</text>
+          <text class="treatment-type">{{item.typeName}}</text>
+        </view>
+        <view class="treatment-status {{item.status}}">
+          <text>{{item.status === 'active' ? '进行中' : item.status === 'completed' ? '已完成' : '已延期'}}</text>
+        </view>
+      </view>
+      
+      <view class="treatment-progress">
+        <text class="progress-text">第 {{item.currentCycle}} / {{item.totalCycles}} 周期</text>
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{(item.currentCycle / item.totalCycles) * 100}}%"></view>
+        </view>
+      </view>
+
+      <view class="treatment-dates">
+        <view class="date-item">
+          <text class="date-label">开始日期：</text>
+          <text class="date-value">{{item.startDate}}</text>
+        </view>
+        <view class="date-item" wx:if="{{item.nextDate}}">
+          <text class="date-label">下次治疗：</text>
+          <text class="date-value highlight">{{item.nextDate}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{treatments.length === 0}}">
+      <text>暂无治疗周期记录</text>
+    </view>
+  </view>
+
+  <!-- 日历视图 -->
+  <view class="calendar-view" wx:if="{{currentView === 'calendar'}}">
+    <!-- TODO: 实现日历组件 -->
+    <view class="empty-state">
+      <text>日历视图开发中</text>
+    </view>
+  </view>
+</view>

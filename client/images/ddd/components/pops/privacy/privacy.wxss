@@ -1,0 +1,35 @@
+@import "/style/base.wxss";
+@import "/style/btns.wxss";
+@import "/style/comm.wxss";
+@import "/style/pop.wxss";
+.popup-mask {
+  background: rgba(0, 0, 0, 0.75);
+}
+.popup-block {
+  width: 70vw;
+}
+.title {
+  color: #333;
+  font-size: 30rpx;
+  margin: 0;
+  padding: 40rpx 0 0;
+  width: calc(70vw - 80rpx);
+}
+.logo-pic {
+  border-radius: 50%;
+  height: 36rpx;
+  margin: 0 10rpx 0 0;
+  width: 36rpx;
+}
+.content {
+  color: #333;
+  font-size: 30rpx;
+  padding: 20rpx 40rpx 0;
+  width: calc(70vw - 80rpx);
+}
+.btn-comfirm {
+  height: 72rpx;
+  line-height: 1;
+  margin: 40rpx 20rpx;
+  width: 180rpx;
+}

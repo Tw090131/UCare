@@ -1,0 +1,44 @@
+@import "/style/base.wxss";
+@import "/style/btns.wxss";
+@import "/style/half.wxss";
+.popup-block {
+  font-size: 30rpx;
+  max-height: 80vh;
+  min-height: 20vh;
+  padding: 2vh 0;
+}
+.popup-close {
+  top: 0;
+}
+.title {
+  margin: 20rpx 0 10rpx;
+}
+.gender {
+  padding: 40rpx 50rpx 40rpx 25rpx;
+}
+.gender-pic {
+  height: 30rpx;
+  margin: 0 0 0 5rpx;
+  width: 30rpx;
+}
+.nick-input {
+  border: 2rpx solid #ccc;
+  border-radius: 15rpx;
+  color: #000;
+  font-size: 30rpx;
+  height: 60rpx;
+  margin: 0 25rpx;
+  padding: 0rpx 20rpx;
+  text-align: start;
+  width: 330rpx;
+}
+.not-fill {
+  color: #888;
+  font-size: 28rpx;
+}
+.btn-comfirm {
+  font-size: 30rpx;
+  height: 70rpx;
+  margin: 40rpx 0 20rpx;
+  width: 280rpx;
+}

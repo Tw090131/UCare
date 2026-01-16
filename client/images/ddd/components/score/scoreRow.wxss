@@ -1,0 +1,156 @@
+@import "/style/base.wxss";
+@import "/style/comm.wxss";
+.row-block {
+  background-color: #fff;
+  border-radius: 20rpx;
+  color: #333;
+  font-size: 30rpx;
+  margin: 0 20rpx 20rpx;
+  overflow: hidden;
+  padding: 30rpx 0 36rpx;
+  position: relative;
+  width: calc(100vw - 40rpx);
+}
+.block-hover {
+  background-color: #f2f2f2;
+}
+.players {
+  border-right: 2rpx solid #eee;
+  justify-content: space-around;
+  width: 75%;
+}
+.one-player {
+  position: relative;
+  width: 45%;
+}
+.me {
+  right: -15rpx;
+  top: -8rpx;
+}
+.gender-range {
+  background-color: #fff;
+  border-radius: 100rpx;
+  bottom: 10rpx;
+  height: 20rpx;
+  opacity: 0.75;
+  position: absolute;
+  right: -2rpx;
+  width: 20rpx;
+}
+.gender-pic {
+  height: 20rpx;
+  opacity: 1;
+  width: 20rpx;
+}
+.status-being {
+  font-size: 20rpx;
+  padding: 5rpx 10rpx;
+  right: -42rpx;
+  top: 6rpx;
+}
+.player-head {
+  position: relative;
+}
+.head-pic {
+  border-radius: 50%;
+  height: 76rpx;
+  width: 76rpx;
+}
+.nick-name {
+  flex-wrap: wrap;
+  font-size: 28rpx;
+  margin: 10rpx 0 0;
+  width: 100%;
+}
+.compare {
+  align-self: center;
+  color: #666;
+}
+.score-rate {
+  position: relative;
+  width: 25%;
+}
+.score {
+  color: #333;
+  font-size: 28rpx;
+  position: relative;
+}
+.score-red {
+  color: var(--main-color-orange);
+  font-weight: 700;
+}
+.score-round {
+  color: #aaa;
+  font-size: 24rpx;
+  font-weight: 400;
+  margin: 0 0 10rpx;
+}
+.single-score {
+  color: #999;
+  font-size: 26rpx;
+  margin: 5rpx 0 0;
+}
+.invalid {
+  font-size: 30rpx;
+  font-weight: 400;
+}
+.rate {
+  color: #666;
+  font-size: 28rpx;
+  margin: 15rpx 0 0;
+}
+.being-text,
+.bye-text,
+.waiting-text {
+  font-size: 28rpx;
+  font-weight: 400;
+  margin: 5rpx 0;
+}
+.being-text {
+  color: var(--main-color-blue);
+}
+.bye-text {
+  color: var(--main-color-grey);
+}
+.exchange-range {
+  background-color: var(--main-color-green);
+  border-radius: 100rpx;
+  bottom: 8rpx;
+  color: #fff;
+  font-size: 20rpx;
+  height: 28rpx;
+  position: absolute;
+  right: -2rpx;
+  width: 28rpx;
+}
+.end-time {
+  color: #aaa;
+  font-size: 24rpx;
+  padding: 0 0 22rpx 45rpx;
+}
+.modified {
+  background-color: #e0e0e0;
+  bottom: 0rpx;
+  color: #888;
+  font-size: 22rpx;
+  height: 22rpx;
+  padding: 5rpx 10rpx 15rpx;
+  position: absolute;
+  right: -50rpx;
+  transform: rotate(-45deg);
+  width: 110rpx;
+}
+.no-wrap {
+  white-space: nowrap;
+}
+.against-bye {
+  border: 2rpx solid #e8e8e8;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  height: 60rpx;
+  width: 120rpx;
+}
+.head-empty {
+  height: 68rpx;
+  width: 57rpx;
+}

@@ -1,0 +1,65 @@
+@import "/components/pops/payfor/payfor.wxss";
+.title {
+  margin: 40rpx 0 10rpx;
+}
+.content,
+.title {
+  color: #333;
+  font-size: 30rpx;
+}
+.content {
+  width: 75%;
+}
+.sample {
+  padding: 30rpx 0 0;
+}
+.sample-link {
+  color: var(--main-color-blue);
+}
+.more {
+  padding: 30rpx 0 0;
+}
+.more-text {
+  color: #999;
+}
+.one-checbox {
+  padding: 30rpx 35rpx 25rpx 0;
+  position: relative;
+}
+.checkbox-text {
+  margin: 0 0 0 8rpx;
+}
+.un-selected {
+  border: 2rpx solid #ccc;
+  border-radius: 50%;
+  height: 22rpx;
+  width: 22rpx;
+}
+.right-2 {
+  height: 28rpx;
+  margin: 0;
+  width: 28rpx;
+}
+.un-2 {
+  height: 24rpx;
+  margin: 0;
+  width: 24rpx;
+}
+.btn-comfirm {
+  margin: 0;
+  width: 430rpx;
+}
+.agree-ss {
+  padding: 16rpx 0 50rpx;
+}
+.price-flag {
+  border: 2rpx solid var(--main-color-orange);
+  border-radius: 8rpx;
+  color: var(--main-color-orange);
+  font-size: 22rpx;
+  line-height: 1;
+  padding: 5rpx 6rpx;
+  position: absolute;
+  right: -26rpx;
+  top: 18rpx;
+}

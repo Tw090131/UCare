@@ -1,0 +1,22 @@
+<view catchtap="{{isCreating?'':'onClosePop'}}" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view class="title">修改人数</view>
+        <view class="left-col content">
+            <view class="row one-line">
+                <text>人数：</text>
+                <picker bindchange="onFiguresPickerChange" class="option" range="{{configs.figures}}" value="{{crtFigures-2}}">
+                    <view class="row picker-row">
+                        <view class="center option-content">预计{{crtFigures}}人</view>
+                        <view class="center option-icon">
+                            <view class="right-dir"></view>
+                        </view>
+                    </view>
+                </picker>
+            </view>
+        </view>
+        <view bindtap="onConfirm" class="center btn-green btn-comfirm" hoverClass="btn-green-hover">确定修改</view>
+        <view style="padding-bottom: env(safe-area-inset-bottom);"></view>
+        <view catchtap="onClosePop" class="popup-close" wx:if="{{!isCreating}}">×</view>
+    </view>
+</view>
+<wxs module="comm" src="../../../../../utils/comm.wxs"/>

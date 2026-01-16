@@ -1,0 +1,144 @@
+@import "/style/base.wxss";
+@import "/style/btns.wxss";
+.container {
+  background-color: #f6f6f6;
+}
+.options {
+  color: #000;
+  font-size: 30rpx;
+}
+.options-group {
+  background-color: #fff;
+  border-radius: 20rpx;
+  margin: 16rpx 15rpx 0;
+}
+.options-group,
+.picker-row {
+  width: calc(100vw - 30rpx);
+}
+.option,
+.picker-row {
+  height: 92rpx;
+}
+.option {
+  border-bottom: 2rpx solid #f6f6f6;
+  width: 100%;
+}
+.option-hover {
+  background-color: #f2f2f2;
+}
+.option-name {
+  color: #555;
+  justify-content: flex-end;
+  width: 20%;
+}
+.option-content {
+  margin: 0 0 0 2%;
+  white-space: nowrap;
+  width: 68%;
+}
+.not-fill {
+  color: #888;
+  font-size: 28rpx;
+}
+.option-icon {
+  height: 100%;
+  padding: 0 0 0 2%;
+  width: 8%;
+}
+.location-pic {
+  height: 36rpx;
+  width: 24rpx;
+}
+.right-dir {
+  border-bottom: 2rpx solid #ccc;
+  border-right: 2rpx solid #ccc;
+  height: 12rpx;
+  margin: 0 8rpx 0 0;
+  transform: rotate(-45deg);
+  width: 12rpx;
+}
+.calendar-pic {
+  height: 28rpx;
+  width: 28rpx;
+}
+.time-pic {
+  height: 26rpx;
+  width: 26rpx;
+}
+.title-input {
+  height: 90rpx;
+  text-align: center;
+  width: 100%;
+}
+.fee-block {
+  color: #555;
+  margin: 0 15rpx;
+}
+.fee-input {
+  color: #000;
+  font-size: 26rpx;
+  height: 54rpx;
+  margin: 0 15rpx;
+  text-align: center;
+  width: 110rpx;
+}
+.fee-input,
+.remark {
+  border: 2rpx solid #ccc;
+  border-radius: 15rpx;
+}
+.remark {
+  height: 150rpx;
+  width: 98%;
+}
+.btn-bar {
+  background-color: #fff;
+  border-top: 2rpx solid #f2f2f2;
+  bottom: 0;
+  height: 92rpx;
+  justify-content: space-evenly;
+  left: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  position: fixed;
+  right: 0;
+  width: 100%;
+}
+.btn-release {
+  font-size: 30rpx;
+  height: 70rpx;
+  width: 330rpx;
+}
+.bar-link {
+  color: var(--main-color-blue);
+  height: 100%;
+  width: 140rpx;
+}
+.new {
+  color: red;
+  font-size: 26rpx;
+  margin: 0 0 5rpx;
+  position: absolute;
+  right: 10vw;
+}
+.receipt-before {
+  color: var(--main-color-blue);
+  font-size: 24rpx;
+  padding: 30rpx 3vw;
+  position: absolute;
+  right: 7vw;
+}
+.loading-pic {
+  height: 27rpx;
+  width: 25rpx;
+}
+.full-input {
+  color: #888;
+  font-size: 24rpx;
+  height: 60rpx;
+  padding: 15rpx 0 0;
+  position: absolute;
+  right: 0;
+  top: 150rpx;
+  width: 136rpx;
+}

@@ -1,0 +1,37 @@
+.btn-blue,
+.btn-comm,
+.btn-comm-strong,
+.btn-green,
+.btn-grey {
+  background-color: #ffb600;
+  border-radius: 100rpx;
+  color: #fff;
+  font-size: 32rpx;
+}
+.btn-hover {
+  background-color: #ffc900;
+}
+.btn-comm-strong {
+  background-color: #ffa900;
+}
+.btn-comm-strong-hover {
+  background-color: #ffb600;
+}
+.btn-blue {
+  background-color: #5ea9ff;
+}
+.btn-blue-hover {
+  background-color: #79b7fd;
+}
+.btn-green {
+  background-color: #56d856;
+}
+.btn-green-hover {
+  background-color: #70df70;
+}
+.btn-grey {
+  background-color: #aaa;
+}
+.btn-grey-hover {
+  background-color: #bbb;
+}

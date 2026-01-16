@@ -1,0 +1,46 @@
+<view catchtap="onClosePop" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view bind:tap="onFunsIntro" class="center title">
+            <text>活动人数</text>
+        </view>
+        <view class="content">
+            <view class="left-col groups-range">
+                <view class="center options">
+                    <view class="right group-title">类型：</view>
+                    <view bind:tap="onFiguresTypeByAll" class="row one-option">
+                        <view class="center choosed" wx:if="{{figuresType==='byAll'}}">
+                            <view class="right-ss"></view>
+                        </view>
+                        <view class="center un-choosed" wx:else></view>
+                        <text>总人数</text>
+                    </view>
+                    <view style="padding: 0 15rpx;"></view>
+                    <view bind:tap="onFiguresTypeByGender" class="row one-option">
+                        <view class="center choosed" wx:if="{{figuresType==='byGender'}}">
+                            <view class="right-ss"></view>
+                        </view>
+                        <view class="center un-choosed" wx:else></view>
+                        <text>按性别</text>
+                    </view>
+                </view>
+                <view class="center options">
+                    <view class="right group-title">预计：</view>
+                    <picker bindchange="onFiguresChangeByAll" class="option" range="{{configs.figures}}" value="{{figures-2}}" wx:if="{{figuresType==='byAll'}}">
+                        <view class="row person-cnt">{{figures}}人</view>
+                    </picker>
+                    <picker bindchange="onFiguresChangeByGender" mode="multiSelector" range="{{[manFigures,womanFigures]}}" value="{{[figuresMan,figuresWoman]}}" wx:else>
+                        <view class="row person-cnt">男{{figuresMan}}人，女{{figuresWoman}}人</view>
+                    </picker>
+                </view>
+            </view>
+        </view>
+        <view class="center btns">
+            <view class="opt-link"></view>
+            <view bindtap="onPersonConfirm" class="center btn-comm btn-confirm" hoverClass="btn-hover">确定</view>
+            <view class="center opt-link"></view>
+        </view>
+        <view style="padding-bottom: env(safe-area-inset-bottom);"></view>
+        <view catchtap="onClosePop" class="popup-close">×</view>
+    </view>
+</view>
+<wxs module="comm" src="../../../utils/comm.wxs"/>

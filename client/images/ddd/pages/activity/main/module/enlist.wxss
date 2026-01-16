@@ -1,0 +1,121 @@
+@import "/style/base.wxss";
+@import "/style/btns.wxss";
+@import "/style/comm.wxss";
+.chief-group {
+  background-color: #fff;
+  border-radius: 20rpx;
+  font-size: 28rpx;
+  margin: 0 20rpx 20rpx;
+  overflow: hidden;
+  padding: 18rpx 0;
+  position: relative;
+  width: calc(100vw - 40rpx);
+}
+.option {
+  border: 0;
+  height: 56rpx;
+  min-height: 56rpx;
+  width: 100%;
+}
+.option-hover {
+  background-color: #f2f2f2;
+}
+.option-content {
+  height: 100%;
+  width: 100%;
+}
+.race-title {
+  height: auto;
+  margin: 6rpx 0 8rpx;
+}
+.nick-text,
+.title-text {
+  margin: 0 0 0 32rpx;
+}
+.title-text {
+  font-size: 32rpx;
+  font-weight: 700;
+  width: 88%;
+}
+.revise-icon {
+  height: 20rpx;
+  width: 20rpx;
+}
+.high-text {
+  color: var(--main-color-orange);
+  font-size: 34rpx;
+}
+.pic-block {
+  padding: 0 0 0 22rpx;
+  width: 52rpx;
+}
+.time-pic {
+  height: 26rpx;
+  width: 26rpx;
+}
+.avatar-range {
+  border-radius: 100rpx;
+  line-height: 0;
+  margin: 0 2rpx 0 0;
+}
+.head-pic {
+  border-radius: 100rpx;
+  height: 60rpx;
+  width: 60rpx;
+}
+.remark-content {
+  padding: 0 38rpx 15rpx 42rpx;
+  width: calc(100% - 80rpx);
+}
+.nick-name {
+  margin: 0 0 0 10rpx;
+}
+.location-pic {
+  height: 28rpx;
+  width: 28rpx;
+}
+.divider-line {
+  border-top: 2rpx solid #f6f6f6;
+  margin: 12rpx 4%;
+  width: 92%;
+}
+.dir-icon {
+  position: absolute;
+  right: 36rpx;
+}
+.right-dir {
+  border-bottom: 2rpx solid #b9b9b9;
+  border-right: 2rpx solid #b9b9b9;
+  margin: 0 0 0 6rpx;
+}
+.sift-intro {
+  color: #888;
+  font-size: 24rpx;
+}
+.add-nums {
+  color: var(--main-color-orange);
+  font-size: 24rpx;
+  font-weight: 400;
+  margin: 6rpx 5rpx 0 0;
+}
+.to-manage {
+  color: #bbb;
+  font-size: 24rpx;
+  padding: 10rpx 6rpx 10rpx 20rpx;
+}
+.ad-act {
+  border-radius: 6rpx;
+  margin: 35rpx 30rpx;
+  overflow: hidden;
+  width: calc(100vw - 40rpx - 60rpx);
+}
+.ques-range {
+  padding: 15rpx 55rpx 15rpx 6rpx;
+}
+.ques {
+  background-color: #d9d9d9;
+}
+.sharing-fill {
+  font-size: 28rpx;
+  margin: 0 0 0 35rpx;
+}

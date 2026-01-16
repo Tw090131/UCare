@@ -1,0 +1,43 @@
+@import "/style/base.wxss";
+.tab-bar {
+  background: #f2f2f2;
+  border-top: 2rpx solid #eee;
+  bottom: 0;
+  display: -webkit-flex;
+  display: flex;
+  height: 92rpx;
+  left: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  position: fixed;
+  right: 0;
+}
+.tab-bar-item {
+  flex: 1;
+  font-size: 28rpx;
+  text-align: center;
+  z-index: 99999;
+}
+.icon-pic {
+  height: 46rpx;
+  margin: 0 0 2rpx;
+  width: 46rpx;
+}
+.create-range {
+  height: 100%;
+  position: relative;
+  width: 100%;
+}
+.create {
+  background: #ffc000;
+  border-radius: 100rpx;
+  color: #fff;
+  font-size: 45rpx;
+  height: 60rpx;
+  position: absolute;
+  top: -12rpx;
+  width: 60rpx;
+}
+.plus {
+  line-height: 1;
+  margin: 0 0 4rpx 1rpx;
+}

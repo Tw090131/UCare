@@ -1,0 +1,7 @@
+@import "/pages/activity/groups/byHand/forGroups/forGroups.wxss";
+.one-line {
+  color: #333;
+  font-size: 30rpx;
+  margin: 25rpx 0 10rpx;
+  width: 75vw;
+}

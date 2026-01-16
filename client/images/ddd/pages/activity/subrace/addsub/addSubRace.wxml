@@ -1,0 +1,189 @@
+<template name="playerInfos">
+    <view class="row">
+        <view style="position: relative; top: 6rpx;">
+            <view class="avatar-range">
+                <image class="pker-pic" data-gender="{{role._gender[0]}}" data-playerid="{{role._playerid}}" src="{{role._avatarUrl[0]}}" wx:if="{{role._avatarUrl[0]}}"></image>
+                <image class="pker-pic" src="/images/userDefault.png" wx:else></image>
+            </view>
+            <view class="center me" wx:if="{{role._playerid===selfid&&role._playerid!=players[index-1]._playerid}}">我</view>
+        </view>
+        <view class="left-col">
+            <view class="row">
+                <rich-text>{{comm.cutString(isRealname&&role._realName[0]?role._realName[0]:role._nickName[0],role._signType==='other'?10:16,true)}}</rich-text>
+                <block wx:if="{{role._signType==='other'}}">
+                    <view class="center add-numss">
+                        <text>+{{role._num}}</text>
+                    </view>
+                    <text style="margin: 0 0 0 15rpx;" wx:if="{{role._otherInfos.nickName}}">{{comm.cutString(role._otherInfos.nickName,8,true)}}</text>
+                </block>
+                <text decode="true" style="font-size: 28rpx;" wx:if="{{role._postscript&&type!='retreat'}}">&nbsp;({{comm.cutString(role._postscript,8,true)}})</text>
+                <block wx:if="{{role._signType==='self'}}">
+                    <image class="gender-pic" src="/images/man.png" wx:if="{{role._gender[0]===1}}"></image>
+                    <image class="gender-pic" src="/images/woman.png" wx:elif="{{role._gender[0]===2}}"></image>
+                </block>
+                <block wx:else>
+                    <image class="gender-pic" src="/images/man.png" wx:if="{{role._otherInfos.gender===1}}"></image>
+                    <image class="gender-pic" src="/images/woman.png" wx:elif="{{role._otherInfos.gender===2}}"></image>
+                </block>
+            </view>
+            <view class="row join-time">
+                <block wx:if="{{role._signType==='self'}}">
+                    <view wx:if="{{role._memInfo.level[0]>=0}}">认证{{comm.showLevel( role._memInfo.level[0],role._memInfo.levelvice[0] )}}</view>
+                    <block wx:elif="{{role._infos[0].level>=0}}">
+                        <text>自评{{comm.showLevel(role._infos[0].level,role._infos[0].levelvice)}}</text>
+                        <text wx:if="{{activity._infos.clubid&&activity._infos.clubid!='alone'&&(!role._memRoleIdx[0]||role._memRoleIdx[0]<=0)}}">，非会员</text>
+                    </block>
+                    <view wx:elif="{{activity._infos.clubid&&activity._infos.clubid!='alone'&&(!role._memRoleIdx[0]||role._memRoleIdx[0]<=0)}}">非会员</view>
+                    <view wx:else>未自评</view>
+                </block>
+                <block wx:else>
+                    <view wx:if="{{role._otherInfos.level===0||role._otherInfos.level>0}}">
+                        <view>代评{{comm.showLevel(role._otherInfos.level,role._otherInfos.levelvice)}}</view>
+                    </view>
+                    <view wx:else>未代评</view>
+                </block>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="playerslist">
+    <view class="column players" style="position: relative;">
+        <view class="left-col players-block" wx:if="{{base.hasPlayer(players,hideJoined,genderType)}}">
+            <block wx:if="{{base.isPlayer(role,hideJoined,genderType)}}" wx:for="{{players}}" wx:for-item="role" wx:key="key">
+                <view catch:tap="onChoose" class="row one-pker-range" data-player="{{role}}" id="player{{1+index}}" style="padding: 20rpx 30rpx;">
+                    <template is="playerInfos" data="{{...{role:role,selfid:selfid,players:players,index:index,type:type,page:'players',isRealname:activity._infos.isRealname}}}"></template>
+                    <view class="row right-content">
+                        <text class="choose-other" wx:if="{{role.choosed&&role._signType==='other'}}">仅占人数</text>
+                        <view class="center">
+                            <view class="center choosed" wx:if="{{role.choosed}}">
+                                <view class="right-ss"></view>
+                            </view>
+                            <view class="center un-choosed" wx:else></view>
+                        </view>
+                    </view>
+                </view>
+                <view class="divide-line" wx:if="{{index<players.length-1}}"></view>
+            </block>
+        </view>
+        <view class="center-col" style="height: calc(100vh - {{navInfo.height}}px - 100rpx - 15rpx - 30rpx);" wx:else>
+            <view class="center-col" style="margin: 0 0 150rpx 0;">
+                <image class="no-content-pic" src="/images/icon-club.png"></image>
+                <view style="margin: 30rpx 0 0 0;"> 没有符合条件的报名哦 </view>
+                <view bindtap="onReturnAll" class="center btn-blue return-all" hoverClass="btn-blue-hover">返回所有名单</view>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="groupslist">
+    <view class="groups-range" wx:if="{{base.hasValidGroup(groupList,hideJoined,genderType)}}">
+        <block wx:if="{{item.players.length>0&&base.hasPlayer(item.players,hideJoined,genderType)}}" wx:for="{{groupList}}" wx:key="key">
+            <view bind:tap="onGroupsFold" class="one-group opened" data-index="{{index}}" wx:if="{{item.showPlayers}}">
+                <view class="row group-title">
+                    <view class="group-name">
+                        <block wx:if="{{index<groupList.length-1}}">
+                            <text>{{comm.numToAZ(activity._infos.groups[index].no)}}组</text>
+                            <text class="name-2" wx:if="{{activity._infos.groups[index].name}}">（{{comm.cutString(activity._infos.groups[index].name,32,true)}}）</text>
+                        </block>
+                        <text wx:else>待分组</text>
+                    </view>
+                    <view catch:tap="onGroupAll" class="center group-all" data-index="{{index}}">
+                        <view class="group-text">全选</view>
+                        <view class="center">
+                            <view class="center choosed" wx:if="{{item.choosed}}">
+                                <view class="right-ss"></view>
+                            </view>
+                            <view class="center un-choosed" wx:else></view>
+                        </view>
+                    </view>
+                </view>
+                <template is="playerslist" data="{{...{activity:activity,players:item.players,selfid:selfid,type:'oneGroup',hideJoined:hideJoined,genderType:genderType,navInfo:navInfo,isDebug:isDebug}}}"></template>
+            </view>
+            <view bind:tap="onGroupsOpen" class="one-group fold" data-index="{{index}}" wx:else>
+                <view class="row group-title">
+                    <view class="group-name">
+                        <block wx:if="{{index<groupList.length-1}}">
+                            <text>{{comm.numToAZ(activity._infos.groups[index].no)}}组</text>
+                            <text class="name-2" wx:if="{{activity._infos.groups[index].name}}">（{{comm.cutString(activity._infos.groups[index].name,32,true)}}）</text>
+                        </block>
+                        <text wx:else>待分组</text>
+                    </view>
+                    <view class="center fold-opened-2">
+                        <text class="person-cnt">{{base.playersCnt(item.players,hideJoined,genderType)}}人</text>
+                        <view class="right-dir"></view>
+                    </view>
+                </view>
+            </view>
+        </block>
+    </view>
+    <view class="center-col" style="height: calc(100vh - {{navInfo.height}}px - 100rpx - 15rpx - 30rpx);" wx:else>
+        <view class="center-col" style="margin: 0 0 150rpx 0;">
+            <image class="no-content-pic" src="/images/icon-club.png"></image>
+            <view style="margin: 30rpx 0 0 0;"> 没有符合条件的报名哦 </view>
+            <view bindtap="onReturnAll" class="center btn-blue return-all" hoverClass="btn-blue-hover">返回所有名单</view>
+        </view>
+    </view>
+</template>
+<navigation id="navigation" loading="{{(!signed||signed.length<=0)&&!isAlready}}" title="添加子比赛" url="/pages/activity/subrace/addsub/addSubRace"></navigation>
+<scroll-view scrollY bindrefresherrefresh="onRefresh" enableBackToTop="true" refresherEnabled="true" refresherTriggered="{{triggered}}" scrollIntoView="{{toView}}" scrollTop="{{toTop}}" style="height: calc(100vh - {{navInfo.height}}px); background-color: #F6F6F6; border-top: 2rpx solid #f2f2f2;">
+    <view class="center" style="height: calc(100vh - {{navInfo.height}}px); background-color: white; margin: 15rpx 0 0 0;" wx:if="{{signed.length<=0&&isAlready}}">
+        <view class="center-col" style="margin: 0 0 150rpx 0;">
+            <image class="no-content-pic" src="/images/icon-club.png"></image>
+            <view class="no-content-text">还没人报名哦</view>
+        </view>
+    </view>
+    <block wx:elif="{{signed.length>0}}">
+        <view style="padding: 15rpx 0 0 15rpx;"></view>
+        <view bindtap="onManager" class="row tips-info" hoverClass="pker-hover" style="position: relative;" wx:if="{{otherChoosed&&base.hasPlayer(smart,hideJoined,genderType)}}">
+            <view class="center tips-icon">!</view>
+            <view>比赛需独立主体记录比分，带人请在子比赛中报名</view>
+        </view>
+        <view class="center filter">
+            <view bindtap="{{genderType>=0?'onGenderRestore':''}}" class="center">
+                <view bindtap="{{genderType<0?'onGenderMan':''}}" class="center gender-count" wx:if="{{manCnt>=0&&(genderType===-1||genderType===1)}}">
+                    <image class="male-pic" src="/images/male.png"></image>
+                    <text>{{manCnt}}</text>
+                </view>
+                <view bindtap="{{genderType<0?'onGenderWoman':''}}" class="center gender-count" wx:if="{{womanCnt>=0&&(genderType===-1||genderType===2)}}">
+                    <image class="male-pic" src="/images/female.png"></image>
+                    <text>{{womanCnt}}</text>
+                </view>
+                <view bindtap="{{genderType<0?'onGenderUnknow':''}}" class="center gender-count" wx:if="{{nogender>0&&genderType===-1||nogender>=0&&genderType===0}}">
+                    <image class="male-pic" src="/images/nogender.png"></image>
+                    <text>{{nogender}}</text>
+                </view>
+                <view class="center gender-restore" wx:if="{{genderType>=0}}">×</view>
+            </view>
+            <picker bindchange="onOrderPickerChange" range="{{orderConfig.names}}" value="{{comm.indexOf(orderConfig.values,crtOrder)}}">
+                <view class="row order-change">
+                    <view>{{orderConfig.names[ comm.indexOf(orderConfig.values,crtOrder) ]}}</view>
+                    <view style="margin: 12rpx 0 0 2rpx;">
+                        <view class="triangle" style="transform: scale(0.85);"></view>
+                    </view>
+                </view>
+            </picker>
+            <view bindtap="onHideJoined" class="order-change" style="padding: 24rpx 0 20rpx 0;">
+                <checkbox checked="{{hideJoined}}" style="transform: scale(0.7);"></checkbox>
+                <text style="color: var(--main-color-orange);" wx:if="{{hideJoined}}">不显示已参赛选手</text>
+                <text wx:else>不显示已参赛选手</text>
+            </view>
+        </view>
+        <template is="groupslist" data="{{...{activity:activity,groupList:groupList,selfid:selfid,type:'groupList',hideJoined:hideJoined,genderType:genderType,navInfo:navInfo,isDebug:isDebug}}}" wx:if="{{crtOrder==='group'}}"></template>
+        <template is="playerslist" data="{{...{activity:activity,players:smart,selfid:selfid,type:'smart',hideJoined:hideJoined,genderType:genderType,navInfo:navInfo,isDebug:isDebug}}}" wx:elif="{{crtOrder==='smart'}}"></template>
+        <template is="playerslist" data="{{...{activity:activity,players:signed,selfid:selfid,type:'bytime',hideJoined:hideJoined,genderType:genderType,navInfo:navInfo,isDebug:isDebug}}}" wx:elif="{{crtOrder==='bytime'}}"></template>
+        <template is="playerslist" data="{{...{activity:activity,players:levels,selfid:selfid,type:'bylevel',hideJoined:hideJoined,genderType:genderType,navInfo:navInfo,isDebug:isDebug}}}" wx:elif="{{crtOrder==='bylevel'}}"></template>
+        <template is="playerslist" data="{{...{activity:activity,players:byremarks,selfid:selfid,type:'byremark',hideJoined:hideJoined,genderType:genderType,navInfo:navInfo,isDebug:isDebug}}}" wx:elif="{{crtOrder==='byremark'}}"></template>
+        <view style="padding: calc(96rpx + 85rpx) 0 env(safe-area-inset-bottom) 0;" wx:if="{{base.hasPlayer(players,hideJoined,genderType)}}"></view>
+    </block>
+</scroll-view>
+<view class="center bars" wx:if="{{signed.length>0&&base.hasPlayer(smart,hideJoined,genderType)}}">
+    <view class="center opt-link" style="color: #666;">
+        <text wx:if="{{choosedMan>0&&choosedWoman>0}}">男×{{choosedMan}}，女×{{choosedWoman}}</text>
+        <text wx:elif="{{choosedMan>0}}">男×{{choosedMan}}</text>
+        <text wx:elif="{{choosedWoman>0}}">女×{{choosedWoman}}</text>
+    </view>
+    <view bindtap="onNext" class="center btn-blue opt-btn" hoverClass="btn-blue-hover">已选好，下一步</view>
+    <view bindtap="onAllChoose" class="center opt-link">{{allChoosed?'全不选':'全选'}}</view>
+</view>
+<sub-pop activity="{{activity}}" id="subPop"></sub-pop>
+<wxs module="comm" src="../../../../utils/comm.wxs"/>
+<wxs module="base">var hasPlayer = (function (players,hideJoined,genderType){var count = 0;for(var index = 0;index < players.length;index++){var role = players[((nt_0=(index),null==nt_0?undefined:'number'=== typeof nt_0?nt_0:""+nt_0))];if (isPlayer(role,hideJoined,genderType)){return(true)}};return(false)});var isPlayer = (function (role,hideJoined,genderType){if ((!hideJoined && genderType === -1) || (hideJoined && genderType === -1 && !role._subRaceCnt) || (!hideJoined && genderType != -1 && genderType === role.gender) || (hideJoined && genderType != -1 && genderType === role.gender && !role._subRaceCnt)){return(true)} else {return(false)}});var playersCnt = (function (players,hideJoined,genderType){var count = 0;for(var index = 0;index < players.length;index++){var role = players[((nt_1=(index),null==nt_1?undefined:'number'=== typeof nt_1?nt_1:""+nt_1))];if (isPlayer(role,hideJoined,genderType)){count++}};return(count)});var hasValidGroup = (function (groups,hideJoined,genderType){for(var i = 0;i < groups.length;i++){var crt = groups[((nt_2=(i),null==nt_2?undefined:'number'=== typeof nt_2?nt_2:""+nt_2))];if (crt.players.length > 0){for(var k = 0;k < crt.players.length;k++){var role = crt.players[((nt_3=(k),null==nt_3?undefined:'number'=== typeof nt_3?nt_3:""+nt_3))];if (isPlayer(role,hideJoined,genderType)){return(true)}}}};return(false)});module.exports.hasPlayer = hasPlayer;module.exports.isPlayer = isPlayer;module.exports.playersCnt = playersCnt;module.exports.hasValidGroup = hasValidGroup;</wxs>

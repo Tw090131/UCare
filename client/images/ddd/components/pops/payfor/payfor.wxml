@@ -1,0 +1,23 @@
+<view catchtap="onDoNothing" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <view class="title">付款金额</view>
+        <view class="left-col content"> {{comm.toFixed(fee,2)}}元 </view>
+        <view class="row">
+            <view bindtap="onPayConfirm" class="center btn-green btn-comfirm" hoverClass="btn-green-hover">立即支付</view>
+        </view>
+        <view class="row">
+            <view bindtap="onAgree" class="row agree-ss">
+                <view class="center selected" wx:if="{{isAgree}}">
+                    <view class="right-ss"></view>
+                </view>
+                <view class="center un-selected" wx:else></view>
+                <text>我同意</text>
+            </view>
+            <view bindtap="onAgreement" class="row agree-ss">
+                <text style="color: var(--main-color-blue-strong);">付款和退款协议</text>
+            </view>
+        </view>
+        <view catchtap="onClosePop" class="popup-close">×</view>
+    </view>
+</view>
+<wxs module="comm" src="../../../utils/comm.wxs"/>

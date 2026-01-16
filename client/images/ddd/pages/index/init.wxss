@@ -1,0 +1,51 @@
+.init-block {
+  background-color: #fff;
+  border-radius: 15rpx;
+  margin: 0 15rpx 25rpx;
+  position: relative;
+  width: calc(100vw - 30rpx);
+}
+.init-create {
+  margin: 50rpx 0 0;
+}
+.create-text {
+  color: #666;
+  font-size: 28rpx;
+}
+.create-btn {
+  font-size: 32rpx;
+  height: 85rpx;
+  margin: 40rpx 25rpx 90rpx;
+  width: 420rpx;
+}
+.or-line {
+  border-top: 2rpx solid #eee;
+  width: 36vw;
+}
+.or-text {
+  color: #aaa;
+  font-size: 26rpx;
+  margin: 20rpx;
+}
+.init-join {
+  font-size: 28rpx;
+  margin: 65rpx 0;
+}
+.join-text {
+  color: #666;
+  margin: 12rpx;
+}
+.guider {
+  border-radius: 15rpx;
+  color: var(--main-color-blue-strong);
+  font-size: 30rpx;
+  height: 120rpx;
+  justify-content: space-evenly;
+  width: 90vw;
+}
+.link {
+  height: 100%;
+}
+.link-hover {
+  color: var(--main-color-blue-hover);
+}

@@ -1,0 +1,49 @@
+<template name="playerInfos">
+    <view class="row">
+        <view style="position: relative; top: 6rpx;">
+            <view class="avatar-range">
+                <image class="pker-pic" data-gender="{{role._gender[0]}}" data-playerid="{{role._playerid}}" src="{{role._avatarUrl[0]}}" wx:if="{{role._avatarUrl[0]}}"></image>
+                <image class="pker-pic" src="/images/userDefault.png" wx:else></image>
+            </view>
+            <view class="center me" wx:if="{{role._playerid===selfid&&role._playerid!=players[index-1]._playerid}}">我</view>
+        </view>
+        <view class="left-col">
+            <view class="row">
+                <rich-text>{{comm.cutString(isRealname&&role._realName[0]?role._realName[0]:role._nickName[0],role._signType==='other'?10:16,true)}}</rich-text>
+                <block wx:if="{{role._signType==='other'}}">
+                    <view class="center add-numss">
+                        <text>+{{role._num}}</text>
+                    </view>
+                    <text style="margin: 0 0 0 15rpx;" wx:if="{{role._otherInfos.nickName}}">{{comm.cutString(role._otherInfos.nickName,8,true)}}</text>
+                </block>
+                <text decode="true" style="font-size: 28rpx;" wx:if="{{role._postscript&&type!='retreat'}}">&nbsp;({{comm.cutString(role._postscript,8,true)}})</text>
+                <block wx:if="{{role._signType==='self'}}">
+                    <image class="gender-pic" src="/images/man.png" wx:if="{{role._gender[0]===1}}"></image>
+                    <image class="gender-pic" src="/images/woman.png" wx:elif="{{role._gender[0]===2}}"></image>
+                </block>
+                <block wx:else>
+                    <image class="gender-pic" src="/images/man.png" wx:if="{{role._otherInfos.gender===1}}"></image>
+                    <image class="gender-pic" src="/images/woman.png" wx:elif="{{role._otherInfos.gender===2}}"></image>
+                </block>
+            </view>
+            <view class="row join-time">
+                <block wx:if="{{role._signType==='self'}}">
+                    <view wx:if="{{role._memInfo.level[0]>=0}}">认证{{comm.showLevel( role._memInfo.level[0],role._memInfo.levelvice[0] )}}</view>
+                    <block wx:elif="{{role._infos[0].level>=0}}">
+                        <text>自评{{comm.showLevel(role._infos[0].level,role._infos[0].levelvice)}}</text>
+                        <text wx:if="{{activity._infos.clubid&&activity._infos.clubid!='alone'&&(!role._memRoleIdx[0]||role._memRoleIdx[0]<=0)}}">，非会员</text>
+                    </block>
+                    <view wx:elif="{{activity._infos.clubid&&activity._infos.clubid!='alone'&&(!role._memRoleIdx[0]||role._memRoleIdx[0]<=0)}}">非会员</view>
+                    <view wx:else>未自评</view>
+                </block>
+                <block wx:else>
+                    <view wx:if="{{role._otherInfos.level===0||role._otherInfos.level>0}}">
+                        <view>代评{{comm.showLevel(role._otherInfos.level,role._otherInfos.levelvice)}}</view>
+                    </view>
+                    <view wx:else>未代评</view>
+                </block>
+            </view>
+        </view>
+    </view>
+</template>
+<wxs module="comm" src="../../../utils/comm.wxs"/>

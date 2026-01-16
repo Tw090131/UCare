@@ -1,0 +1,37 @@
+@import "/style/base.wxss";
+@import "/style/comm.wxss";
+.ad-pic {
+  border-radius: 15rpx;
+  height: 190rpx;
+  margin: 0 0 0 32rpx;
+  width: 190rpx;
+}
+.ad-content {
+  color: #333;
+  font-size: 28rpx;
+  margin: 0 0 0 15rpx;
+  width: calc(100% - 200rpx - 32rpx);
+}
+.one-line {
+  line-height: 1.47;
+  margin: 0 0 6rpx;
+}
+.coupon,
+.free-ship,
+.gift,
+.promo {
+  background-color: var(--main-color-green);
+  border-radius: 10rpx;
+  color: #fff;
+  font-size: 22rpx;
+  line-height: 1;
+  margin: 0 0 0 6rpx;
+  padding: 5rpx 6rpx;
+}
+.gift,
+.promo {
+  background-color: var(--main-color-blue);
+}
+.free-ship {
+  background-color: var(--main-color-golden);
+}

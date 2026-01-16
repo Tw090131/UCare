@@ -1,0 +1,42 @@
+@import "/style/halfPop.wxss";
+@import "/style/comm.wxss";
+.title {
+  margin: 20rpx 0;
+}
+.selection {
+  min-width: 470rpx;
+}
+.selection-2 {
+  min-width: 370rpx;
+}
+.box-range {
+  padding: 20rpx 0;
+}
+.box-text {
+  margin: 0 0 0 10rpx;
+}
+.circle-right {
+  height: 28rpx;
+  width: 28rpx;
+}
+.un-selected {
+  border: 2rpx solid #ccc;
+  border-radius: 50%;
+  height: 24rpx;
+  width: 24rpx;
+}
+.limit {
+  padding: 20rpx 0;
+}
+.btns {
+  margin: 30rpx 0 20rpx;
+}
+.btn-confirm,
+.btn-confirm-2 {
+  font-size: 30rpx;
+  height: 66rpx;
+  width: 470rpx;
+}
+.btn-confirm-2 {
+  width: 370rpx;
+}

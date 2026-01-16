@@ -1,0 +1,113 @@
+/* pages/questionnaire/detail.wxss */
+.container {
+  padding: 20rpx;
+  background-color: #F5F5F5;
+  min-height: 100vh;
+}
+
+.questionnaire-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.progress {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.question-content {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  min-height: 400rpx;
+}
+
+.question-text {
+  font-size: 32rpx;
+  color: #333;
+  line-height: 1.6;
+  margin-bottom: 40rpx;
+  display: block;
+}
+
+.option-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+  background: #F5F5F5;
+  border-radius: 10rpx;
+}
+
+.option-item radio,
+.option-item checkbox {
+  margin-right: 20rpx;
+}
+
+.rating-group {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+.rating-item {
+  width: 60rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  text-align: center;
+  background: #F5F5F5;
+  border-radius: 50%;
+  margin: 10rpx;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.rating-item.active {
+  background: #FF6B9D;
+  color: white;
+}
+
+input {
+  width: 100%;
+  padding: 20rpx;
+  background: #F5F5F5;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.question-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 30rpx;
+  border-radius: 50rpx;
+  font-size: 32rpx;
+  border: none;
+}
+
+.prev-btn {
+  background: #F5F5F5;
+  color: #666;
+}
+
+.next-btn {
+  background: linear-gradient(135deg, #FF6B9D 0%, #FF8E9F 100%);
+  color: white;
+}

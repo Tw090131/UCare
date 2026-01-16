@@ -1,0 +1,17 @@
+@import "/style/selectionPop.wxss";
+.content,
+.title {
+  font-size: 30rpx;
+}
+.link {
+  color: var(--main-color-blue);
+  font-size: 28rpx;
+  height: 72rpx;
+  width: 150rpx;
+}
+.right-range {
+  margin: 3rpx 0 0 6rpx;
+}
+.certified {
+  font-size: 28rpx;
+}

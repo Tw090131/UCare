@@ -1,0 +1,17 @@
+@import "/style/halfPop.wxss";
+.btn-assess {
+  border: 2rpx solid var(--main-color-blue-hover);
+  border-radius: 100rpx;
+  color: var(--main-color-blue);
+  font-size: 24rpx;
+  margin: 0 0 0 25rpx;
+  padding: 8rpx 20rpx;
+}
+.level-ss {
+  margin: 0 0 0 36rpx;
+}
+.level-modify {
+  color: var(--main-color-blue);
+  font-size: 26rpx;
+  padding: 0 15rpx;
+}

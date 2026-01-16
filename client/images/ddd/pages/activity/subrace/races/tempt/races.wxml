@@ -1,0 +1,67 @@
+<template name="race-item">
+    <view class="top one-item">
+        <view class="column organizer">
+            <view class="avatar-range" style="margin: 0 0 2rpx 0;">
+                <image class="organizer-head" data-playerid="{{raceInfo.players[0]._playerid}}" src="{{comm.matchUser(raceInfo.playersInfo,raceInfo.players[0]._playerid,16)._avatarUrl}}"></image>
+            </view>
+            <text wx:if="{{comm.matchUser(raceInfo.playersInfo,raceInfo.players[0]._playerid,6)._realName.length>0&&raceInfo._infos.isRealname}}">{{comm.matchUser(raceInfo.playersInfo,raceInfo.players[0]._playerid,12)._realName}}</text>
+            <text wx:else>{{comm.matchUser(raceInfo.playersInfo,raceInfo.players[0]._playerid,6)._nickName}}</text>
+        </view>
+        <view bindtap="onRace" class="chief-group" data-raceid="{{raceInfo._id}}" hoverClass="option-hover">
+            <view class="row option race-title">
+                <view class="row title-text" style="font-size: 28rpx; overflow: hidden; white-space: nowrap; width: 93%;">
+                    <text>{{comm.cutString(comm.raceTitle(raceInfo,config),36)}}</text>
+                </view>
+            </view>
+            <view class="row option" wx:if="{{raceInfo._infos.former==='enlist'}}">
+                <view class="row option-content">
+                    <view class="center pic-block">
+                        <image class="time-pic" src="/images/time4.jpg"></image>
+                    </view>
+                    <text>{{comm.showDateTime(raceInfo._infos.date,raceInfo._infos.time,raceInfo._startTimeMil,raceInfo._endTimeMil)}}</text>
+                </view>
+            </view>
+            <view class="row option" wx:else>
+                <view class="row option-content">
+                    <view class="center pic-block">
+                        <image class="time-pic" src="/images/time4.jpg"></image>
+                    </view>
+                    <text decode="true">{{comm.getYYMMDD(raceInfo._startTimeMil)}}（{{comm.getWeekCN(raceInfo._startTimeMil)}}）{{comm.getHHMM(raceInfo._startTimeMil)}}</text>
+                </view>
+            </view>
+            <view class="row option" style="overflow: hidden; white-space: nowrap;">
+                <view class="row option-content">
+                    <view class="center pic-block">
+                        <image class="time-pic" src="/images/type.png"></image>
+                    </view>
+                    <text>{{comm.raceListType(raceInfo,config)}}</text>
+                </view>
+            </view>
+            <view class="row option race-title">
+                <view class="row option-content">
+                    <view class="center pic-block">
+                        <image class="time-pic" src="/images/visitor.jpg"></image>
+                    </view>
+                    <view class="row">
+                        <text>{{comm.raceListSigned(raceInfo)}}</text>
+                    </view>
+                </view>
+            </view>
+            <view class="row option race-title" style="margin: 12rpx 0 10rpx 0;" wx:if="{{raceInfo._nos.length-1>0}}">
+                <view class="row title-text">
+                    <view class="avatar-range" wx:if="{{index>0&&index<=8}}" wx:for="{{raceInfo.players}}" wx:key="key">
+                        <image class="head-pic" data-playerid="{{item._playerid}}" src="{{comm.matchUser(raceInfo.playersInfo,item._playerid,10)._avatarUrl}}"></image>
+                    </view>
+                    <image class="head-pic" src="/images/ellipsis.jpg" style="margin: 0 0 0 10rpx;" wx:if="{{raceInfo.players.length-1>8}}"></image>
+                </view>
+            </view>
+            <block wx:if="{{raceInfo._status==='entering'}}">
+                <view class="bottom status-enrolling" wx:if="{{raceInfo._isSuspend}}">已截止</view>
+                <view class="bottom status-enrolling" wx:else>报名中</view>
+            </block>
+            <view class="bottom status-being" wx:elif="{{raceInfo._status==='racing'}}">比赛中</view>
+            <view class="bottom status-end" wx:elif="{{raceInfo._status==='end'}}">已结束</view>
+        </view>
+    </view>
+</template>
+<wxs module="comm" src="../../../../../utils/comm.wxs"/>

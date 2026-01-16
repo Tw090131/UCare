@@ -1,0 +1,24 @@
+<navigation id="navigation" loading="{{isLoading}}" url="/pages/index/index"></navigation>
+<nav bindnavchange="onSwitchType" crtType="{{crtType}}" switchList="{{switchList}}" wx:if="{{firstTab}}"></nav>
+<swiper bindchange="onSwiperChanged" current="{{crtTypeIdx}}" style="height: calc(100vh - {{navInfo.height}}px - 92rpx - {{firstTab?'72rpx':'0rpx'}}); background-color: #f6f6f6;">
+    <block wx:if="{{firstTab==='race'}}">
+        <swiper-item>
+            <races allnum="{{raceAllNum}}" bindrefresh="onRefresh" id="races" raceList="{{raceList}}" raceLoaded="{{raceLoaded}}" selfid="{{selfid}}" triggered="{{triggered}}"></races>
+        </swiper-item>
+        <swiper-item>
+            <activities activityList="{{activityList}}" activityLoaded="{{activityLoaded}}" allnum="{{actAllNum}}" bindrefresh="onRefresh" id="activities" selfid="{{selfid}}" triggered="{{triggered}}"></activities>
+        </swiper-item>
+    </block>
+    <block wx:else>
+        <swiper-item>
+            <activities activityList="{{activityList}}" activityLoaded="{{activityLoaded}}" allnum="{{actAllNum}}" bindrefresh="onRefresh" id="activities" selfid="{{selfid}}" triggered="{{triggered}}"></activities>
+        </swiper-item>
+        <swiper-item>
+            <races allnum="{{raceAllNum}}" bindrefresh="onRefresh" id="races" raceList="{{raceList}}" raceLoaded="{{raceLoaded}}" selfid="{{selfid}}" triggered="{{triggered}}"></races>
+        </swiper-item>
+    </block>
+    <swiper-item>
+        <myclubs bindlower="onLower" bindrefresh="onRefresh" id="myclubs" isloading="{{isLoading}}" myclubLoaded="{{myclubLoaded}}" myclubs="{{myclubs}}" selfid="{{selfid}}" triggered="{{triggered}}"></myclubs>
+    </swiper-item>
+</swiper>
+<wxs module="comm" src="../../utils/comm.wxs"/>

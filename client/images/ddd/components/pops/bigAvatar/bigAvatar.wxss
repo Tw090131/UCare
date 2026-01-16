@@ -1,0 +1,45 @@
+@import "/style/base.wxss";
+@import "/style/pop.wxss";
+.popup-block {
+  min-height: 462rpx;
+  width: 80vw;
+}
+.popup-close {
+  right: 9vw;
+}
+.title {
+  color: #666;
+  font-size: 28rpx;
+  margin: 40rpx 0;
+}
+.gender-pic {
+  height: 20rpx;
+  margin: 0 0 0 2rpx;
+  width: 20rpx;
+}
+.logo-pic {
+  border-radius: 10rpx;
+  height: 264rpx;
+  width: 264rpx;
+}
+.opt-bar {
+  margin: 5rpx 0 15rpx;
+}
+.opt-zoom {
+  margin: 0 10rpx;
+  padding: 30rpx 25rpx;
+}
+.zoom {
+  border: 2rpx solid #aaa;
+  border-radius: 100rpx;
+  color: #999;
+  font-size: 28rpx;
+  height: 36rpx;
+  line-height: 1;
+  width: 36rpx;
+}
+.scale-ratio {
+  color: #aaa;
+  font-size: 26rpx;
+  width: 25rpx;
+}

@@ -1,0 +1,408 @@
+<template name="teams">
+    <view class="column">
+        <view class="row contest-block" data-mode="grading" data-type="teams">
+            <view class="left-col intro-range">
+                <text class="contest-title">分档团体赛</text>
+                <text class="contest-intro">M支队伍，选手按实力从高到低搭档</text>
+                <text class="contest-intro">同档选手进行循环赛</text>
+                <view class="row">
+                    <view catchtap="onContest" class="contest-link" data-mode="grading" data-type="teams">详细介绍</view>
+                    <view class="contest-link" style="color: #333;">敬请期待</view>
+                </view>
+            </view>
+            <view class="center btn-range" wx:if="{{showBtn}}">
+                <view class="center btn-grey begin-btn" style="font-size: 26rpx; background-color: #ccc;">研发中</view>
+            </view>
+        </view>
+        <view class="row contest-block" data-mode="classic" data-type="teams">
+            <view class="left-col intro-range">
+                <text class="contest-title">混合团体赛</text>
+                <text class="contest-intro">M支队伍，每场赛制自由安排</text>
+                <text class="contest-intro">同场次选手进行循环赛</text>
+                <view class="row">
+                    <view catchtap="onContest" class="contest-link" data-mode="classic" data-type="teams">详细介绍</view>
+                    <view class="contest-link" style="color: #333;">敬请期待</view>
+                </view>
+            </view>
+            <view class="center btn-range" wx:if="{{showBtn}}">
+                <view class="center btn-grey begin-btn" style="font-size: 26rpx; background-color: #ccc;">研发中</view>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="match">
+    <view class="column">
+        <view catchtap="onCreateRace" class="row contest-block" data-mode="teamRound" data-type="doubles">
+            <view class="left-col intro-range">
+                <text class="contest-title">小队转</text>
+                <text class="contest-intro">分AB两队，队内各搭档1次，两队PK</text>
+                <text class="contest-intro">每队支持2~20人，1~5片场</text>
+                <view class="row">
+                    <view catchtap="onContest" class="contest-link" data-mode="teamRound" data-type="doubles">详细介绍</view>
+                    <view catchtap="onSampleTeamRound_66" class="contest-link">小队转示例</view>
+                </view>
+            </view>
+            <view class="center btn-range" wx:if="{{showBtn}}">
+                <view class="center btn-comm begin-btn" hoverClass="btn-hover">发起</view>
+            </view>
+        </view>
+        <view catchtap="onCreateRace" class="row contest-block" data-mode="wheelMatch" data-type="doubles">
+            <view class="left-col intro-range">
+                <text class="contest-title">轮比转</text>
+                <text class="contest-intro">分AB两队，队内前后轮转搭档，两队PK</text>
+                <text class="contest-intro">按队伍总分排名，每队支持2~16人</text>
+                <view class="row">
+                    <view catchtap="onContest" class="contest-link" data-mode="wheelMatch" data-type="match">详细介绍</view>
+                    <view catchtap="onSampleWheelMatch_5_5" class="contest-link">轮比转示例</view>
+                </view>
+            </view>
+            <view class="center btn-range" wx:if="{{showBtn}}">
+                <view class="center btn-blue begin-btn" hoverClass="btn-blue-hover">发起</view>
+            </view>
+        </view>
+        <view catchtap="onCreateRace" class="row contest-block" data-mode="freeMatch" data-type="singles" id="freeMatch">
+            <view class="left-col intro-range">
+                <text class="contest-title">自由对抗赛</text>
+                <text class="contest-intro">分AB两队，自由安排两队选手对阵</text>
+                <text class="contest-intro">两队人数可不同，每队支持2~18人</text>
+                <view class="row">
+                    <view catchtap="onContest" class="contest-link" data-mode="freeMatch" data-type="match">详细介绍</view>
+                    <view catchtap="onSampleFreeMatch_8_9" class="contest-link">自由决示例</view>
+                </view>
+            </view>
+            <view class="center btn-range" wx:if="{{showBtn}}">
+                <view class="center btn-green begin-btn" hoverClass="btn-green-hover">发起</view>
+            </view>
+        </view>
+        <view catchtap="onCreateRace" class="row contest-block" data-mode="fixedMatch" data-type="doubles" id="fixedMatch">
+            <view class="left-col intro-range">
+                <text class="contest-title">固搭对抗赛<text style="color: var(--main-color-orange);"></text>
+                </text>
+                <text class="contest-intro">分AB两队，队间固搭各对阵1次</text>
+                <text class="contest-intro">每队支持2~20人，1~5片场</text>
+                <view class="row">
+                    <view catchtap="onContest" class="contest-link" data-mode="fixedMatch" data-type="match">详细介绍</view>
+                    <view catchtap="onSampleFixedMatch_8_8" class="contest-link">固搭决示例</view>
+                </view>
+            </view>
+            <view class="center btn-range" wx:if="{{showBtn}}">
+                <view class="center btn-comm begin-btn" hoverClass="btn-hover">发起</view>
+            </view>
+        </view>
+        <view catchtap="onCreateRace" class="row contest-block" data-mode="relayMatch" data-type="match">
+            <view class="left-col intro-range">
+                <text class="contest-title">接力赛</text>
+                <text class="contest-intro">分AB两队，自由安排两队选手对阵</text>
+                <text class="contest-intro">按对阵顺序接力，连续追分</text>
+                <view class="row">
+                    <view catchtap="onContest" class="contest-link" data-mode="relayMatch" data-type="match">详细介绍</view>
+                    <view catchtap="onSampleRelayMatch_6_6" class="contest-link">接力赛示例</view>
+                </view>
+            </view>
+            <view class="center btn-range" wx:if="{{showBtn}}">
+                <view class="center btn-blue begin-btn" hoverClass="btn-blue-hover">发起</view>
+            </view>
+        </view>
+        <view catchtap="onCreateRace" class="row contest-block" data-mode="singlesMatch" data-type="singles">
+            <view class="left-col intro-range">
+                <text class="contest-title">单打对抗赛<text style="color: var(--main-color-orange);"></text>
+                </text>
+                <text class="contest-intro">分AB两队，队间选手各对阵1次</text>
+                <text class="contest-intro">每队支持1~10人，1~5片场</text>
+                <view class="row">
+                    <view catchtap="onContest" class="contest-link" data-mode="singlesMatch" data-type="match">详细介绍</view>
+                    <view catchtap="onSampleSinglesMatch_5_5" class="contest-link">单打决示例</view>
+                </view>
+            </view>
+            <view class="center btn-range" wx:if="{{showBtn}}">
+                <view class="center btn-green begin-btn" hoverClass="btn-green-hover">发起</view>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="singles">
+    <view class="column">
+        <view catchtap="onCreateRace" class="row contest-block" data-mode="singlesRound" data-type="singles">
+            <view class="left-col intro-range">
+                <text class="contest-title">单打转<text style="color: var(--main-color-orange);"></text>
+                </text>
+                <text class="contest-intro">每位选手比赛N次，多种场次可选</text>
+                <text class="contest-intro">按个人排名，2~25人，1-6片场</text>
+                <view class="row">
+                    <view catchtap="onContest" class="contest-link" data-mode="singlesRound" data-type="singles">详细介绍</view>
+                    <view catchtap="onSampleSinglesRound_6" class="contest-link">单打转示例</view>
+                </view>
+            </view>
+            <view class="center btn-range" wx:if="{{showBtn}}">
+                <view class="center btn-comm begin-btn" hoverClass="btn-hover">发起</view>
+            </view>
+        </view>
+        <view catchtap="onCreateRace" class="row contest-block" data-mode="freeRound" data-type="singles">
+            <view class="left-col intro-range">
+                <text class="contest-title">自由转<text style="color: var(--main-color-orange);"></text>
+                </text>
+                <text class="contest-intro">自由安排选手对阵</text>
+                <text class="contest-intro">按个人排名，2~60人</text>
+                <view class="row">
+                    <view catchtap="onContest" class="contest-link" data-mode="freeRound" data-type="singles">详细介绍</view>
+                    <view catchtap="onSampleFreeRound_12" class="contest-link">自由转示例</view>
+                </view>
+            </view>
+            <view class="center btn-range" wx:if="{{showBtn}}">
+                <view class="center btn-blue begin-btn" hoverClass="btn-blue-hover">发起</view>
+            </view>
+        </view>
+        <view catchtap="onCreateRace" class="row contest-block" data-mode="loop" data-type="singles">
+            <view class="left-col intro-range">
+                <text class="contest-title">单循环积分赛</text>
+                <text class="contest-intro">每位选手，跟其他选手各比赛1次</text>
+                <text class="contest-intro">单打3~5人为宜</text>
+                <view class="row">
+                    <view catchtap="onContest" class="contest-link" data-mode="loop" data-type="singles">详细介绍</view>
+                    <view catchtap="onSampleLoopSingles" class="contest-link">单循环示例</view>
+                </view>
+            </view>
+            <view class="center btn-range" wx:if="{{showBtn}}">
+                <view class="center btn-green begin-btn" hoverClass="btn-green-hover">发起</view>
+            </view>
+        </view>
+        <view catchtap="onCreateRace" class="row contest-block" data-mode="promote" data-type="singles">
+            <view class="left-col intro-range">
+                <text class="contest-title">晋级赛<text style="color: var(--main-color-orange);">（new）</text>
+                </text>
+                <text class="contest-intro">单打选手两两对阵，胜者晋级下一轮</text>
+                <text class="contest-intro">单打支持2~64人</text>
+                <view class="row">
+                    <view catchtap="onContest" class="contest-link" data-mode="promote" data-type="singles">详细介绍</view>
+                    <view catchtap="onSamplePromoteSingles_16" class="contest-link">晋级赛示例</view>
+                </view>
+            </view>
+            <view class="center btn-range" wx:if="{{showBtn}}">
+                <view class="center btn-comm begin-btn" hoverClass="btn-hover">发起</view>
+            </view>
+        </view>
+        <view catchtap="onCreateRace" class="row contest-block" data-mode="arena" data-type="singles">
+            <view class="left-col intro-range">
+                <text class="contest-title">擂台赛</text>
+                <text class="contest-intro">擂主和每位攻擂选手各比赛1次</text>
+                <text class="contest-intro">攻擂单打5人以内为宜</text>
+                <view class="row">
+                    <view catchtap="onContest" class="contest-link" data-mode="arena" data-type="singles">详细介绍</view>
+                    <view catchtap="onSampleArenaSingles" class="contest-link">擂台赛示例</view>
+                </view>
+            </view>
+            <view class="center btn-range">
+                <view class="center btn-blue begin-btn" hoverClass="btn-blue-hover">发起</view>
+            </view>
+        </view>
+        <view catchtap="onCreateRace" class="row contest-block" data-mode="doubleLoop" data-type="singles">
+            <view class="left-col intro-range">
+                <text class="contest-title">双循环积分赛</text>
+                <text class="contest-intro">每位选手，跟其他选手各比赛2次</text>
+                <text class="contest-intro">单打2~3人为宜</text>
+                <view class="row">
+                    <view catchtap="onContest" class="contest-link" data-mode="doubleLoop" data-type="singles">详细介绍</view>
+                    <view catchtap="onSampleDoubleLoopSingles" class="contest-link">双循环示例</view>
+                </view>
+            </view>
+            <view class="center btn-range" wx:if="{{showBtn}}">
+                <view class="center btn-green begin-btn" hoverClass="btn-green-hover">发起</view>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="doubles">
+    <view class="column" style="width: 100%;">
+        <view catchtap="onCreateRace" class="row contest-block" data-mode="eight" data-type="doubles">
+            <view class="left-col intro-range">
+                <text class="contest-title">八人转<text style="color: var(--main-color-orange);">（hot）</text>
+                </text>
+                <text class="contest-intro">每人跟他人各搭档1次，进行双打比赛</text>
+                <text class="contest-intro">按个人成绩排名，4~13人都可玩</text>
+                <view class="row">
+                    <view catchtap="onContest" class="contest-link" data-mode="eight" data-type="doubles">详细介绍</view>
+                    <view catchtap="onSampleEight_8" class="contest-link">八人转示例</view>
+                </view>
+            </view>
+            <view class="center btn-range" wx:if="{{showBtn}}">
+                <view class="center btn-comm begin-btn" hoverClass="btn-hover">发起</view>
+            </view>
+        </view>
+        <view catchtap="onCreateRace" class="row contest-block" data-mode="eightSuper" data-type="doubles">
+            <view class="left-col intro-range">
+                <text class="contest-title">超八转<text style="color: var(--main-color-orange);"></text>
+                </text>
+                <text class="contest-intro">每人跟随机8人各搭档1次，进行双打比赛</text>
+                <text class="contest-intro">按个人成绩排名，10~50人，1~5片场</text>
+                <view class="row">
+                    <view catchtap="onContest" class="contest-link" data-mode="eightSuper" data-type="doubles">详细介绍</view>
+                    <view catchtap="onSampleEight_21" class="contest-link">超八转示例</view>
+                </view>
+            </view>
+            <view class="center btn-range" wx:if="{{showBtn}}">
+                <view class="center btn-blue begin-btn" hoverClass="btn-blue-hover">发起</view>
+            </view>
+        </view>
+        <view catchtap="onCreateRace" class="row contest-block" data-mode="mixRound" data-type="doubles">
+            <view class="left-col intro-range">
+                <text class="contest-title">混双转<text style="color: var(--main-color-orange);"></text>
+                </text>
+                <text class="contest-intro">每男跟每女各搭档1次，进行双打比赛</text>
+                <text class="contest-intro">男女分别排名，4~36人，1~3片场</text>
+                <view class="row">
+                    <view catchtap="onContest" class="contest-link" data-mode="mixRound" data-type="doubles">详细介绍</view>
+                    <view catchtap="onSampleMixRound_4_4" class="contest-link">混双转示例</view>
+                </view>
+            </view>
+            <view class="center btn-range" wx:if="{{showBtn}}">
+                <view class="center btn-green begin-btn" hoverClass="btn-green-hover">发起</view>
+            </view>
+        </view>
+        <view catchtap="onCreateRace" class="row contest-block" data-mode="fixedRound" data-type="doubles" id="fixedRound">
+            <view class="left-col intro-range">
+                <text class="contest-title">固搭转<text style="color: var(--main-color-orange);"></text>
+                </text>
+                <text class="contest-intro">每对组合比赛N次，多种场次可选</text>
+                <text class="contest-intro">按组合排名，4~50人，1~6片场</text>
+                <view class="row">
+                    <view catchtap="onContest" class="contest-link" data-mode="fixedRound" data-type="doubles">详细介绍</view>
+                    <view catchtap="onSampleFixedRound_12" class="contest-link">固搭转示例</view>
+                </view>
+            </view>
+            <view class="center btn-range" wx:if="{{showBtn}}">
+                <view class="center btn-comm begin-btn" hoverClass="btn-hover">发起</view>
+            </view>
+        </view>
+        <view catchtap="onCreateRace" class="row contest-block" data-mode="promote" data-type="doubles" id="promote">
+            <view class="left-col intro-range">
+                <text class="contest-title">晋级赛<text style="font-weight: normal; font-size: 26rpx;">（固搭）</text>
+                    <text style="color: var(--main-color-orange);">（new）</text>
+                </text>
+                <text class="contest-intro">固搭组合两两对阵，胜者晋级下一轮</text>
+                <text class="contest-intro">双打支持4~128人</text>
+                <view class="row">
+                    <view catchtap="onContest" class="contest-link" data-mode="promote" data-type="doubles">详细介绍</view>
+                    <view catchtap="onSamplePromoteDoubles_32" class="contest-link">晋级赛示例</view>
+                </view>
+            </view>
+            <view class="center btn-range" wx:if="{{showBtn}}">
+                <view class="center btn-blue begin-btn" hoverClass="btn-blue-hover">发起</view>
+            </view>
+        </view>
+        <view catchtap="onCreateRace" class="row contest-block" data-mode="freeRound" data-type="singles" id="freeRound">
+            <view class="left-col intro-range">
+                <text class="contest-title">自由转<text style="color: var(--main-color-orange);"></text>
+                </text>
+                <text class="contest-intro">自由安排选手对阵</text>
+                <text class="contest-intro">按个人排名，2~60人</text>
+                <view class="row">
+                    <view catchtap="onContest" class="contest-link" data-mode="freeRound" data-type="doubles">详细介绍</view>
+                    <view catchtap="onSampleFreeRound_12" class="contest-link">自由转示例</view>
+                </view>
+            </view>
+            <view class="center btn-range" wx:if="{{showBtn}}">
+                <view class="center btn-green begin-btn" hoverClass="btn-green-hover">发起</view>
+            </view>
+        </view>
+        <view catchtap="onCreateRace" class="row contest-block" data-mode="weakStrong" data-type="doubles">
+            <view class="left-col intro-range">
+                <text class="contest-title">前后转<text style="color: var(--main-color-orange);"></text>
+                </text>
+                <text class="contest-intro">前半跟后半各搭档1次，进行双打比赛</text>
+                <text class="contest-intro">前后分别排名，4~36人，1~3片场</text>
+                <view class="row">
+                    <view catchtap="onContest" class="contest-link" data-mode="weakStrong" data-type="doubles">详细介绍</view>
+                    <view catchtap="onWeakStrong_8" class="contest-link">前后转示例</view>
+                </view>
+            </view>
+            <view class="center btn-range" wx:if="{{showBtn}}">
+                <view class="center btn-comm begin-btn" hoverClass="btn-hover">发起</view>
+            </view>
+        </view>
+        <view catchtap="onCreateRace" class="row contest-block" data-mode="loop" data-type="doubles">
+            <view class="left-col intro-range">
+                <text class="contest-title">单循环积分赛<text style="font-weight: normal; font-size: 26rpx;">（固搭）</text>
+                </text>
+                <text class="contest-intro">每对选手，跟其他选手组合各比赛1次</text>
+                <text class="contest-intro">双打8~12人为宜</text>
+                <view class="row">
+                    <view catchtap="onContest" class="contest-link" data-mode="loop" data-type="doubles">详细介绍</view>
+                    <view catchtap="onSampleLoopDoubles" class="contest-link">单循环示例</view>
+                </view>
+            </view>
+            <view class="center btn-range" wx:if="{{showBtn}}">
+                <view class="center btn-blue begin-btn" hoverClass="btn-blue-hover">发起</view>
+            </view>
+        </view>
+        <view catchtap="onCreateRace" class="row contest-block" data-mode="doubleLoop" data-type="doubles">
+            <view class="left-col intro-range">
+                <text class="contest-title">双循环积分赛<text style="font-weight: normal; font-size: 26rpx;">（固搭）</text>
+                </text>
+                <text class="contest-intro">每对选手，跟其他选手各比赛2次</text>
+                <text class="contest-intro">双打6~8人为宜</text>
+                <view class="row">
+                    <view catchtap="onContest" class="contest-link" data-mode="doubleLoop" data-type="doubles">详细介绍</view>
+                    <view catchtap="onSampleDoubleLoopDoubles" class="contest-link">双循环示例</view>
+                </view>
+            </view>
+            <view class="center btn-range" wx:if="{{showBtn}}">
+                <view class="center btn-green begin-btn" hoverClass="btn-green-hover">发起</view>
+            </view>
+        </view>
+        <view catchtap="onCreateRace" class="row contest-block" data-mode="arena" data-type="doubles">
+            <view class="left-col intro-range">
+                <text class="contest-title">擂台赛<text style="font-weight: normal; font-size: 26rpx;">（固搭）</text>
+                </text>
+                <text class="contest-intro">擂主和每对攻擂选手各比赛1次</text>
+                <text class="contest-intro">攻擂8对选手以内为宜</text>
+                <view class="row">
+                    <view catchtap="onContest" class="contest-link" data-mode="arena" data-type="doubles">详细介绍</view>
+                    <view catchtap="onSampleArenaDoubles" class="contest-link">擂台赛示例</view>
+                </view>
+            </view>
+            <view class="center btn-range" wx:if="{{showBtn}}">
+                <view class="center btn-blue begin-btn" hoverClass="btn-blue-hover">发起</view>
+            </view>
+        </view>
+    </view>
+</template>
+<navigation id="navigation" title="选择比赛类型" titleSize="{{30}}" url="/pages/index/creater/racePre"></navigation>
+<nav bindnavchange="onSwitchType" crtType="{{crtType}}" mode="top" switchList="{{switchList}}"></nav>
+<swiper bindchange="onSwiperChanged" current="{{crtTypeIdx}}" style="height: calc(100vh - {{navInfo.height}}px - 72rpx); background-color: #f6f6f6;">
+    <swiper-item>
+        <scroll-view scrollY scrollIntoView="{{crtMode}}" scrollWithAnimation="{{true}}" style="height: calc(100vh - {{navInfo.height}}px - 72rpx);">
+            <view class="column" style="width: 100%;">
+                <view style="padding: 15rpx 50rpx 0 0;"></view>
+                <template is="doubles" data="{{...{showBtn:true}}}"></template>
+                <view style="padding: 30rpx 0 env(safe-area-inset-bottom) 0;"></view>
+            </view>
+        </scroll-view>
+    </swiper-item>
+    <swiper-item>
+        <scroll-view scrollY style="height: calc(100vh - {{navInfo.height}}px - 72rpx);">
+            <view class="column" style="width: 100%;">
+                <view style="padding: 15rpx 50rpx 0 0;"></view>
+                <template is="singles" data="{{...{showBtn:true}}}"></template>
+                <view style="padding: 30rpx 0 env(safe-area-inset-bottom) 0;"></view>
+            </view>
+        </scroll-view>
+    </swiper-item>
+    <swiper-item>
+        <scroll-view scrollY scrollIntoView="{{crtMode}}" scrollWithAnimation="{{true}}" style="height: calc(100vh - {{navInfo.height}}px - 72rpx);">
+            <view class="column" style="width: 100%;">
+                <view style="padding: 15rpx 50rpx 0 0;"></view>
+                <template is="match" data="{{...{showBtn:true}}}"></template>
+                <view style="padding: 30rpx 0 env(safe-area-inset-bottom) 0;"></view>
+            </view>
+        </scroll-view>
+    </swiper-item>
+    <swiper-item>
+        <scroll-view scrollY style="height: calc(100vh - {{navInfo.height}}px - 72rpx);">
+            <view class="column" style="width: 100%;">
+                <view style="padding: 15rpx 50rpx 0 0;"></view>
+                <template is="teams" data="{{...{showBtn:true}}}"></template>
+                <view style="padding: 30rpx 0 env(safe-area-inset-bottom) 0;"></view>
+            </view>
+        </scroll-view>
+    </swiper-item>
+</swiper>

@@ -1,0 +1,28 @@
+.popup-mask {
+  background: rgba(0, 0, 0, 0.9);
+  bottom: 0;
+  justify-content: center;
+  left: 0;
+  position: fixed;
+  right: 0;
+  top: 0;
+}
+.popup-block,
+.popup-mask {
+  align-items: center;
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+}
+.popup-block {
+  background: #fff;
+  border-radius: 15rpx;
+  width: 88vw;
+}
+.popup-close {
+  color: #666;
+  font-size: 42rpx;
+  padding: 15rpx 30rpx 10rpx 10rpx;
+  position: absolute;
+  right: 5%;
+}

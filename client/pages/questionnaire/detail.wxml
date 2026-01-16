@@ -1,0 +1,57 @@
+<!--pages/questionnaire/detail.wxml-->
+<view class="container" wx:if="{{questionnaire}}">
+  <view class="questionnaire-header">
+    <text class="title">{{questionnaire.name}}</text>
+    <text class="progress">{{currentQuestionIndex + 1}} / {{questionnaire.questions.length}}</text>
+  </view>
+
+  <view class="question-content">
+    <view class="question-item" wx:for="{{questionnaire.questions}}" wx:key="questionId" 
+          wx:if="{{index === currentQuestionIndex}}">
+      <text class="question-text">{{item.questionText}}</text>
+      
+      <!-- 单选题 -->
+      <radio-group wx:if="{{item.questionType === 'single'}}" 
+                   bindchange="answerQuestion" data-questionid="{{item.questionId}}">
+        <label class="option-item" wx:for="{{item.options}}" wx:key="*this" 
+               wx:for-item="option">
+          <radio value="{{option}}" checked="{{responses[item.questionId] === option}}"></radio>
+          <text>{{option}}</text>
+        </label>
+      </radio-group>
+
+      <!-- 多选题 -->
+      <checkbox-group wx:if="{{item.questionType === 'multiple'}}" 
+                      bindchange="answerQuestion" data-questionid="{{item.questionId}}">
+        <label class="option-item" wx:for="{{item.options}}" wx:key="*this" 
+               wx:for-item="option">
+          <checkbox value="{{option}}" checked="{{responses[item.questionId] && responses[item.questionId].includes(option)}}"></checkbox>
+          <text>{{option}}</text>
+        </label>
+      </checkbox-group>
+
+      <!-- 评分题 -->
+      <view class="rating-group" wx:if="{{item.questionType === 'rating'}}">
+        <view class="rating-item {{responses[item.questionId] >= i ? 'active' : ''}}" 
+              wx:for="{{[1,2,3,4,5,6,7,8,9,10]}}" wx:key="*this" 
+              wx:for-item="i" bindtap="answerQuestion" data-questionid="{{item.questionId}}" data-value="{{i}}">
+          {{i}}
+        </view>
+      </view>
+
+      <!-- 填空题 -->
+      <input wx:if="{{item.questionType === 'text'}}" 
+             type="text" placeholder="请输入答案" 
+             value="{{responses[item.questionId]}}" 
+             bindinput="answerQuestion" data-questionid="{{item.questionId}}" />
+    </view>
+  </view>
+
+  <view class="question-actions">
+    <button class="action-btn prev-btn" wx:if="{{currentQuestionIndex > 0}}" 
+            bindtap="prevQuestion">上一题</button>
+    <button class="action-btn next-btn" bindtap="nextQuestion">
+      {{currentQuestionIndex === questionnaire.questions.length - 1 ? '提交' : '下一题'}}
+    </button>
+  </view>
+</view>

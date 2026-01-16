@@ -1,0 +1,9 @@
+@import "/pages/activity/groups/byHand/byHand.wxss";
+.tips-info {
+  color: #666;
+  padding: 26rpx 0;
+}
+.revise-pic {
+  height: 20rpx;
+  width: 20rpx;
+}

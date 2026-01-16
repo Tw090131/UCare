@@ -1,0 +1,31 @@
+@import "/style/selectionPop.wxss";
+@import "/style/comm.wxss";
+.title {
+  font-size: 30rpx;
+  margin: 20rpx 0 40rpx;
+}
+.one-range {
+  font-size: 30rpx;
+  padding: 20rpx 25rpx;
+}
+.level-text {
+  color: var(--main-color-blue-strong);
+}
+.revise {
+  height: 25rpx;
+  margin: 0 0 0 12rpx;
+  width: 25rpx;
+}
+.check-box {
+  padding: 20rpx 10rpx 20rpx 0rpx;
+}
+.ques-range {
+  padding: 30rpx 50rpx 30rpx 0;
+}
+.ques {
+  background-color: var(--main-color-golden-hover);
+}
+.btn-confirm {
+  margin: 20rpx 0 30rpx;
+  width: 320rpx;
+}

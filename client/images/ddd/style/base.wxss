@@ -1,0 +1,90 @@
+.container {
+  box-sizing: border-box;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+}
+.container,
+.row {
+  align-items: center;
+  display: -webkit-flex;
+  display: flex;
+}
+.row {
+  flex-direction: row;
+}
+.column {
+  align-items: center;
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+}
+.center {
+  flex-direction: row;
+}
+.center,
+.center-col {
+  align-items: center;
+  display: -webkit-flex;
+  display: flex;
+  justify-content: center;
+}
+.center-col {
+  flex-direction: column;
+}
+.left {
+  align-items: center;
+  flex-direction: row;
+  justify-content: flex-start;
+}
+.left,
+.left-col {
+  display: -webkit-flex;
+  display: flex;
+}
+.left-col {
+  align-items: flex-start;
+  flex-direction: column;
+}
+.right {
+  align-items: center;
+  flex-direction: row;
+  justify-content: flex-end;
+}
+.right,
+.right-col {
+  display: -webkit-flex;
+  display: flex;
+}
+.right-col {
+  align-items: flex-end;
+  flex-direction: column;
+  justify-content: center;
+}
+.top {
+  align-items: flex-start;
+  flex-direction: row;
+}
+.top,
+.top-col {
+  display: -webkit-flex;
+  display: flex;
+}
+.top-col {
+  align-items: center;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.bottom {
+  align-items: flex-end;
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+.ad-comm {
+  border-radius: 15rpx;
+  margin: 20rpx 36rpx 0;
+  overflow: hidden;
+  width: calc(100vw - 40rpx);
+}

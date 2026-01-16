@@ -1,0 +1,231 @@
+<template name="total-infos">
+    <view class="column my-total">
+        <view class="center head-name">
+            <view class="center" wx:if="{{!userInfo}}">
+                <image class="head-pic" src="/images/userDefault.png"></image>
+                <view class="name-text">加载中...</view>
+            </view>
+            <block wx:elif="{{mineType==='mine'}}">
+                <view bindtap="onWxLogin" class="row" wx:if="{{userInfo.nickName===undefined}}">
+                    <image class="head-pic" src="/images/userDefault.png"></image>
+                    <view class="row name-text" wx:if="{{isLogining}}">登录中</view>
+                    <view class="row name-text" wx:else>微信登录</view>
+                    <view class="link-level">
+                        <view catchtap="onLevelsFromUnlogined" class="center btn-assess">自评等级</view>
+                    </view>
+                </view>
+                <view bindtap="onMineSetting" class="center" style="width: 100%;" wx:else>
+                    <image bindload="onHeadLoad" class="head-pic" data-playerid="{{userInfo.openid}}" src="{{userInfo.avatarUrl}}" wx:if="{{userInfo.avatarUrl}}"></image>
+                    <image class="head-pic" src="/images/userDefault.png" wx:else></image>
+                    <rich-text class="row name-text" wx:if="{{userInfo.nickName}}">{{comm.cutString(userInfo.nickName,32,true)}}</rich-text>
+                    <view class="row name-text" wx:else>匿名</view>
+                    <image class="gender-pic" src="/images/man.png" wx:if="{{userInfo.gender===1}}"></image>
+                    <image class="gender-pic" src="/images/woman.png" wx:elif="{{userInfo.gender===2}}"></image>
+                    <view class="level-ss" wx:if="{{userInfo.infos.level>=0}}">{{comm.showLevel(userInfo.infos.level,userInfo.infos.levelvice)}}</view>
+                    <view catchtap="onAssess" class="center btn-assess" wx:else>自评等级</view>
+                    <image src="/images/revise.png" style="position: absolute; right: 25rpx; width: 20rpx; height: 20rpx;"></image>
+                </view>
+            </block>
+            <view bindtap="{{userInfo.openid===selfid?'onMineSetting':'onBigAvatar'}}" class="center" style="width: 100%;" wx:else>
+                <image class="head-pic" src="{{userInfo.avatarUrl}}" wx:if="{{userInfo.avatarUrl}}"></image>
+                <image class="head-pic" src="/images/userDefault.png" wx:else></image>
+                <rich-text class="row name-text" wx:if="{{userInfo.nickName}}">{{comm.cutString(userInfo.nickName,32,true)}}</rich-text>
+                <view class="row name-text" wx:else>匿名</view>
+                <image class="gender-pic" src="/images/man.png" wx:if="{{userInfo.gender===1}}"></image>
+                <image class="gender-pic" src="/images/woman.png" wx:elif="{{userInfo.gender===2}}"></image>
+                <block wx:if="{{userInfo.openid===selfid}}">
+                    <view class="level-ss" wx:if="{{userInfo.infos.level>=0}}">{{comm.showLevel(userInfo.infos.level,userInfo.infos.levelvice)}}</view>
+                    <view catchtap="onAssess" class="center btn-assess" wx:else>自评等级</view>
+                    <image src="/images/revise.png" style="position: absolute; right: 25rpx; width: 20rpx; height: 20rpx;"></image>
+                </block>
+                <view class="level-ss" wx:elif="{{userInfo.infos.level>=0}}">{{comm.showLevel(userInfo.infos.level,userInfo.infos.levelvice)}}</view>
+            </view>
+        </view>
+        <view class="row total-info">
+            <view bindtap="onMySingles" class="row total-singles">
+                <view class="column total-block">
+                    <view class="total-title">单打</view>
+                    <view class="total-count">{{collect.singles.total}}场</view>
+                </view>
+                <view class="column total-block">
+                    <view class="total-title">胜率</view>
+                    <view class="total-count">
+                        <text wx:if="{{mineType==='mine'}}">{{collect.singles.winRate}}%</text>
+                        <block wx:else>
+                            <text wx:if="{{!userInfo}}"></text>
+                            <text style="font-size: 26rpx;" wx:elif="{{mineType==='other'&&userInfo.hideWinRate&&userInfo.trustLevel>=4&&userInfo.trustDueMil>=nowMil}}">已隐藏</text>
+                            <text wx:else>{{collect.singles.winRate}}%</text>
+                        </block>
+                    </view>
+                </view>
+            </view>
+            <view class="vertical-line"></view>
+            <view bindtap="onMyDoubles" class="row total-doubles">
+                <view class="column total-block">
+                    <view class="total-title">双打</view>
+                    <view class="total-count">{{collect.doubles.total}}场</view>
+                </view>
+                <view class="column total-block">
+                    <view class="total-title">胜率</view>
+                    <view class="total-count">
+                        <text wx:if="{{mineType==='mine'}}">{{collect.doubles.winRate}}%</text>
+                        <block wx:else>
+                            <text wx:if="{{!userInfo}}"></text>
+                            <text style="font-size: 26rpx;" wx:elif="{{mineType==='other'&&userInfo.hideWinRate&&userInfo.trustLevel>=4&&userInfo.trustDueMil>=nowMil}}">已隐藏</text>
+                            <text wx:else>{{collect.doubles.winRate}}%</text>
+                        </block>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="row referee-info">
+            <view bindtap="onMyRefereeSingles" class="row referee-block">
+                <text>单打裁判：</text>
+                <text class="count-text">{{collect.referee.singles}}场</text>
+            </view>
+            <view></view>
+            <view bindtap="onMyRefereeDoubles" class="row referee-block">
+                <text>双打裁判：</text>
+                <text class="count-text">{{collect.referee.doubles}}场</text>
+            </view>
+        </view>
+        <view class="left tips-text">※ 以上数据统计全部已结束比赛</view>
+    </view>
+</template>
+<navigation url="/pages/mine/mine"></navigation>
+<scroll-view scrollY bindrefresherrefresh="onRefresh" refresherEnabled="true" refresherTriggered="{{triggered}}" style="height: calc(100vh - {{navInfo.height}}px - 92rpx); background-color: #f6f6f6; border-top: solid 2rpx #F2F2F2;">
+    <view class="column content">
+        <template is="total-infos" data="{{...{userInfo:selfInfo,collect:collect,mineType:'mine',isLogining:isLogining,selfid:selfid}}}"></template>
+        <view class="row links-block">
+            <view bindtap="onMyActivity" class="column one-block" hoverClass="one-block-hover">
+                <image class="mine-icon-block" src="/images/huodong.jpg"></image>
+                <view>我的活动</view>
+            </view>
+            <view class="divide-block"></view>
+            <view bindtap="onMyRace" class="column one-block" hoverClass="one-block-hover">
+                <image class="mine-icon-block" src="/images/icon-multi.jpg"></image>
+                <view>我的比赛</view>
+            </view>
+            <view class="divide-block"></view>
+            <view bindtap="onMyScore" class="column one-block" hoverClass="one-block-hover">
+                <image class="mine-icon-block" src="/images/icon-pk.jpg"></image>
+                <view>我的比分</view>
+            </view>
+            <view bindtap="onLevels" class="column one-block-2" hoverClass="one-block-hover">
+                <view class="center recommend-block">
+                    <view class="center recommend-block-text" style="background-color: var(--main-color-green);">级</view>
+                </view>
+                <view>等级标准</view>
+            </view>
+            <view class="divide-block"></view>
+            <view bindtap="onContest" class="column one-block-2" hoverClass="one-block-hover">
+                <view class="center recommend-block">
+                    <view class="center recommend-block-text" style="background-color: var(--main-color-blue);">赛</view>
+                </view>
+                <view>赛制介绍</view>
+            </view>
+            <view class="divide-block"></view>
+            <view bindtap="onGuider" class="column one-block-2" hoverClass="one-block-hover">
+                <view class="center recommend-block">
+                    <view class="center recommend-block-text" style="background-color: var(--main-color-golden);">新</view>
+                </view>
+                <view>新手指南</view>
+            </view>
+            <view bindtap="onMyBalance" class="column one-block" hoverClass="one-block-hover">
+                <image class="mine-icon-block" src="/images/fee.jpg"></image>
+                <view>我的余额</view>
+            </view>
+            <view class="divide-block"></view>
+            <view bindtap="onMypoint" class="column one-block" hoverClass="one-block-hover">
+                <image class="mine-icon-block" src="/images/sponsor.jpg"></image>
+                <view>我的羽币</view>
+            </view>
+            <view class="divide-block"></view>
+            <button openType="contact" plain="true" size="mini" style="font-size: 28rpx; color: #333; border: 0;border-radius: 100rpx; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; line-height: 1;">
+                <view class="column one-block" hoverClass="one-block-hover">
+                    <image class="mine-icon-block" src="/images/kefu.jpg"></image>
+                    <view>联系客服</view>
+                </view>
+            </button>
+        </view>
+        <view class="column links">
+            <view bindtap="onVipfun" class="left one-link" hoverClass="one-link-hover">
+                <view class="center recommend">
+                    <image class="mine-icon-2" src="/images/vipfun.png" style="width: 40rpx; height: 38rpx; margin: 2rpx 0 0 0;"></image>
+                </view>
+                <view class="row">
+                    <text>付费特权</text>
+                    <text style="font-size: 24rpx; color: red; margin: 0 0 5rpx 12rpx;">new</text>
+                </view>
+                <view class="row" style="position: absolute; right: 25rpx;">
+                    <view class="sift-intro">新支持固搭转、单打转</view>
+                    <view class="right-dir" style="position: unset; right: unset;"></view>
+                </view>
+            </view>
+            <view bindtap="onUpgrade" class="left one-link" hoverClass="one-link-hover" wx:if="{{isConsoleLog&&showUpgradeTest||showUpgrade}}">
+                <view class="center recommend">
+                    <image class="mine-icon-2" src="/images/logo-72.png"></image>
+                </view>
+                <view class="row">
+                    <text>{{upgradeInfo.name}}</text>
+                </view>
+                <view class="row" style="position: absolute; right: 25rpx;">
+                    <view class="right-dir" style="position: unset; right: unset;"></view>
+                </view>
+            </view>
+            <view bindtap="onLeisure" class="left one-link" hoverClass="one-link-hover">
+                <view class="center recommend">
+                    <image class="mine-icon-2" src="/images/xiuxian.png"></image>
+                </view>
+                <view class="row">
+                    <text>休闲益智</text>
+                </view>
+                <view class="row" style="position: absolute; right: 25rpx;">
+                    <view class="right-dir" style="position: unset; right: unset;"></view>
+                </view>
+            </view>
+            <view class="left one-link" hoverClass="one-link-hover">
+                <image class="mine-icon" src="/images/jianyi.png"></image>
+                <button openType="feedback" plain="true" size="mini" style="font-size: 28rpx; color: #333; border: 0;border-radius: 100rpx; width: calc(100vw - 40rpx); height: 84rpx; margin: 0; padding: 0; display: flex; flex-direction: row; align-items: center; justify-content: flex-start; position: absolute; right: 0;">
+                    <text style="margin: 0 0 0 calc(3.5vw + 52rpx + 0rpx);">产品建议</text>
+                </button>
+                <view class="right-dir"></view>
+            </view>
+            <view class="left one-link" hoverClass="one-link-hover" style="border: 0;">
+                <view class="center recommend">
+                    <view class="center recommend-text">荐</view>
+                </view>
+                <button id="recommend" openType="share" plain="true" size="mini" style="font-size: 28rpx; color: #333; border: 0;border-radius: 100rpx; width: calc(100vw - 40rpx); height: 84rpx; margin: 0; padding: 0; display: flex; flex-direction: row; align-items: center; justify-content: flex-start; position: absolute; right: 0;">
+                    <text style="margin: 0 0 0 calc(3.5vw + 52rpx + 0rpx);">推荐朋友</text>
+                </button>
+                <view class="right-dir"></view>
+            </view>
+        </view>
+        <view class="column test-line" wx:if="{{isDebug||isConsoleLog}}">
+            <view class="row">
+                <view bindtap="onPayTest" class="pay-test">
+                    <text>支付测试</text>
+                </view>
+                <view bindtap="onPayTest_2" class="pay-test">
+                    <text>支付2</text>
+                </view>
+                <view bindtap="onAllActivities" class="pay-test">
+                    <text>活动</text>
+                </view>
+                <view bindtap="onAllRaces" class="pay-test">
+                    <text>比赛</text>
+                </view>
+                <view bindtap="onAllClubs" class="pay-test">
+                    <text>俱乐部</text>
+                </view>
+            </view>
+            <view class="row">
+                <view bindtap="onCashRetry" class="pay-test">
+                    <text>重新提现</text>
+                </view>
+            </view>
+        </view>
+        <view style="padding: 20rpx 0 env(safe-area-inset-bottom) 0;"></view>
+    </view>
+</scroll-view>
+<wxs module="comm" src="../../utils/comm.wxs"/>

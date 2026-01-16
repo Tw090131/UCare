@@ -1,0 +1,66 @@
+<view catchtap="onClosePop" class="popup-mask" id="popup" style="z-index: {{zIndex}}; opacity: {{popOpacity}};" wx:if="{{isShowPop}}">
+    <view catchtap="onDoNothing" class="popup-block">
+        <block wx:if="{{status==='mainFuns'}}">
+            <view class="title">请选择分组</view>
+            <view class="infos">
+                <scroll-view scrollY scrollIntoView="{{toView}}" scrollWithAnimation="{{true}}" style="max-height: 36vh;">
+                    <view class="left-col">
+                        <view wx:for="{{activity._infos.groups}}" wx:key="key">
+                            <view bind:tap="onGroupChoosed" class="row one-group" data-index="{{index}}" id="group_{{index}}">
+                                <view class="center">
+                                    <view class="center choosed" wx:if="{{crtIndex===index}}">
+                                        <view class="right-ss"></view>
+                                    </view>
+                                    <view class="center un-choosed" wx:else></view>
+                                </view>
+                                <view class="row group-no">{{comm.numToAZ(item.no)}}组</view>
+                                <view class="group-name">
+                                    <text wx:if="{{index<groupList.length-1&&groupList[index].players.length>=0}}">{{groupList[index].players.length}}</text>
+                                    <text wx:else>0</text>
+                                    <text>/</text>
+                                    <text wx:if="{{activity._infos.groups[index].limitMax}}">{{activity._infos.groups[index].limitMax}}人</text>
+                                    <text style="font-size: 28rpx;" wx:else>不限</text>
+                                    <text wx:if="{{item.name}}">（{{comm.cutString(item.name,18)}}）</text>
+                                    <text wx:else>（暂无别名/简述）</text>
+                                </view>
+                            </view>
+                        </view>
+                        <view bind:tap="onGroupChoosed" class="row one-group" data-index="{{activity._infos.groups.length}}" id="group_{{activity._infos.groups.length}}" style="padding-right: 270rpx;">
+                            <view class="center">
+                                <view class="center choosed" wx:if="{{crtIndex===activity._infos.groups.length}}">
+                                    <view class="right-ss"></view>
+                                </view>
+                                <view class="center un-choosed" wx:else></view>
+                            </view>
+                            <view class="row group-no" style="width: auto; margin: 0 10rpx 0 0;">待分组</view>
+                            <view class="group-name">
+                                <text wx:if="{{groupList[groupList.length-1].players.length>0}}">{{groupList[groupList.length-1].players.length}}人</text>
+                                <text wx:else>0人</text>
+                            </view>
+                        </view>
+                    </view>
+                </scroll-view>
+            </view>
+            <view class="row btns">
+                <view class="center add-group"></view>
+                <view bindtap="onGroupSelectConfirm" class="center btn-blue ok-btn" hoverClass="btn-blue-hover">确定</view>
+                <view bind:tap="onFunsIntro" class="center add-group">说明</view>
+            </view>
+        </block>
+        <block wx:else>
+            <view class="title">分组说明</view>
+            <view class="left-col infos">
+                <text class="one-line">1、分组最终以组织者的安排为准。</text>
+                <text class="one-line">2、您报名时选择的分组，在报名成功后不能随意修改，可以退坑再报名重选分组。</text>
+                <text class="one-line">3、组织者可以管理本次活动所有报名的分组，包括修改、取消等。</text>
+            </view>
+            <view class="row btns">
+                <view class="center add-group"></view>
+                <view bindtap="onMainFuns" class="center btn-blue ok-btn" hoverClass="btn-blue-hover">已了解，返回</view>
+                <view class="center add-group"></view>
+            </view>
+        </block>
+        <view catchtap="{{status==='mainFuns'?'onClosePop':'onMainFuns'}}" class="popup-close">×</view>
+    </view>
+</view>
+<wxs module="comm" src="../../../../../utils/comm.wxs"/>

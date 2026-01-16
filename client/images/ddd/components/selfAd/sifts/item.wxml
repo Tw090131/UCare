@@ -1,0 +1,36 @@
+<template name="adContent">
+    <view class="top" style="width: 100%;">
+        <image class="ad-pic" src="{{sift._infos.pics.ad}}"></image>
+        <view class="left-col ad-content">
+            <view class="row one-line">{{sift._infos.title.ad}}</view>
+            <view class="row one-line">
+                <text>评价：</text>
+                <text wx:if="{{sift._infos.appraise.num<1}}">{{sift._infos.appraise.num*10000}}+</text>
+                <text wx:else>{{sift._infos.appraise.num}}万+</text>
+                <text>，好评度：{{sift._infos.appraise.favRate}}%</text>
+            </view>
+            <view class="row one-line">
+                <text>到手：</text>
+                <view class="row" style="color: var(--main-color-orange); font-weight: bold;">
+                    <text style="font-size: 30rpx;">{{comm.showPrice(sift._infos.price-sift._infos.sift.account)}}</text>
+                    <text style="font-size: 26rpx;">元</text>
+                </view>
+                <text wx:if="{{sift._infos.sift.showAccount}}">，省{{comm.showPrice(sift._infos.sift.account)}}元</text>
+                <block wx:if="{{sift._infos.sift.showIcon}}">
+                    <block wx:if="{{sift._infos.sift.type==='multy'}}">
+                        <view class="coupon">特</view>
+                        <view class="promo">促</view>
+                    </block>
+                    <view class="gift" wx:if="{{sift._infos.showGift}}">赠</view>
+                    <view class="free-ship" wx:if="{{sift._infos.showFreeShip}}">包邮</view>
+                </block>
+            </view>
+            <view class="row one-line" wx:if="{{remainMil!=null}}">有效：{{base.showCountDown(remainMil)}}</view>
+        </view>
+    </view>
+</template>
+<view bindtap="onSift">
+    <template is="adContent" data="{{...{sift:sift,remainMil:remainMil}}}"></template>
+</view>
+<wxs module="comm" src="../../../utils/comm.wxs"/>
+<wxs module="base">var showCountDown = (function (mil){if (mil <= 0){return('优惠已结束')};var rlt = '';var day = parseInt(mil / (24 * 3600 * 1000));if (day > 0){rlt = day + '天'};var remain = mil % (24 * 3600 * 1000);var hour = parseInt(remain / (3600 * 1000));if (hour > 0){rlt += hour + '时'};remain = mil % (3600 * 1000);var minute = parseInt(remain / (60 * 1000));if (minute > 0){rlt += minute + '分'};remain = mil % (60 * 1000);var sec = parseInt(remain / 1000);rlt += sec + '秒';return(rlt)});module.exports.showCountDown = showCountDown;</wxs>

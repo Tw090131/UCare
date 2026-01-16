@@ -1,0 +1,103 @@
+/* pages/adverse/adverse.wxss */
+.container {
+  padding: 20rpx;
+  background-color: #F5F5F5;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.add-btn {
+  background: #FF6B9D;
+  color: white;
+  padding: 12rpx 24rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+.event-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.event-item {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.event-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.event-type {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.event-severity {
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+.event-severity.mild {
+  background: #E8F5E9;
+  color: #4CAF50;
+}
+
+.event-severity.moderate {
+  background: #FFF3E0;
+  color: #FF9800;
+}
+
+.event-severity.severe {
+  background: #FFEBEE;
+  color: #F44336;
+}
+
+.event-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.event-date {
+  font-size: 24rpx;
+  color: #999;
+  margin-right: 20rpx;
+}
+
+.event-duration {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.event-desc {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}

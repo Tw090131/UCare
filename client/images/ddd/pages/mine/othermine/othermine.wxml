@@ -1,0 +1,59 @@
+<import src="../mine.wxml"></import>
+<navigation loading="{{isloading}}" url="/pages/mine/othermine/othermine"></navigation>
+<scroll-view scrollY bindrefresherrefresh="onRefresh" refresherEnabled="true" refresherTriggered="{{triggered}}" style="height: calc(100vh - {{navInfo.height}}px); background-color: #f6f6f6;">
+    <view class="container" wx:if="{{collect}}">
+        <template is="total-infos" data="{{...{userInfo:userInfo,collect:collect,mineType:'other',selfid:selfid,nowMil:nowMil}}}"></template>
+        <view class="column links" wx:if="{{isOrganizer&&userInfo.phone.phoneNumber}}">
+            <view bindtap="onCallPhone" class="left one-link" hoverClass="one-link-hover">
+                <image class="mine-icon" src="/images/phone.jpg"></image>
+                <view>手机号：{{comm.hidePhone(userInfo.phone.phoneNumber)}}</view>
+                <view class="right-dir"></view>
+            </view>
+        </view>
+        <view class="row links" style="color: #555; padding: 28rpx 0;" wx:if="{{false}}">
+            <view bindtap="onOthersActivity" class="column one-block" hoverClass="one-block-hover">
+                <image class="mine-icon-block" src="/images/huodong.jpg"></image>
+                <view>{{userid===selfid?'我':userInfo.gender===1?'他':'她'}}的活动</view>
+            </view>
+            <view class="divide-block"></view>
+            <view bindtap="onOthersRace" class="column one-block" hoverClass="one-block-hover">
+                <image class="mine-icon-block" src="/images/icon-multi.jpg"></image>
+                <view>{{userid===selfid?'我':userInfo.gender===1?'他':'她'}}的比赛</view>
+            </view>
+            <view class="divide-block"></view>
+            <view bindtap="onOthersScore" class="column one-block" hoverClass="one-block-hover">
+                <image class="mine-icon-block" src="/images/icon-pk.jpg"></image>
+                <view>{{userid===selfid?'我':userInfo.gender===1?'他':'她'}}的比分</view>
+            </view>
+        </view>
+        <guessess page="othermine" wx:if="{{userInfo.showGuessAd}}"></guessess>
+        <shop-sift page="othermine" wx:if="{{userInfo.showSelfAd}}"></shop-sift>
+        <view class="center ad-comm" style="width: calc(100vw - 40rpx); margin: 18rpx 20rpx 30rpx 20rpx; position: relative;" wx:if="{{adOK&&userInfo.showWxAd}}">
+            <view class="center" style="width: calc(100vw - 40rpx); background-color: white;">
+                <view class="ad-comm" style="width: calc(100vw - 40rpx - 42rpx); margin: 0 0 30rpx 0;">
+                    <ad-custom binderror="onAdError" bindload="onAdLoad" unitId="adunit-d794483f4f6771ac"></ad-custom>
+                </view>
+            </view>
+            <view class="center dir-icon" style="top: 55rpx;">
+                <view class="right-dir"></view>
+            </view>
+        </view>
+    </view>
+    <view style="padding: 120rpx 0 env(safe-area-inset-bottom) 0;"></view>
+</scroll-view>
+<block wx:if="{{collect}}">
+    <view bindtap="onClub" class="column bars" wx:if="{{from==='asclub'&&clubid}}">
+        <view class="center tips-link" hoverClass="link-hover">
+            <text wx:if="{{merole}}">邀请加入俱乐部，可认证等级</text>
+            <text wx:else>加入该俱乐部</text>
+        </view>
+    </view>
+    <view bindtap="onLevels" class="column bars" wx:else>
+        <view class="center tips-link" hoverClass="link-hover">
+            <text>在俱乐部，可认证等级</text>
+        </view>
+    </view>
+</block>
+<big-avatar id="bigAvatar"></big-avatar>
+<pay-visit crtMil="{{nowMil}}" id="payVisit" page="othermine"></pay-visit>
+<wxs module="comm" src="../../../utils/comm.wxs"/>

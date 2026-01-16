@@ -1,0 +1,85 @@
+.links,
+.links-block {
+  background-color: #fff;
+  border-radius: 20rpx;
+  margin: 20rpx 0 0;
+  overflow: hidden;
+  width: calc(100vw - 40rpx);
+}
+.links-block {
+  flex-wrap: wrap;
+  padding: 18rpx 0;
+}
+.one-block,
+.one-block-2 {
+  margin: 12rpx 0;
+  width: calc((100vw - 40rpx - 80rpx) / 3);
+}
+.one-block-2 {
+  margin: 10rpx 0 8rpx;
+}
+.one-block-hover {
+  color: #999;
+}
+.mine-icon-block {
+  height: 48rpx;
+  margin: 0 0 6rpx;
+  width: 48rpx;
+}
+.recommend-block {
+  height: 50rpx;
+  margin: 1rpx 1rpx -2rpx 0;
+  width: 50rpx;
+}
+.recommend-block-text {
+  background-color: var(--main-color-golden);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 24rpx;
+  height: 36rpx;
+  width: 36rpx;
+}
+.divide-block {
+  padding: 20rpx;
+}
+.one-link {
+  border-bottom: 2rpx solid #f6f6f6;
+  height: 80rpx;
+  padding: 0 25rpx;
+  position: relative;
+  width: calc(100vw - 40rpx - 50rpx);
+}
+.one-link-hover {
+  background-color: #f1f1f1;
+}
+.mine-icon,
+.recommend {
+  height: 42rpx;
+  margin: 0 10rpx 0 0;
+  width: 42rpx;
+}
+.mine-icon-2,
+.recommend-text {
+  border-radius: 50%;
+  height: 34rpx;
+  width: 34rpx;
+}
+.recommend-text {
+  background-color: var(--main-color-golden);
+  color: #fff;
+  font-size: 24rpx;
+}
+.right-dir {
+  border-bottom: 2rpx solid #bbb;
+  border-right: 2rpx solid #bbb;
+  height: 12rpx;
+  position: absolute;
+  right: 25rpx;
+  transform: rotate(-45deg);
+  width: 12rpx;
+}
+.sift-intro {
+  color: #999;
+  font-size: 24rpx;
+  margin: 0 10rpx 0 0;
+}

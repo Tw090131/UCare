@@ -1,0 +1,61 @@
+@import "/pages/activity/main/players/players.wxss";
+.filter {
+  background-color: #fff;
+  border-bottom: 2rpx solid #f2f2f2;
+  color: #333;
+  font-size: 28rpx;
+  justify-content: space-around;
+}
+.tips-info {
+  font-size: 28rpx;
+  padding: 30rpx 0;
+}
+.tips-icon {
+  margin: 0 12rpx 0 40rpx;
+}
+.group-all {
+  padding: 25rpx 30rpx 25rpx 45rpx;
+  position: absolute;
+  right: 0;
+}
+.group-text {
+  color: #999;
+  font-size: 26rpx;
+  line-height: 1;
+  margin: 0-7rpx 0 0;
+}
+.choosed {
+  background-color: var(--main-color-green);
+  height: 28rpx;
+  width: 28rpx;
+}
+.choosed,
+.un-choosed {
+  border-radius: 50%;
+  margin: 0 0 0 15rpx;
+}
+.un-choosed {
+  border: 2rpx solid #ccc;
+  height: 24rpx;
+  width: 24rpx;
+}
+.choose-other {
+  color: #999;
+  font-size: 24rpx;
+  margin: 0 0 5rpx;
+}
+.bars {
+  justify-content: center;
+}
+.opt-btn {
+  font-size: 28rpx;
+  height: 72rpx;
+  margin: 20rpx 0;
+  width: 37vw;
+}
+.opt-link {
+  color: var(--main-color-blue-strong);
+  font-size: 28rpx;
+  height: 68rpx;
+  width: 236rpx;
+}
