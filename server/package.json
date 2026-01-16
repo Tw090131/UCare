@@ -7,7 +7,11 @@
     "start": "node app.js",
     "dev": "nodemon app.js"
   },
-  "keywords": ["healthcare", "breast-cancer", "nursing"],
+  "keywords": [
+    "healthcare",
+    "breast-cancer",
+    "nursing"
+  ],
   "author": "",
   "license": "ISC",
   "dependencies": {
